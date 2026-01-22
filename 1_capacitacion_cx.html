@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacitación Certificación Docente IA - Arukay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    :root {
+      --primary-blue: #325BA4;
+      --accent-gold: #D2A84B;
+      --secondary-blue: #5A8FC4;
+      --light-gray: #F5F7FA;
+      --dark-gray: #2D3748;
+    }
+    
+    .slide {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    .slide.active {
+      display: flex;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    
+    .animate-slide-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-right {
+      animation: slideInRight 0.6s ease-out forwards;
+    }
+    
+    .animate-bounce-in {
+      animation: bounceIn 0.8s ease-out forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+    
+    .gradient-primary {
+      background: linear-gradient(135deg, #325BA4 0%, #5A8FC4 100%);
+    }
+    
+    .gradient-gold {
+      background: linear-gradient(135deg, #D2A84B 0%, #E8C978 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #325BA4, #D2A84B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(50, 91, 164, 0.15);
+    }
+    
+    .progress-bar {
+      transition: width 0.3s ease;
+    }
+    
+    .embed-container {
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 2px dashed #5A8FC4;
+    }
+    
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .nav-dot {
+      transition: all 0.3s ease;
+    }
+    
+    .nav-dot.active {
+      transform: scale(1.3);
+    }
+    
+    .comparison-row {
+      transition: all 0.3s ease;
+    }
+    
+    .comparison-row:hover {
+      background: rgba(50, 91, 164, 0.05);
+    }
+    
+    .icon-container {
+      transition: all 0.3s ease;
+    }
+    
+    .icon-container:hover {
+      transform: rotate(5deg) scale(1.1);
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full flex flex-col"><!-- Header Navigation -->
+   <header class="gradient-primary text-white px-6 py-3 flex items-center justify-between shadow-lg z-50">
+    <div class="flex items-center gap-4">
+     <div class="flex items-center gap-2">
+      <svg class="w-8 h-8" viewbox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#D2A84B" /> <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg><span id="header-company" class="font-bold text-xl">ARUKAY</span>
+     </div>
+     <div class="h-6 w-px bg-white/30"></div><span class="text-sm opacity-90">Capacitación Comercial &amp; CX</span>
+    </div>
+    <div class="flex items-center gap-6"><!-- Timer -->
+     <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2" /> <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round" />
+      </svg><span id="timer" class="timer-display font-semibold">20:00</span>
+     </div><!-- Slide Counter -->
+     <div class="bg-white/10 px-4 py-2 rounded-full"><span id="slide-counter" class="font-medium">1 / 12</span>
+     </div>
+    </div>
+   </header><!-- Progress Bar -->
+   <div class="h-1 bg-gray-200">
+    <div id="progress-bar" class="progress-bar h-full gradient-gold" style="width: 8.33%"></div>
+   </div><!-- Main Content -->
+   <main class="flex-1 overflow-auto"><!-- Slide 1: Título con promesa -->
+    <section class="slide active h-full flex-col items-center justify-center p-8" data-slide="1">
+     <div class="max-w-5xl mx-auto text-center">
+      <div class="mb-8 animate-bounce-in"><span class="inline-block bg-gradient-to-r from-amber-400 to-amber-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 shadow-lg"> 🚀 NUEVO PRODUCTO 2025 </span>
+      </div>
+      <h1 id="main-title" class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight animate-slide-left delay-1" style="color: #325BA4;">Certificación Docente en IA</h1>
+      <p class="text-2xl md:text-3xl text-gray-600 mb-8 animate-slide-right delay-2">El programa que convierte la IA en <span class="font-bold" style="color: #D2A84B;">aprendizaje real</span></p>
+      <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 animate-bounce-in delay-3">
+       <p class="text-xl font-semibold" style="color: #325BA4;">📚 ¿Cómo lo vendemos a los colegios? </p>
+      </div>
+      <div class="flex justify-center gap-4 animate-bounce-in delay-4">
+       <div class="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full"> 
+       </div>
+       <div class="text-gray-400">
+        
+       </div>
+       <div class="text-gray-600 text-sm">
+       
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 2: La realidad del colegio (dolor) -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="2">
+     <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12"><span class="text-6xl mb-4 block"> </span>
+       <h2 class="text-4xl font-bold mb-4" style="color: #325BA4;">La realidad del Colegio</h2>
+       <p class="text-xl text-gray-500">El dolor que viven HOY</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+       <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-l-4 animate-slide-left delay-1" style="border-color: #D2A84B;">
+        <div class="text-4xl mb-4">
+         😰
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="color: #325BA4;">Presión sin guía</h3>
+        <p class="text-gray-600">Docentes con presión por "usar IA" sin capacitación ni lineamientos claros</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-l-4 animate-slide-left delay-2" style="border-color: #D2A84B;">
+        <div class="text-4xl mb-4">
+         🚨
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="color: #325BA4;">Riesgos latentes</h3>
+        <p class="text-gray-600">Instrumentalización, discriminación, sesgo y "Alto riesgo" legal.</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-l-4 animate-slide-left delay-3" style="border-color: #5A8FC4;">
+        <div class="text-4xl mb-4">
+         ✨
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="color: #325BA4;">La oportunidad</h3>
+        <p class="text-gray-600">Mejorar las competencias digitales en todas las áreas de la labor docente.</p>
+       </div>
+      </div><!-- Dinámica Express -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-8 border-2 animate-bounce-in delay-4" style="border-color: #D2A84B;">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         💬
+        </div>
+        <div>
+         <h3 class="font-bold text-xl mb-2" style="color: #D2A84B;">PREGUNTA RAPIDA </h3>
+         <p class="text-lg text-gray-700 italic">"En una frase: ¿qué te ha dicho un colegio sobre IA este mes?"</p>
+         <p class="text-sm text-gray-500 mt-2"></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 3: La Big Idea -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="3">
+     <div class="max-w-4xl mx-auto text-center"><span class="inline-block bg-blue-100 px-4 py-2 rounded-full text-sm font-semibold mb-8" style="color: #325BA4;"> 💡 LA GRAN IDEA </span>
+      <div class="bg-white rounded-3xl shadow-2xl p-12 mb-8 relative overflow-hidden">
+       <div class="absolute top-0 left-0 w-full h-2 gradient-gold"></div>
+       <blockquote class="text-3xl md:text-4xl font-bold leading-tight mb-6" style="color: #325BA4;">
+        "No enseñamos herramientas.<br><span style="color: #D2A84B;">Certificamos una competencia docente</span><br>
+         con evidencias aplicadas en aula."
+       </blockquote>
+       <div class="flex justify-center">
+        <svg class="w-16 h-16 float-animation" viewbox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#325BA4" fill-opacity="0.1" /> <path d="M20 32L28 40L44 24" stroke="#D2A84B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+      </div>
+      <p class="text-xl text-gray-600">Esto nos diferencia de CUALQUIER curso de IA del mercado</p>
+     </div>
+    </section><!-- Slide 4: Diferenciadores -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="4">
+     <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-2" style="color: #325BA4;">Valor agregado</h2>
+      <p class="text-center text-gray-500 mb-10">¿Por qué somos diferentes?</p>
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+       <div class="grid grid-cols-2">
+        <div class="p-6 text-center font-bold text-lg bg-gray-100 text-gray-600">
+         ❌ Cursos típicos de IA
+        </div>
+        <div class="p-6 text-center font-bold text-lg text-white" style="background: #325BA4;">
+         ✅ Nuestra Certificación
+        </div>
+       </div>
+       <div class="comparison-row grid grid-cols-2 border-b">
+        <div class="p-6 text-gray-600 flex items-center gap-3"><span class="text-2xl">📦</span> Herramientas sueltas
+        </div>
+        <div class="p-6 font-semibold flex items-center gap-3" style="color: #325BA4;"><span class="text-2xl">🎯</span> Diseño instruccional + aplicación
+        </div>
+       </div>
+       <div class="comparison-row grid grid-cols-2 border-b">
+        <div class="p-6 text-gray-600 flex items-center gap-3"><span class="text-2xl">📖</span> Teoría general
+        </div>
+        <div class="p-6 font-semibold flex items-center gap-3" style="color: #325BA4;"><span class="text-2xl">🏆</span> Productos de aula reales
+        </div>
+       </div>
+       <div class="comparison-row grid grid-cols-2">
+        <div class="p-4 text-gray-600 flex items-center gap-3"><span class="text-2xl">👀</span> Solo "asistir"
+        </div>
+        <div class="p-4 font-semibold flex items-center gap-3" style="color: #325BA4;"><span class="text-2xl">📜</span> Certificar con evidencia
+        </div>
+       </div>
+      </div><!-- Frase ancla -->
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-2 text-white text-center" style="background: linear-gradient(135deg, #325BA4, #5A8FC4);">
+       <p class="text-sm uppercase tracking-wider mb-2 opacity-80"></p>
+       <p class="text-xl md:text-1xl font-bold">“Es una certificación práctica orientada a resultados que transforman el uso de la  IA en proyectos de aplicación y productos de aula reales listos para implementar, con enfoque en uso responsable.”</p>
+      </div>
+     </div>
+    </section><!-- Slide 5: Estructura en 3 capas -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="5">
+     <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-4" style="color: #325BA4;">Estructura del Curso</h2>
+      <p class="text-center text-gray-500 mb-12">3 capas de aprendizaje progresivo</p>
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="relative">
+        <div class="bg-white rounded-2xl p-8 shadow-xl card-hover h-full border-t-4" style="border-color: #325BA4;">
+         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: #325BA4;">
+          1
+         </div>
+         <div class="text-center pt-4">
+          <div class="text-5xl mb-4">
+           🛡️
+          </div>
+          <h3 class="text-xl font-bold mb-3" style="color: #325BA4;">Enfoques</h3>
+          <ul class="text-gray-600 space-y-2 text-left">
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Seguridad digital</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Ética en IA</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Política escolar</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="relative">
+        <div class="bg-white rounded-2xl p-8 shadow-xl card-hover h-full border-t-4" style="border-color: #D2A84B;">
+         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: #D2A84B;">
+          2
+         </div>
+         <div class="text-center pt-4">
+          <div class="text-5xl mb-4">
+           📚
+          </div>
+          <h3 class="text-xl font-bold mb-3" style="color: #325BA4;">Didáctica con IA</h3>
+          <ul class="text-gray-600 space-y-2 text-left">
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Contenidos digitales</li> 
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Enseñanza y aprendizaje</li> 
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Evaluación y retroalimentación</li> 
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Comp dig de IA en estudiantes</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="relative">
+        <div class="bg-white rounded-2xl p-8 shadow-xl card-hover h-full border-t-4" style="border-color: #5A8FC4;">
+         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: #5A8FC4;">
+          3
+         </div>
+         <div class="text-center pt-4">
+          <div class="text-5xl mb-4">
+           🎯
+          </div>
+          <h3 class="text-xl font-bold mb-3" style="color: #325BA4;">Proyectos</h3>
+          <ul class="text-gray-600 space-y-2 text-left">
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Entregables reales</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Generación de podcast</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Digitalización de contenidos</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Chatboots</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Creación y curación</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Retroalimentación</li>
+           <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Proyectos optativos</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 6: Timeline y entregables -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="6">
+     <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-4" style="color: #325BA4;">Ruta del docente</h2>
+      <p class="text-center text-gray-500 mb-8">Nivel a nivel: aprende → crea → aplica → innova</p><!-- Timeline visual -->
+      <div class="relative mb-12">
+       <div class="absolute top-1/2 left-0 right-0 h-2 rounded-full" style="background: linear-gradient(90deg, #325BA4, #5A8FC4, #D2A84B);"></div>
+       <div class="flex justify-between relative">
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #325BA4; border: 3px solid #325BA4;">
+          A1
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Aprendiz crítico</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #325BA4; border: 3px solid #325BA4;">
+          A1+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Curioso digital</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #34047F; border: 3px solid #46227e;">
+          A2
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Diseñador inicial</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #34047F; border: 3px solid #46227e;">
+          A2+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Adaptador contextual</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #00BF63; border: 3px solid #206745;">
+          B1
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Automa tizador</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #00BF63; border: 3px solid #206745;">
+          B1+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Evaluador eficiente</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FFCC00; border: 3px solid #b8981b;">
+          B2
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Retroa inteligente</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FFCC00; border: 3px solid #b8981b;">
+          B2+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Creador visual</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FF751F; border: 3px solid #e9803e;">
+          C1
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Arquitecto de chatboots</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FF751F; border: 3px solid #e9803e;">
+          C1+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Motivador educativo</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FF3131; border: 3px solid #e45959;">
+          C2
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Inspirador tecnológico</span>
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-xl font-bold mb-2" style="color: #FF3131; border: 3px solid #e45959;">
+          C2+
+         </div><span class="text-xs font-medium text-gray-600 text-center leading-tight">Transformador inteligente</span>
+        </div>
+       </div>
+      </div><!-- Entregables estrella -->
+      <h3 class="text-2xl font-bold text-center mb-6" style="color: #325BA4;">⭐ Entregables reales, aplicables en clase</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+        <!-- AJUSTE: ícono clickeable -->
+        <a href="https://juegopruebaeniframe.my.canva.site/aplicaci-n-de-comunicaci-n-docente-padres-con-respuestas-autom-ticas" target="_blank" rel="noopener noreferrer" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(50, 91, 164, 0.1);" aria-label="Abrir enlace de Chatboots">
+          <span class="text-3xl">📋</span>
+        </a>
+        <h4 class="font-bold mb-2" style="color: #325BA4;">Chatboots</h4>
+        <p class="text-sm text-gray-600">Comunicación rápida y eficiente con toda la comunidad educativa</p>
+       </div>
+       <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+        <!-- AJUSTE: ícono clickeable -->
+        <a href="https://juegopruebaeniframe.my.canva.site/aplicaci-n-para-evaluaci-n-y-retroalimentaci-n-de-clases-por-estudiantes" target="_blank" rel="noopener noreferrer" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(210, 168, 75, 0.1);" aria-label="Abrir enlace de Evaluación de clase">
+          <span class="text-3xl">📊</span>
+        </a>
+        <h4 class="font-bold mb-2" style="color: #325BA4;">Evaluación de clase</h4>
+        <p class="text-sm text-gray-600">Instrumento de evaluación con criterios claros</p>
+       </div>
+       <div class="bg-white rounded-xl p-6 shadow-lg card-hover text-center">
+        <!-- AJUSTE: ícono clickeable -->
+        <a href="https://juegopruebaeniframe.my.canva.site/dag02-pxaia" target="_blank" rel="noopener noreferrer" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(90, 143, 196, 0.1);" aria-label="Abrir enlace de Proyectos optativos">
+          <span class="text-3xl">📜</span>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1ldLKiTXLjkr1zgUq-iY95FLz9UGN8YYLxmDbjElTIXo/edit?gid=383646079#gid=383646079" target="_blank" rel="noopener noreferrer";" aria-label="Abrir enlace de Proyectos optativos">
+        <h4 class="font-bold mb-2" style="color: #325BA4;">Proyectos optativos</h4>
+        </a>
+        <p class="text-sm text-gray-600">Portafolio personal de contenidos automatizados</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 7: Metodología -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="7">
+     <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-4" style="color: #325BA4;">¿Cómo se aprende en el curso?</h2>
+      <p class="text-center text-gray-500 mb-12">Diseño instruccional que garantiza resultados</p>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-white rounded-2xl p-8 shadow-xl card-hover">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(50, 91, 164, 0.1);"><span class="text-3xl">⚡</span>
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color: #325BA4;">Metodología</h3>
+          <p class="text-gray-600">Diseñado para ser consumibles de forma autónoma, 100% autodirigido y asincrónico.</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-8 shadow-xl card-hover">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(210, 168, 75, 0.1);"><span class="text-3xl">🎯</span>
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color: #325BA4;">ABP</h3>
+          <p class="text-gray-600">Aprendizaje basado en proyectos reales de aula.</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-8 shadow-xl card-hover">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(90, 143, 196, 0.1);"><span class="text-3xl">📝</span>
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color: #325BA4;">Evaluación con evidencias</h3>
+          <p class="text-gray-600">No solo quizzes: entregables que demuestran competencia.</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-8 shadow-xl card-hover">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(50, 91, 164, 0.1);"><span class="text-3xl">💬</span>
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color: #325BA4;">Contenido</h3>
+          <p class="text-gray-600">Contenido teórico + práctica guiada. Distribuido por capítulos de 2 horas, sin sesiones eternas.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 8: Beneficios por rol -->
+    <section class="slide h-full flex-col items-center justify-center p-8" data-slide="8">
+     <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-4" style="color: #325BA4;">Lo que el Colegio gana</h2>
+      <p class="text-center text-gray-500 mb-8">Beneficios por rol - <span class="font-semibold" style="color: #D2A84B;">¡Un valor diferencial para destacar!</span></p>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg card-hover border-l-4" style="border-color: #325BA4;">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: #325BA4; color: white;">
+          👔
+         </div>
+         <h3 class="font-bold text-lg" style="color: #325BA4;">Rectoría / Dirección</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Gobernanza institucional en IA</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Reducción de riesgos reputacionales</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Diferenciación competitiva</li>
+        </ul>
+       </div>
+       <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl p-6 shadow-lg card-hover border-l-4" style="border-color: #D2A84B;">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: #D2A84B; color: white;">
+          📊
+         </div>
+         <h3 class="font-bold text-lg" style="color: #325BA4;">Coordinación Académica</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Coherencia curricular</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Calidad pedagógica garantizada</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Evidencias de formación</li>
+        </ul>
+       </div>
+       <div class="bg-gradient-to-br from-cyan-50 to-white rounded-2xl p-6 shadow-lg card-hover border-l-4" style="border-color: #5A8FC4;">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: #5A8FC4; color: white;">
+          👩‍🏫
+         </div>
+         <h3 class="font-bold text-lg" style="color: #325BA4;">Docentes</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Ahorro de tiempo real</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Mejores resultados de aprendizaje</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Certificación profesional</li>
+        </ul>
+       </div>
+       <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-6 shadow-lg card-hover border-l-4" style="border-color: #22C55E;">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl bg-green-500 text-white">
+          👨‍👩‍👧
+         </div>
+         <h3 class="font-bold text-lg" style="color: #325BA4;">Familias</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Transparencia en uso de IA</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Uso responsable garantizado</li>
+         <li class="flex items-center gap-2"><span style="color: #D2A84B;">✓</span> Hijos preparados para el futuro</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+
+    </section><!-- Slide 9: Pitch de 30 segundos -->
+    <!-- Slide 11: Espacio para Embeds -->
+   </main><!-- Navigation Footer -->
+   <footer class="bg-white border-t px-6 py-4">
+    <div class="flex items-center justify-between max-w-5xl mx-auto"><button id="prevBtn" onclick="changeSlide(-1)" class="flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed" style="color: #325BA4;">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Anterior </button> <!-- Slide dots -->
+     <div class="hidden md:flex items-center gap-2"><button onclick="goToSlide(1)" class="nav-dot w-3 h-3 rounded-full transition-all active" style="background: #325BA4;"></button> <button onclick="goToSlide(2)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(3)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(4)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(5)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(6)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(7)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button> <button onclick="goToSlide(8)" class="nav-dot w-3 h-3 rounded-full bg-gray-300 transition-all"></button>
+     </div><button id="nextBtn" onclick="changeSlide(1)" class="flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white transition-all hover:opacity-90" style="background: #325BA4;"> Siguiente 
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg></button>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Certificación Docente en IA',
+      company_name: 'ARUKAY',
+      primary_color: '#325BA4',
+      secondary_color: '#D2A84B',
+      accent_color: '#5A8FC4'
+    };
+    
+    let config = { ...defaultConfig };
+    let currentSlide = 1;
+    const totalSlides = 8;
+    let timerInterval = null;
+    let timeRemaining = 20 * 60; // 20 minutes in seconds
+    
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                cfg.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                cfg.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['company_name', cfg.company_name || defaultConfig.company_name]
+        ])
+      });
+    }
+    
+    function applyConfig() {
+      const mainTitle = document.getElementById('main-title');
+      const headerCompany = document.getElementById('header-company');
+      
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (headerCompany) headerCompany.textContent = config.company_name || defaultConfig.company_name;
+    }
+    
+    function updateSlideDisplay() {
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.nav-dot');
+      const counter = document.getElementById('slide-counter');
+      const progressBar = document.getElementById('progress-bar');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      
+      slides.forEach((slide, index) => {
+        if (index + 1 === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+      
+      dots.forEach((dot, index) => {
+        if (index + 1 === currentSlide) {
+          dot.classList.add('active');
+          dot.style.background = '#325BA4';
+        } else {
+          dot.classList.remove('active');
+          dot.style.background = '#D1D5DB';
+        }
+      });
+      
+      counter.textContent = `${currentSlide} / ${totalSlides}`;
+      progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.innerHTML = currentSlide === totalSlides ? 
+        'Finalizar <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>' :
+        'Siguiente <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
+    }
+    
+    function changeSlide(direction) {
+      const newSlide = currentSlide + direction;
+      if (newSlide >= 1 && newSlide <= totalSlides) {
+        currentSlide = newSlide;
+        updateSlideDisplay();
+      }
+    }
+    
+    function goToSlide(slideNumber) {
+      currentSlide = slideNumber;
+      updateSlideDisplay();
+    }
+    
+    function restartPresentation() {
+      currentSlide = 1;
+      timeRemaining = 20 * 60;
+      updateSlideDisplay();
+      updateTimerDisplay();
+    }
+    
+    function updateTimerDisplay() {
+      const timerElement = document.getElementById('timer');
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      if (timeRemaining <= 120) {
+        timerElement.style.color = '#EF4444';
+      } else if (timeRemaining <= 300) {
+        timerElement.style.color = '#F59E0B';
+      }
+    }
+    
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (timeRemaining > 0) {
+          timeRemaining--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key >= '1' && e.key <= '9') {
+        goToSlide(parseInt(e.key));
+      } else if (e.key === '0') {
+        goToSlide(10);
+      }
+    });
+    
+    // Initialize
+    updateSlideDisplay();
+    applyConfig();
+    startTimer();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c0e4fc2143e1358',t:'MTc2ODkwOTM3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
