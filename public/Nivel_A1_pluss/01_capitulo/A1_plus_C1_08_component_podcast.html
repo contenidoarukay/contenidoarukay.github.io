@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente – Medios de comunicación</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .app-content {
+      flex: 1;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* lo que desborda se controla dentro */
+    }
+
+    .comp-wrap {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1.6fr 1.1fr;
+      /* izquierda media, derecha transcripción */
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "head head"
+        "media trans";
+      column-gap: 16px;
+      row-gap: 10px;
+      background: #fff;
+    }
+
+    header {
+      grid-area: head;
+      padding: 4px 2px 4px 2px;
+    }
+
+    /* Zona media: video + audio a la izquierda */
+    .media {
+      grid-area: media;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .player {
+      width: 100%;
+      background: #c5c7cc;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .player video,
+    .player iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Garantiza que no se recorte */
+      background: #000;
+      border: 0;
+    }
+
+    /* Audio siempre visible con controles */
+    .media audio {
+      width: 100%;
+      min-height: 40px;
+      height: auto;
+      display: block !important;
+      position: relative !important;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+      background: #f0f0f0;
+    }
+
+    /* Transcripción a la derecha, con scroll interno */
+    .transcript {
+      grid-area: trans;
+      border-radius: 6px;
+      border: 1px solid #dcdcdc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .trans-head {
+      background: color-mix(in srgb, var(--accent) 80%, white);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 14px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .trans-body {
+      display: none;
+      padding: 12px 14px;
+      color: var(--muted);
+      background: #fafafa;
+      line-height: 1.5;
+      max-height: 330px;
+      /* scroll interno en desktop */
+      overflow: auto;
+    }
+
+    .transcript.open .trans-body {
+      display: block;
+      height: 100%;
+    }
+
+    html.embedded-mode body {
+      align-items: stretch !important;
+      justify-content: center !important;
+    }
+
+    html.embedded-mode .frame {
+      box-shadow: none !important;
+      padding: 10px !important;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+
+      .frame {
+        height: 100% !important;
+
+      }
+
+      .app-content {
+        padding: 12px 14px 14px !important;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 2fr 3fr;
+      }
+
+      header {
+        padding: 0 2px 2px 2px;
+      }
+
+      .media {
+        padding: 0;
+      }
+
+      .transcript {
+        margin: 0;
+      }
+
+      .app-title {
+        font-size: 16px;
+      }
+
+      .player {
+        min-height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <!-- TÍTULO tipo component_classification -->
+        <header class="top-bar">
+          <h1 class="app-title">El valor de lo humano en la profesión docente</h1>
+        </header>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <section class="comp-wrap" data-component-id="media-001">
+            <header>
+              <!-- Ya no usamos <h1> aquí; solo texto de apoyo -->
+              <p class="intro">
+                Uno de los debates más sensibles sobre la IA está relacionado con aquello que se puede reemplazar y aquello que no en términos de lo humano. Este debate se extiende a la labor docente y por supuesto, a los procesos de enseñanza y aprendizaje.
+                <br>
+                Escucha atentamente cada argumento y piensa sobre aquello que haces a diario y que ningún algoritmo puede copiar.
+              </p>
+              <p class="callout">Usa los controles del audio para reproducir/pausar.</p>
+            </header>
+
+            <div class="media">
+              <div class="player">
+                <video id="videoEl" muted loop playsinline preload="metadata" poster="">
+                  <source src="../podcast/animacion_nivel1.mp4" type="video/mp4" /> 
+                </video>
+              </div>
+
+              <audio id="audioEl" controls preload="metadata">
+                <source src="../podcast/A1_plus_C1_08_component_podcast.mp3" 
+                  type="audio/mpeg" />
+                Tu navegador no soporta audio HTML5.
+              </audio>
+            </div>
+
+            <section class="transcript" id="trans">
+              <div class="trans-head" id="tHead">
+                Transcripción
+                <span id="tIcon" aria-hidden="true">▼</span>
+              </div>
+              <div class="trans-body" id="tBody">
+
+                (0:00) Bienvenidos a El Debate. Hoy vamos a sumergirnos en una de las transformaciones, yo diría, más profundas de nuestra era, que es la llegada de la inteligencia artificial al aula. Y bueno, no es una cuestión de si va a llegar, es que ya está aquí, ¿no?
+<br>
+(0:19) Totalmente.Y está redefiniendo, bueno, casi todo lo que creíamos saber sobre la enseñanza. El material que hemos analizado nos obliga a plantear una pregunta que es fascinante y a la vez un poco inquietante.
+<br>
+(0:30) Exactamente.La pregunta central que guía nuestra conversación es, frente a máquinas cada vez más capaces de enseñar, ¿cuál es el núcleo irreductiblemente humano de la labor docente? O sea, ¿qué es aquello que no podemos y que de hecho no debemos delegar a un algoritmo?
+<br>
+(0:51) Y por otro lado, claro, ¿cómo podemos reimaginar el rol del docente no como alguien que compite con la IA, sino como un profesional que la aprovecha para llevar la educación a un nivel que antes era impensable?
+<br>
+(1:02) Y mi postura es bastante clara. Aunque la IA puede ser una herramienta útil para ciertas tareas, el corazón de la educación, la formación del carácter, la empatía, el juicio ético, el pensamiento crítico es y debe seguir siendo un dominio fundamentalmente humano. Algo insustituible.
+<br>
+(1:21) Y yo voy a argumentar que aferrarnos a esa idea de una forma muy rígida nos hace correr el riesgo de quedarnos atrás. Sostengo que el rol del docente no está amenazado, para nada, sino que está en la cúspide de su evolución más importante, la de convertirse en un arquitecto de experiencias de aprendizaje aumentadas por la IA.
+<br>
+(1:44) A ver, yo no niego el potencial de la inteligencia artificial, como un asistente.Claro que puedo automatizar la gestión de calificaciones, o personalizar ejercicios de matemáticas o la práctica de vocabulario en un idioma. Y eso en ti obvia libera tiempo valioso para el docente. Y eso es positivo.
+<br>
+(2:01) Pero, y aquí viene mi gran preocupación, el riesgo es que esta eficiencia nos lleve a devaluar lo que no se puede medir, la relación humana. O sea, reducir la enseñanza a un conjunto de tareas optimizables es vaciarla de su esencia.
+<br>
+(2:14) El valor real, el insustituible, reside en lo que las propias directrices éticas llaman la capacidad de acción humana.Estamos hablando de la orientación empática frente a un problema personal de un alumno, de fomentar la solidaridad en un proyecto de grupo, de mediar en un conflicto. Ningún algoritmo puede hacer eso.
+<br>
+(2:36) Y es por eso que la supervisión humana no es una simple preferencia pedagógica, es un imperativo ético y legal.No es ninguna calidad que la legislación europea clasifique los sistemas de IA que evalúan estudiantes como de alto riesgo. Un error en un algoritmo puede definir injustamente el futuro académico y profesional de una persona. La responsabilidad final, el juicio de valor, debe recaer siempre en un ser humano.
+<br>
+(3:01) Entiendo perfectamente esa preocupación por la deshumanización, de verdad, pero creo que parte de una premisa que no es del todo correcta. Limitar la IA a ser una simple herramienta para tareas administrativas es como usar, no sé, un superordenador para hacer sumas. Estamos subestimando radicalmente su potencial transformador.
+<br>
+(3:21) La IA puede, por primera vez en la historia, ayudar a cumplir objetivos educativos a escala global, derribando barreras de acceso y personalizando el aprendizaje de una forma que un solo docente, por más dedicado que sea, simplemente no puede lograr con 30 o 40 alumnos en un salón.
+<br>
+(3:38) Pensemos en herramientas que ya se están desarrollando, como los edGPT, que son estos modelos de lenguaje entrenados específicamente con corpus de datos educativos. No se limitan a automatizar, ofrecen una tutoria adaptativa, uno a uno, respondiendo en tiempo real a las dudas y al ritmo de cada estudiante.
+<br>
+(4:02) Por eso, el rol del docente no desaparece, se eleva. Pasa de ser un transmisor de información, un rol que la IA ya puede hacer de forma más eficiente, a ser un curador, un guía experto, un facilitador en un ecosistema de aprendizaje mucho más rico.
+<br>
+(4:21) Su competencia clave ya no es memorizar datos, sino enseñar a los estudiantes a navegar, cuestionar y utilizar estas nuevas herramientas de forma crítica y ética.Es un rol mucho más sofisticado y, me atrevería a decir, hasta más humano.
+<br>
+(4:34) Mencionas la guía ética y el apoyo, y es precisamente ahí donde yo veo el límite fundamental de la máquina. Un algoritmo nociente no puede replicar la empatía genuina, la compasión intercultural o esa conexión humana que se forja en la confianza.
+<br>
+(4:50) No. Y estos elementos no son un extra bonito en la educación, son cruciales para el bienestar emocional del estudiante y para la cohesión social dentro del aula. La interacción humana es el andamiaje sobre el que se construye el aprendizaje profundo.
+<br>
+(5:05) De hecho, el material que analizamos advierte que ciertos algoritmos, sobre todo los diseñados con un fin de lucro, pueden incluso fomentar el aislamiento, creando burbujas de aprendizaje individuales que nos alejan de la colaboración. La IA debe ser un complemento, una herramienta al servicio del profesor, pero nunca un sustituto de la IA humana y la riqueza de aprender con y de otros.
+<br>
+(5:21) Pero es que lo que describes es un falso dilema. Nadie serio en este campo está proponiendo reemplazar la conexión humana con un chatbot. Al contrario, el argumento es que un sistema de IA bien implementado se convierte en el mejor aliado del docente para precisamente fortalecer esa conexión.
+<br>
+(5:38) Imagina esto, un gemelo generativo de asistente docente.Este asistente de IA se encarga de la instrucción repetitiva, de la práctica de habilidades, de responder las preguntas frecuentes a las 10 de la noche, de monitorear el progreso en los ejercicios.
+<br>
+(5:55) ¿Y qué hace el docente humano mientras tanto? Queda liberado para hacer lo que sólo él puede hacer, sentarse con el estudiante que tiene dificultades, organizar debates más profundos, mentorizar proyectos creativos y dedicar más tiempo y energía a ese apoyo socio emocional del que hablas.
+<br>
+(6:15) La tecnología se encarga de lo mecánico y así libera al humano para que se enfoque en lo trascendente.No es menos tiempo humano, es más tiempo humano de calidad.
+<br>
+(6:24) Entiendo el modelo, sí, pero esa delegación de la instrucción básica tiene consecuencias cognitivas que a mí me preocupan enormemente. Si dependemos en exceso de la IA generativa para obtener respuestas, corremos el riesgo de atrofiar la capacidad de los estudiantes para construir conocimiento por sí mismos.
+<br>
+(6:44) El aprendizaje no es sólo recibir información, es un proceso de lucha, de ensayo y error, de construcción social. ¿Qué pasa si creamos una generación de estudiantes que son excelentes para formular prompts, pero que han perdido la paciencia para el análisis profundo o la creatividad que nace del esfuerzo?
+<br>
+(6:59) Se convierten en consumidores pasivos de respuestas estándar y son respuestas que además no son para nada neutrales. Un sistema de IA que enseña historia, por ejemplo, y que fue entrenado con textos predominantemente de origen europeo, ¿cómo va a representar la historia de las civilizaciones precolombinas?
+<br>
+(7:18) Inevitablemente y sin mala intención, va a perpetuar una visión del mundo, marginando otras perspectivas.No es neutral.
+<br>
+(7:25) Ese punto sobre el sesgo es fundamental, y es cierto que es un riesgo. Sin embargo, ¿no es el sistema actual también sesgado? La diferencia es que el sesgo de un profesor es mucho más difícil de detectar y de corregir.
+<br>
+(7:36) El sesgo algorítmico, si los sistemas son transparentes, se puede medir, auditar y mitigar. Pero más allá de eso, creo que el pensamiento crítico no se elimina, se reenfoca en un nivel superior.
+<br>
+(7:47) La habilidad clave para el futuro no es memorizar la fecha de una batalla.Eso una IA te lo da en un segundo. La habilidad crucial es evaluar críticamente la respuesta de esa IA. Es enseñar al alumno a preguntar, ¿cuál es la fuente de información? ¿Qué perspectiva está omitiendo? ¿Cómo puedo contrastar este dato?
+<br>
+(8:11) La nueva alfabetización en IA consiste precisamente en eso, en aprender a interrogar, a desafiar y a colaborar con estas herramientas.El rol del docente se vuelve indispensable para guiar ese proceso. No se trata de consumir pasivamente, sino de dialogar activamente con la tecnología. Y el maestro es el moderador y el guía de ese diálogo.
+<br>
+(8:32) De acuerdo, pero esa alfabetización en IA que mencionas, ¿no es una solución que llega demasiado tarde? Primero exponemos al estudiante a una herramienta increíblemente persuasiva que genera contenido convincente al instante, y sólo después intentamos enseñarle a dudar de ella.
+<br>
+(8:52) ¿No estamos poniendo el carro delante de los bueyes? El impulso a aceptar la respuesta fácil y bien redactada es enorme. Y esto me lleva al punto más delicado de todos, la evaluación.Aquí es donde la autonomía profesional del docente choca frontalmente con la automatización.
+<br>
+(9:10) ¿Por qué lo ves como un choque? Yo lo veo más como una sinergia.
+<br>
+(9:16) ¡Sinergia! A ver, lo veo como un choque porque los propios marcos regulatorios, como la ley de IA de la Unión Europea, ya los clasifican como de alto riesgo.Y la razón es simple.
+<br>
+(9:24) Un algoritmo que califica un ensayo o un examen puede tener un sesgo imperceptible que impacte negativamente y de forma irreversible la trayectoria educativa de un joven. Pensemos en un sistema entrenado con ensayos que siguen una estructura muy rígida.
+<br>
+(9:42) Podría penalizar a un estudiante con una respuesta brillante y creativa sólo porque no se ajusta al patrón esperado. La autonomía del docente es poder decir, mira, el sistema le dio un 7, pero yo veo aquí originalidad y pensamiento profundo y le doy un 10.
+<br>
+(9:59) Esa capacidad de juicio, de ver más allá de la rúbrica, es humana.La naturaleza de caja negra de muchos de estos algoritmos nos impide entender su razonamiento y no podemos delegar juicios tan determinantes a un sistema que no rinde cuentas.
+<br>
+(10:11) Justamente ahí es donde el concepto de docente informado cobra todo su sentido. El objetivo no es la automatización ciega de la evaluación, sino potenciar el juicio del profesor con datos que antes eran inalcanzables.
+<br>
+(10:24) La IA puede proporcionar una evaluación formativa continua y una retroalimentación instantánea a cada estudiante en cada ejercicio que hace. Eso es humanamente imposible para un docente con una clase numerosa.
+<br>
+(10:44) Imagina poder ver un panel en tiempo real que te dice, oye, el 30% de la clase no entendió la diferencia entre mitosis y meiosis, y aquí están los tres estudiantes que más dificultades tienen.
+<br>
+(10:57) El sistema no pone la nota final, pero le da al profesor una radiografía precisa de su clase para que pueda intervenir quirúrgicamente donde más se necesita. Esto nos lleva al marco TPAC, que básicamente nos dice que la buena docencia con tecnología no es solo saber usar la herramienta.
+<br>
+(11:09) Es la intersección de tres saberes, el tecnológico, el pedagógico, o sea, el arte de cómo enseñar, y el del contenido. La IA es un nuevo y poderoso instrumento en ese conocimiento tecnológico, pero es el docente quien, con su pericia pedagógica, decide cómo y cuándo usarlo para lograr un impacto real.
+<br>
+(11:35) La IA ofrece los datos, el juicio humano informado los interpreta y actúa.
+<br>
+(11:45) Para concluir, mi postura se reafirma. La IA puede ser una herramienta poderosa para optimizar procesos y ofrecer datos, pero las competencias genuinamente humanas son las que definen a un gran educador.
+<br>
+(11:57) El juicio ético para navegar situaciones complejas, la empatía para conectar con un estudiante en problemas, la creatividad para inspirar curiosidad, y la capacidad de fomentar un pensamiento crítico que cuestione incluso a las propias herramientas tecnológicas.
+<br>
+(12:13) Estas habilidades no solo son irremplazables, sino que se vuelven más cruciales que nunca en un mundo saturado de respuestas automáticas. La tecnología debe estar siempre al servicio de una pedagogía centrada en el ser humano y no al revés.
+<br>
+(12:23) La supervisión, la responsabilidad y la calidez de la conexión humana deben permanecer en el centro innegociable del acto educativo.
+<br>
+(12:34) La oportunidad histórica de reimaginar profundamente su rol. Limitar la IA a la automatización de tareas administrativas es, la verdad, una falta de ambición.Es perder la oportunidad de una revolución que puede cerrar brechas educativas y personalizar el aprendizaje a una escala sin precedentes.
+<br>
+(12:50) El docente del futuro no es un vigilante de la máquina. Es un arquitecto de experiencias de aprendizaje, un experto que orquesta un entorno complejo y enriquecido por la IA para desarrollar las competencias que exige nuestro siglo.
+<br>
+(13:02) No es un paso atrás para la profesión. Es un salto cuántico hacia adelante, hacia un rol más estratégico, más creativo y, en última instancia, mucho más influyente.
+<br>
+(13:13) En lo que creo que ambos coincidimos es en que el desafío central no es tecnológico, sino profundamente humano y pedagógico.La pregunta no es qué puede hacer la tecnología, sino qué tipo de educación y, bueno, qué tipo de seres humanos queremos formar.
+<br>
+(13:32) Exactamente. La conversación sobre cómo diseñar, regular e implementar estos sistemas de manera que potencien la capacidad humana y los fines últimos de la educación debe continuar.
+<br>
+(13:45) El material que analizamos nos deja claro que hay un vasto territorio ético y práctico por explorar y que la reflexión crítica, liderada por los propios educadores, es más necesaria que nunca.
+
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marca modo embebido si está dentro de un iframe -->
+  <script>
+    (function markEmbeddedMode() {
+      try {
+        if (window.self !== window.top) {
+          document.documentElement.classList.add("embedded-mode");
+        }
+      } catch (e) {
+        /* ignore */
+      }
+    })();
+  </script>
+
+  <!-- Lógica del componente -->
+  <script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      const id = wrap.getAttribute('data-component-id') || 'media-component';
+      const audio = document.getElementById('audioEl');
+      const video = document.getElementById('videoEl');
+      const bar = document.getElementById('bar');
+
+      const trans = document.getElementById('trans');
+      const tHead = document.getElementById('tHead');
+      const tBody = document.getElementById('tBody');
+      const tIcon = document.getElementById('tIcon');
+
+      // Toggle transcript
+      tHead.addEventListener('click', () => {
+        trans.classList.toggle('open');
+        tIcon.textContent = trans.classList.contains('open') ? '▲' : '▼';
+      });
+
+      // --- Sincronización: audio principal controla el video de fondo ---
+      function syncPlay() {
+        if (video) {
+          video.play().catch(() => { });
+        }
+      }
+      function syncPause() {
+        if (video) { video.pause(); }
+      }
+      function syncEnd() {
+        if (video) {
+          video.pause();
+          try { video.currentTime = 0; } catch (e) { }
+        }
+      }
+
+      audio.addEventListener('play', syncPlay);
+      audio.addEventListener('pause', syncPause);
+      audio.addEventListener('ended', syncEnd);
+
+      // --- Progreso basado en AUDIO ---
+      function tick() {
+        const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const c = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const pct = d > 0 ? Math.min(100, Math.round((c / d) * 100)) : 0;
+        bar.style.width = pct + '%';
+        post(pct);
+      }
+
+      ['timeupdate', 'seeked', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        audio.addEventListener(ev, tick);
+      });
+
+      ['timeupdate', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        video.addEventListener(ev, tick);
+      });
+
+      if (!audio.paused) syncPlay();
+
+      tick();
+    })();
+  </script>
+</body>
+
+</html>

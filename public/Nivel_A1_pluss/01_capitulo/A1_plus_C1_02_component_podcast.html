@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente – Medios de comunicación</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .app-content {
+      flex: 1;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* lo que desborda se controla dentro */
+    }
+
+    .comp-wrap {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1.6fr 1.1fr;
+      /* izquierda media, derecha transcripción */
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "head head"
+        "media trans";
+      column-gap: 16px;
+      row-gap: 10px;
+      background: #fff;
+    }
+
+    header {
+      grid-area: head;
+      padding: 4px 2px 4px 2px;
+    }
+
+    /* Zona media: video + audio a la izquierda */
+    .media {
+      grid-area: media;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .player {
+      width: 100%;
+      background: #c5c7cc;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .player video,
+    .player iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Garantiza que no se recorte */
+      background: #000;
+      border: 0;
+    }
+
+    /* Audio siempre visible con controles */
+    .media audio {
+      width: 100%;
+      min-height: 40px;
+      height: auto;
+      display: block !important;
+      position: relative !important;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+      background: #f0f0f0;
+    }
+
+    /* Transcripción a la derecha, con scroll interno */
+    .transcript {
+      grid-area: trans;
+      border-radius: 6px;
+      border: 1px solid #dcdcdc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .trans-head {
+      background: color-mix(in srgb, var(--accent) 80%, white);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 14px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .trans-body {
+      display: none;
+      padding: 12px 14px;
+      color: var(--muted);
+      background: #fafafa;
+      line-height: 1.5;
+      max-height: 330px;
+      /* scroll interno en desktop */
+      overflow: auto;
+    }
+
+    .transcript.open .trans-body {
+      display: block;
+      height: 100%;
+    }
+
+    html.embedded-mode body {
+      align-items: stretch !important;
+      justify-content: center !important;
+    }
+
+    html.embedded-mode .frame {
+      box-shadow: none !important;
+      padding: 10px !important;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+
+      .frame {
+        height: 100% !important;
+
+      }
+
+      .app-content {
+        padding: 12px 14px 14px !important;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 2fr 3fr;
+      }
+
+      header {
+        padding: 0 2px 2px 2px;
+      }
+
+      .media {
+        padding: 0;
+      }
+
+      .transcript {
+        margin: 0;
+      }
+
+      .app-title {
+        font-size: 16px;
+      }
+
+      .player {
+        min-height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <!-- TÍTULO tipo component_classification -->
+        <header class="top-bar">
+          <h1 class="app-title">¿Qué es notebook lm y cómo se vincula con el uso ético de la IA?</h1>
+        </header>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <section class="comp-wrap" data-component-id="media-001">
+            <header>
+              <!-- Ya no usamos <h1> aquí; solo texto de apoyo -->
+              <p class="intro">
+                No te pierdas este podcast, en él podrás aprender sobre la IA en un contexto pedagógico y la gran aliada que es
+                cuando se usa responsablemente, además obtendrás información sobre la herramienta <strong>Notebook LM</strong>.
+                ¡Escúchalo y sorpréndete con los alcances de la IA en educación!
+              </p>
+              <p class="callout">Usa los controles del audio para reproducir/pausar.</p>
+            </header>
+
+            <div class="media">
+              <div class="player">
+                <video id="videoEl" muted loop playsinline preload="metadata" poster="">
+                  <source src="../podcast/animacion_nivel1.mp4" type="video/mp4" /> 
+                </video>
+              </div>
+
+              <audio id="audioEl" controls preload="metadata">
+                <source src="../podcast/A1_plus_C1_component_podcast.mp3" 
+                  type="audio/mpeg" />
+                Tu navegador no soporta audio HTML5.
+              </audio>
+            </div>
+
+            <section class="transcript" id="trans">
+              <div class="trans-head" id="tHead">
+                Transcripción
+                <span id="tIcon" aria-hidden="true">▼</span>
+              </div>
+              <div class="trans-body" id="tBody">
+                
+              (0:00) Hola y bienvenidos. Hoy vamos a meternos de lleno en una petición que nos ha llegado de un grupo de docentes de primaria y bachillerato. Y es que la inteligencia artificial ya está aquí, ha llegado a las aulas, y la pregunta del millón es ¿cómo la usamos para que sea una aliada de verdad? Algo práctico y, sobre todo, seguro.
+<br>
+(0:21) Para responder a esto, nos vamos a centrar en una herramienta de Google, Notebook LM. Nos hemos basado solo en sus guías oficiales y tutoriales. La idea es hacer un recorrido claro, desde cero hasta lo más avanzado, para que cualquiera pueda decidir si esto le sirve.
+<br>
+(0:37) Así que, bueno, vamos a desgranar esto a fondo. Perfecto.
+<br>
+(0:41) Pues, a ver, para empezar, hay que aclarar qué es Notebook LM, porque el nombre puede confundir un poco.
+<br>
+(0:48) No es el típico chatbot que te escribe un poema, ¿sabes? Es, más bien, un asistente de investigación personal. Y su gran diferencia, que es lo más importante, es que no crea contenido de la nada. Trabaja, y esto es clave, exclusivamente con las fuentes que tú le das.
+<br>
+(1:03) A ver, un momento. Eso ataca directamente a la mayor preocupación de cualquier docente, la fiabilidad. Estamos ya un poco cansados de oír hablar de IA's que alucinan, que se inventan datos, fechas... Vamos, algo que en un aula es inaceptable.
+<br>
+(1:21) ¿Esto lo soluciona de verdad? Lo aborda de raíz. Su característica principal es que es una IA basada en fuentes, o source-grounded, como dicen en inglés. Esto significa que sus respuestas se basan única y exclusivamente en los documentos que tú has subido.
+<br>
+(1:36) Si la información no está en tus fuentes, simplemente no te la puede dar. O sea, que si subo tres textos sobre el Antiguo Egipto, no me va a empezar a hablar de la Revolución Francesa. Exactamente.
+<br>
+(1:47) El riesgo de que se invente cosas es mínimo, casi nulo. Y fíjate, para el aula, tiene una función que es una maravilla pedagógica. Las citas en línea.
+<br>
+(1:56) Cada dato que te da la IA, cada frase, lleva un numerito al lado. Si pasas el ratón, te muestra el trozo exacto del documento original. Y si haces clic, te lleva directamente a ese párrafo.
+<br>
+(2:07) O sea, no es un créetelo, es un compruébalo. Fomenta que el alumnado no se quede solo con la respuesta, sino que vaya a la fuente. Exacto.
+<br>
+(2:15) Es que es una herramienta para enseñar a investigar de verdad, a citar, a verificar, que son habilidades fundamentales, ¿no? Totalmente. Vale, la premisa me convence. Pongámonos en la piel de un profe.
+<br>
+(2:28) Abre Notebook LM por primera vez. ¿Qué es lo que ve? Pues se va a encontrar con una interfaz muy, muy limpia. Minimalista.
+<br>
+(2:36) Un botón grande que pone «Crear nuevo cuaderno». Poco más. Y el concepto de cuaderno es importante.
+<br>
+(2:42) Es como una carpeta de proyecto. Un cuaderno para la unidad del Antiguo Egipto, otro para analizar el Quijote. Y lo que metes en el cuaderno de Egipto se queda ahí.
+<br>
+(2:52) No se mezcla con el Quijote. Correcto. Son espacios de trabajo totalmente independientes.
+<br>
+(2:57) La IA de un cuaderno solo sabe lo que hay en ese cuaderno. Así, el análisis siempre está centrado. Vale. El profe ya tiene su cuaderno.
+<br>
+(3:05) Y ahora viene lo bueno. ¿Qué puede meter ahí? ¿Solo PDFs? Aquí es donde la cosa se pone muy interesante.
+<br>
+(3:11) La variedad es enorme. Por supuesto, los clásicos. PDF, Google Docs, archivos de texto... Incluso puede leer el texto de las presentaciones de Google Slides.
+<br>
+(3:20) Ajá. Pero va mucho más allá. Puedes pegar enlaces a páginas web, por ejemplo... Espera, espera.
+<br>
+(3:25) ¿Me estás diciendo que puedo pegar un enlace a un vídeo de YouTube, un documental de una hora, y lo entiende? Entiende la transcripción. La IA extrae todo el texto de los subtítulos del vídeo y lo mete como si fuera una fuente más. ¡Qué pasada! Imagina las posibilidades.
+<br>
+(3:43) Documentales, conferencias... Y no solo vídeo. También admite archivos de audio, como MP3. O sea que un profesor podría grabar una entrevista a un experto, subir el audio, y Notebook LM lo transcribe y le permite hablar con el contenido de esa entrevista.
+<br>
+(3:58) Es justo eso. Además de poder pegar texto directamente, claro, la flexibilidad es total. Y la capacidad es asombrosa.
+<br>
+(4:06) Cada cuaderno admite hasta 50 fuentes, pero puede procesar hasta 25 millones de palabras. Para que nos hagamos una idea, eso es como analizar el Quijote más de 400 veces. Vale, el profe ya ha subido sus PDFs, un documental de YouTube, un par de audios y sus notas.
+<br>
+(4:24) Tiene un cuaderno muy completo. ¿Y ahora qué hace con todo eso? Pues ahora entra el corazón de la herramienta, que se divide en dos, el chat y la sección de estudio. El chat es su asistente de investigación.
+<br>
+(4:37) Es una conversación normal en lenguaje natural donde le haces preguntas sobre tus fuentes. Por ejemplo, podría preguntarle, hazme una lista de todos los faraones mencionados en los textos y órdenalos cronológicamente. Por ejemplo.
+<br>
+(4:51) O algo más complejo como, compara los rituales de momificación del libro de texto con los que se explican en el documental. Señala similitudes y diferencias. Y la IA te responde, siempre citando sus fuentes con los numeritos que decíamos antes.
+<br>
+(5:05) Ya. Además, puedes seleccionar qué fuentes usar para cada pregunta. Si solo quieres que se base en un artículo, pues lo marcas y listo.
+<br>
+(5:13) ¿Copie y pegue? Redacto un ensayo sobre el Nilo. Y deberes hechos. Es una preocupación muy legítima, claro.
+<br>
+(5:19) Pero ahí entra el papel del docente. Primero, como todo viene con citas, el profesor puede exigir que el alumno explique qué dice la cita. Uno, dos y tres.
+<br>
+(5:28) Le obliga a volver a la fuente. Y segundo, la IA es buena resumiendo y conectando, pero no tiene opinión propia. La tarea del alumno ya no es tanto encontrar la información, sino interpretarla, criticarla y construir su propio argumento.
+<br>
+(5:40) Cambia el enfoque del trabajo. Vale, es una buena matización. Pasemos al otro panel, el de estudio.
+<br>
+(5:46) Si el chat GPT es para investigar, ¿qué es esto? Yo lo llamo el centro de transformación de contenido. Es donde la IA coge todas las fuentes y con un clic las convierte en recursos educativos listos para usar. Esto ahorra un tiempo brutal.
+<br>
+(5:59) ¿Qué tipo de recursos puede crear? Pues mira, para empezar, una guía de estudio completa o un documento de preguntas frecuentes. Te identifica los conceptos clave y te prepara un repaso. También puede crear un mapa mental interactivo, un diagrama visual que conecta las ideas.
+<br>
+(6:16) Perfecto para estudiantes más visuales. Lo de los mapas mentales me parece un puntazo. Pero, ¿y para evaluar? Para eso tienes la opción de crear fichas de estudio o cuestionarios.
+<br>
+(6:27) Le puedes pedir que degenere, no sé, 15 preguntas sobre todo el material e incluso ajustar la dificultad. Fácil, medio o difícil. Puedes tener un test rápido en 30 segundos.
+<br>
+(6:37) Suena increíblemente útil, pero he oído que hay una función que va un paso más allá. Algo con el audio. Ah, sí.
+<br>
+(6:45) Esa es probablemente la función más innovadora. Los resúmenes en audio. Y no, no es una voz robótica leyendo un texto.
+<br>
+(6:53) Va mucho más allá. ¿Cómo funciona? Puedes elegir varios formatos. El más sorprendente se llama análisis profundo.
+<br>
+(7:00) La herramienta genera una conversación de audio entre dos presentadores de IA con voces distintas que debaten y analizan las ideas de tus fuentes. Es literalmente como encargar un podcast a medida sobre tus materiales de clase. ¡Ostras!
+<br>
+(7:15) Y hay otros como el breve, un resumen de dos minutos o el debate.
+<br>
+(7:20) Y se puede generar en más de 80 idiomas. Fíjate, eso que comentas va más allá de la comodidad. Transforma el acceso al material.
+<br>
+(7:29) Para un alumno con dislexia o alguien que aprende escuchando, esto es una puerta de entrada a textos que, de otra forma, serían un muro. Has dado en el clavo. Esa es la implicación pedagógica real.
+<br>
+(7:40) Y hay un modo interactivo, aun en pruebas, que te permite unirte a esa conversación con tu voz, hacer preguntas y que te respondan. Y, muy importante, no guardan tu voz. Vale, la teoría suena genial, pero vamos a lo práctico.
+<br>
+(7:55) Un profesor con una pila de exámenes que corregir. ¿Cómo se traduce esto en una clase mejor el lunes? Pues mira, para la preparación del docente es inmenso. Yo mismo subí las actas de tres claustros, documentos largos y densos, y le pedí.
+<br>
+(8:11) Extrae los puntos de acción clave de cada reunión. Me ahorró una hora de relectura. Ahora imagina a un profe de ciencias que sube el currículo, su libro y cinco artículos nuevos.
+<br>
+(8:21) Le puede preguntar. Identifica las desconexiones entre mi libro de texto y los últimos artículos, o sugiere tres proyectos prácticos basados en esto. Es un asistente de planificación curricular, básicamente.
+<br>
+(8:34) ¿Y con los alumnos? ¿Cómo lo usaría el profe en clase? Pues podría preparar un cuaderno sobre Egipto y compartirlo en modo solo lectura. La tarea podría ser, usad el chat para encontrar tres pruebas de que los trabajadores de las pirámides no eran esclavos. Citad la fuente exacta.
+<br>
+(8:51) Has dicho compartir, y eso abre dos temas cruciales, colaboración y privacidad. ¿Se puede trabajar en equipo en un cuaderno? Sí, puedes invitar a un colega como editor y preparáis la unidad juntos, o generar un enlace público para que toda la clase acceda como si fuera un libro de texto interactivo con el que pueden dialogar. ¿Y la privacidad? Que es la pregunta del millón para cualquier centro.
+<br>
+(9:15) Si el alumnado hace preguntas, ¿esos datos se usan para entrenar a los modelos de Google? La respuesta oficial de Google es un no, rotundo. Y esto es vital. Ni los documentos que subes ni las conversaciones se usan para entrenar sus modelos.
+<br>
+(9:30) Y en las cuentas de Google World Space for Education, las que usan los centros, garantizan que ningún revisor humano accederá a esas interacciones. Los datos del aula se quedan en el aula. Eso es clave, desde luego.
+<br>
+(9:43) Entonces, si tuviéramos que resumir la idea central, ¿cuál sería? Que Notebook LM no es un creador de contenido genérico que se inventa cosas. Es un potenciador del material que el docente ya tiene y en el que confía. Su enfoque en las fuentes y la facilidad para verificarlas lo convierten en un compañero de trabajo muy potente.
+<br>
+(10:02) O sea que la idea no es que la IA dé la clase por ti. Para nada. La idea es que la IA te quite el trabajo pesado.
+<br>
+(10:10) Resumir, buscar, crear un borrador de un cuestionario. Para que el docente pueda dedicar su tiempo a lo que ninguna máquina puede hacer. Motivar, resolver dudas, fomentar el debate y conocer a sus alumnos.
+<br>
+(10:24) No busca reemplazar, busca optimizar. Pues, con esa idea, me gustaría lanzar una reflexión final, sobre todo para quienes nos escuchan y se dedican a la enseñanza. Ahora que la IA puede generar guías de estudio, resúmenes y mapas conceptuales a partir de cualquier texto en segundos, ¿cómo podría cambiar esto no solo la forma en que preparamos las clases, sino también lo que consideramos que es estudiar o hacer los deberes para la próxima generación?
+
+
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marca modo embebido si está dentro de un iframe -->
+  <script>
+    (function markEmbeddedMode() {
+      try {
+        if (window.self !== window.top) {
+          document.documentElement.classList.add("embedded-mode");
+        }
+      } catch (e) {
+        /* ignore */
+      }
+    })();
+  </script>
+
+  <!-- Lógica del componente -->
+  <script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      const id = wrap.getAttribute('data-component-id') || 'media-component';
+      const audio = document.getElementById('audioEl');
+      const video = document.getElementById('videoEl');
+      const bar = document.getElementById('bar');
+
+      const trans = document.getElementById('trans');
+      const tHead = document.getElementById('tHead');
+      const tBody = document.getElementById('tBody');
+      const tIcon = document.getElementById('tIcon');
+
+      // Toggle transcript
+      tHead.addEventListener('click', () => {
+        trans.classList.toggle('open');
+        tIcon.textContent = trans.classList.contains('open') ? '▲' : '▼';
+      });
+
+      // --- Sincronización: audio principal controla el video de fondo ---
+      function syncPlay() {
+        if (video) {
+          video.play().catch(() => { });
+        }
+      }
+      function syncPause() {
+        if (video) { video.pause(); }
+      }
+      function syncEnd() {
+        if (video) {
+          video.pause();
+          try { video.currentTime = 0; } catch (e) { }
+        }
+      }
+
+      audio.addEventListener('play', syncPlay);
+      audio.addEventListener('pause', syncPause);
+      audio.addEventListener('ended', syncEnd);
+
+      // --- Progreso basado en AUDIO ---
+      function tick() {
+        const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const c = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const pct = d > 0 ? Math.min(100, Math.round((c / d) * 100)) : 0;
+        bar.style.width = pct + '%';
+        post(pct);
+      }
+
+      ['timeupdate', 'seeked', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        audio.addEventListener(ev, tick);
+      });
+
+      ['timeupdate', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        video.addEventListener(ev, tick);
+      });
+
+      if (!audio.paused) syncPlay();
+
+      tick();
+    })();
+  </script>
+</body>
+
+</html>

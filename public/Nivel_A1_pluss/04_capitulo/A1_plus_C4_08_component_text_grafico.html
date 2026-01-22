@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente TEXTO GRAFICO</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .comp-wrap {
+      height: 100%;
+      background: #fff;
+      border-radius: var(--radius-card);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "head head" "left right";
+      overflow: hidden;
+    }
+
+    header {
+      grid-area: head;
+      padding: 14px 18px;
+      text-align: center !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ===========================
+   COLUMNAS
+=========================== */
+    .left {
+      grid-area: left;
+      padding: 18px 22px;
+      color: var(--muted);
+      line-height: 1.6;
+      overflow: auto;
+    }
+
+    .left p {
+      margin: 0 0 12px;
+    }
+
+    .right {
+      grid-area: right;
+      padding: 18px;
+      background: #f6f7f9;
+      border-left: 1px solid #ececec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===========================
+   MEDIA
+=========================== */
+    .media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c5c7cc;
+      color: #fff;
+      font: 600 14px Arial, Helvetica, sans-serif;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .media>* {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+      border: 0;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===========================
+   PANEL NARRATIVO
+=========================== */
+    .panel {
+      background: var(--fondo);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .panel p {
+      margin: 0 0 10px;
+    }
+
+    /* ===========================
+   HIGHLIGHT BOXES
+=========================== */
+    .highlight-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+
+    .highlight-box p {
+      margin: 4px 0;
+    }
+
+    /* ===========================
+   GRID DE ELEMENTOS
+=========================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-item {
+      background: color-mix(in srgb, var(--accent) 15%, white);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ===========================
+   RESPONSIVE
+=========================== */
+    @media(max-width:700px) {
+      .app-root {
+        padding: 6px;
+        max-width: 100%;
+        max-height: 540px;
+      }
+
+      .frame {
+        padding: 8px;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "head" "right" "left";
+      }
+
+      header {
+        padding: 10px 12px;
+      }
+
+      .left {
+        padding: 14px;
+      }
+
+      .right {
+        padding: 14px;
+        min-height: 200px;
+       }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+
+      <section class="comp-wrap" data-component-id="comp-001">
+
+        <header>
+          <h1 class="centered-text template">Protocolo de Respuesta Ante Sesgo en IA</h1>
+          <h2 class="centered-text">Toma de decisiones críticas frente a un evento concreto</h2>
+        </header>
+
+        <article class="left">
+          <aside class="panel overflow-auto">
+
+            <p>En esta oportunidad, ejecutarás un simulacro de decisión crítica frente a la aparición de respuestas con sesgo dadas 
+              por una inteligencia artificial.</p>
+            <p>Actuarás como el "humano en el bucle" <em>(human-in-the-loop)</em> para detectar y mitigar un sesgo algorítmico en un sistema 
+              de predicción escolar. Analiza el escenario y sigue las instrucciones.</p>
+            <p><strong>Registra tus respuestas y propuestas en un documento</strong></p>
+
+            <div class="highlight-box bg-template">
+              <p><strong>Escenario hipotético:</strong></p>
+              <p>Tu centro educativo ha implementado <strong>"Edu-Predict"</strong>, un sistema de IA que analiza datos históricos para 
+                identificar a estudiantes con "alto riesgo de deserción" y asignarles automáticamente tutorías de refuerzo. 
+                Sin embargo, notas que el sistema ha marcado al 80% de los estudiantes que hablan una lengua minoritaria como "de alto riesgo", 
+                a pesar de que muchos tienen excelentes calificaciones.</p>
+            </div>
+
+            <br>
+            <p><strong>Paso 1.</strong> Detección - Diagnóstico del Sesgo</p>
+            <p>Identifica el origen del problema utilizando los tipos de sesgo. Responde brevemente:</p>
+            <ul>
+              <li>¿Es posible que el sistema se haya entrenado con una muestra no representativa que asocia erróneamente la lengua con el fracaso escolar?</li>
+              <li>¿Refleja este resultado una discriminación histórica de la institución hacia ciertos grupos lingüísticos que ahora la IA está "automatizando"?</li>
+              <li>¿Se debe el error a una falta de conocimiento del modelo sobre el contexto cultural actual de los estudiantes?</li>
+            </ul>
+            <p>Esto te permite abordar el escenario desde la raíz propia del sesgo y decidir sobre qué tomar acciones.</p>
+
+            <br>
+            <p><strong>Paso 2.</strong> Acción - Corrección Inmediata</p>
+            <p>Debe intervenir para que la tecnología no vulnere el derecho a la educación ni la libertad individual del estudiante. 
+              Diseña un "Protocolo de Intervención Humana" respondiendo:</p>
+            <ul>
+              <li><strong>Anulación de Mando:</strong> ¿En qué momento decidiré ignorar la recomendación de la IA para evitar un daño al estudiante?</li>
+              <li><strong>Transparencia Procedimental:</strong> ¿Cómo explicaré al estudiante y a sus padres "por qué" y "cómo" la IA tomó esa decisión y qué criterios usé para corregirla?</li>
+              <li><strong>Validación Constructiva:</strong> ¿Qué datos adicionales (que la IA ignoró) incluiré para demostrar que el estudiante no está en riesgo (ej. participación en clase, proyectos creativos, desempeño general)?</li>
+            </ul>
+
+            <br>
+            <p><strong>Paso 3.</strong> Mitigación - Estrategia a Largo Plazo</p>
+            <p>Para que no se repita, plantea una acción de mitigación permanente con ayuda de estos interrogantes:</p>
+            <ul>
+              <li><strong>Capacidad y Cultura:</strong> ¿Cómo informaré y formaré a colegas para que no caigan en la "complacencia automatizada" (confiar ciegamente en el sistema)?</li>
+              <li><strong>Contenido y Soluciones:</strong> ¿Qué requisitos de diversidad lingüística y cultural exigiré a los proveedores o creadores de la IA antes de volver a usar la herramienta?</li>
+              <li><strong>Rendición de Cuentas:</strong> ¿Qué canal de recurso y apelación crearé para que los estudiantes afectados puedan impugnar decisiones de la IA en el futuro?</li>
+            </ul>
+
+            <br>
+            <div class="highlight-box bg-template">
+              <p>Exporta el documento realizado a PDF/Doc y nómbralo:</p>
+              <p><em>Protocolo_sesgo_IA_[Apellido].pdf/docx</em></p>
+              <p><strong>Nota: Recuerda guardar el archivo y tenerlo presente para la elaboración del dossier final.</strong></p>
+            </div>
+
+            <p>Al finalizar este simulacro habrás aplicado conceptos clave de ética en IA:</p>
+            <div class="highlight-box bg-template">
+              <p><strong>Humano en el bucle:</strong> La intervención humana es necesaria para asegurar que la IA no socave la autonomía ni provoque efectos adversos (valor de lo humano).</p>
+              <p><strong>Transparencia y Explicabilidad:</strong> No basta con saber "qué" decidió la IA, sino "cómo" y "por qué", especialmente en contextos de alto riesgo como la evaluación educativa.</p>
+              <p><strong>Justicia y No Discriminación:</strong> La IA debe ser diseñada para evitar que los sesgos de los datos se conviertan en barreras reales para el aprendizaje.</p>
+              <br>
+              <p>Implementa este protocolo siempre que encuentres sesgo en respuestas dadas por IA y toma la inciativa de realizar una versión para estudiantes.</p>
+            </div>
+
+          
+          </aside>
+        </article>
+
+        <aside class="right">
+          <div class="media">
+            <img src="../images/A1_plus_C4_08_component_text_grafico.webp" alt="">
+          </div>
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        document.body.classList.add('embedded-mode');
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (window.self !== window.top) setEmbedded();
+        } catch (e) { setEmbedded(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente – Medios de comunicación</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .app-content {
+      flex: 1;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* lo que desborda se controla dentro */
+    }
+
+    .comp-wrap {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1.6fr 1.1fr;
+      /* izquierda media, derecha transcripción */
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "head head"
+        "media trans";
+      column-gap: 16px;
+      row-gap: 10px;
+      background: #fff;
+    }
+
+    header {
+      grid-area: head;
+      padding: 4px 2px 4px 2px;
+    }
+
+    /* Zona media: video + audio a la izquierda */
+    .media {
+      grid-area: media;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .player {
+      width: 100%;
+      background: #c5c7cc;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .player video,
+    .player iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Garantiza que no se recorte */
+      background: #000;
+      border: 0;
+    }
+
+    /* Audio siempre visible con controles */
+    .media audio {
+      width: 100%;
+      min-height: 40px;
+      height: auto;
+      display: block !important;
+      position: relative !important;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+      background: #f0f0f0;
+    }
+
+    /* Transcripción a la derecha, con scroll interno */
+    .transcript {
+      grid-area: trans;
+      border-radius: 6px;
+      border: 1px solid #dcdcdc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .trans-head {
+      background: color-mix(in srgb, var(--accent) 80%, white);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 14px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .trans-body {
+      display: none;
+      padding: 12px 14px;
+      color: var(--muted);
+      background: #fafafa;
+      line-height: 1.5;
+      max-height: 330px;
+      /* scroll interno en desktop */
+      overflow: auto;
+    }
+
+    .transcript.open .trans-body {
+      display: block;
+      height: 100%;
+    }
+
+    html.embedded-mode body {
+      align-items: stretch !important;
+      justify-content: center !important;
+    }
+
+    html.embedded-mode .frame {
+      box-shadow: none !important;
+      padding: 10px !important;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+
+      .frame {
+        height: 100% !important;
+
+      }
+
+      .app-content {
+        padding: 12px 14px 14px !important;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 2fr 3fr;
+      }
+
+      header {
+        padding: 0 2px 2px 2px;
+      }
+
+      .media {
+        padding: 0;
+      }
+
+      .transcript {
+        margin: 0;
+      }
+
+      .app-title {
+        font-size: 16px;
+      }
+
+      .player {
+        min-height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <!-- TÍTULO tipo component_classification -->
+        <header class="top-bar">
+          <h1 class="app-title">El triángulo docente–IA–estudiante</h1>
+        </header>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <section class="comp-wrap" data-component-id="media-001">
+            <header>
+              <!-- Ya no usamos <h1> aquí; solo texto de apoyo -->
+              <p class="intro">
+                No te pierdas este podcast, en él podrás aprender sobre un bloque conceptual muy importante, con él podrás tomar decisiones sobre las herramientas de IA que utilizas en clase con autoridad y criterio pedagógico.
+                ¡Escúchalo y sorpréndete con los alcances de la IA en educación!
+              </p>
+              <p class="callout">Usa los controles del audio para reproducir/pausar.</p>
+            </header>
+
+            <div class="media">
+              <div class="player">
+                <video id="videoEl" muted loop playsinline preload="metadata" poster="">
+                  <source src="../podcast/animacion_nivel1.mp4" type="video/mp4" /> 
+                </video>
+              </div>
+
+              <audio id="audioEl" controls preload="metadata">
+                <source src="../podcast/A1_plus_C3_02_component_podcast.m4a" 
+                  type="audio/mpeg" />
+                Tu navegador no soporta audio HTML5.
+              </audio>
+            </div>
+
+            <section class="transcript" id="trans">
+              <div class="trans-head" id="tHead">
+                Transcripción
+                <span id="tIcon" aria-hidden="true">▼</span>
+              </div>
+              <div class="trans-body" id="tBody">
+              
+              (0:00) A ver, durante muchísimo tiempo, la ecuación en el aula era, pues muy simple, ¿no? Un docente, un estudiante, y ya. Pero si algo nos dejan claro las fuentes que tenemos hoy, de la Unesco, de la Comisión Europea, es que ya hay un tercer actor en el salón. Uno que, además, no pidió permiso, y que, bueno, llegó para quedarse.La inteligencia artificial.
+<br>
+(0:27) Totalmente. Y no es un cambio pequeño, ¿eh? Es que rediseña toda la dinámica. Las fuentes de la Unesco, de hecho, lo describen de una forma muy gráfica. Hablan de un nuevo triángulo. Docente y a estudiante.
+<br>
+(0:41) O sea, la tecnología ya no es una simple herramienta que usas de vez en cuando. Ahora está en medio, mediando la relación con el conocimiento y con el propio estudiante. Justo en medio.Y la pregunta que a todos nos surge es, bueno, ¿qué se supone que debe hacer un educador con esto?
+<br>
+(1:00) La buena noticia, y creo que es un alivio, es que la respuesta no es, tienes que aprender a programar. Para nada. Los documentos apuntan a algo mucho más humano. A convertirte en una especie de guía crítico, de curador responsable en este mundo digital. Precisamente. Se trata de enseñar con el ejemplo.
+<br>
+(1:21) Y para entender cómo, hoy vamos a meternos con tres conceptos, tres pilares que son como el hilo conductor de todas estas guías. A ver. El primero es la transparencia.O sea, poder entender qué hace la herramienta. El segundo, la trazabilidad, que es saber quién responde si algo sale mal. Y el tercero, que es el más práctico, es la selección crítica. El arte de elegir y usar estas herramientas con sabiduría.
+<br>
+(1:49) O sea que el objetivo final no es dominar la tecnología, sino modelar frente a los estudiantes cómo se interactúa con ella de forma consciente, segura. Quizá esa es la lección más importante hoy en día. Esa es la misión fundamental que proponen estos marcos, sí.
+<br>
+(2:04) De acuerdo. Antes de meternos de lleno en el primer pilar, hay una idea que parece ser como el cimiento de todo, ¿no? Todas las fuentes insisten en que la IA debe estar al servicio de las personas, que su fin último es el bienestar humano.Esto viene directo de la UNESCO. Y es clave empezar por ahí, porque define toda la filosofía.
+<br>
+(2:25) En el aula, esto se traduce en algo muy concreto. La IA no está para reemplazar al docente. Está para aumentar sus capacidades. Las guías son muy enfáticas en que el rol del educador, al fomentar la empatía, el pensamiento crítico, la colaboración, eso, eso es insustituible.
+<br>
+(2:44) Claro. La tecnología es un medio, un andamio. No es el edificio completo. Un punto de partida que lo cambia todo. Bien, vamos entonces al primer pilar. Transparencia.Suena un poco técnico como para ingenieros. ¿Qué significa realmente para, no sé, un profesor de literatura o de historia?
+<br>
+(3:04) Es una excelente pregunta, porque hay que desmitificarlo. No se trata de leer código, para nada. Las directrices de la Comisión Europea lo aterrizan con lo que llaman preguntas orientativas. Una de ellas es, por ejemplo, ¿entiende el profesorado cómo funcionan los algoritmos de evaluación o de personalización que están usando?
+<br>
+(3:26) A ver si entiendo. No me piden que sepa programar el algoritmo, pero sí que entienda su lógica. Exacto. ¿Y eso qué significa en la práctica? Si uso un sistema que adapta los ejercicios de matemáticas, ¿qué necesito saber?
+<br>
+(3:40) Necesitas poder responder. En base a qué criterios decide que a este estudiante le toca un problema más difícil y a este otro uno más fácil. ¿Se basa solo en la última respuesta o considera el historial de las últimas semanas? ¿Mide la velocidad con la que responde? Entender esa lógica te permite ver si su criterio pedagógico se alinea con el tuyo.
+<br>
+(4:06) Y te lleva a la pregunta más importante, ¿con qué datos fue entrenado este sistema? Y aquí es donde la cosa se pone buena, porque si no sabemos eso, estamos volando a ciegas. Totalmente.
+<br>
+(4:18) Y por eso la nueva regulación europea de EIA da un paso que parece pequeño, pero es gigante. Exige a los proveedores que publiquen resúmenes de los datos que usaron para entrenar sus sistemas. Esto, para la educación, es un cambio radical.
+<br>
+(4:35) De repente, una escuela puede preguntar, a ver, esta EIA que recomienda lecturas, ¿con qué la entrenaron? Si fue entrenada, por ejemplo, solo con literatura europea del siglo XIX, es muy probable que ignore sistemáticamente autores latinoamericanos, asiáticos, africanos.
+<br>
+(4:55) Claro. La herramienta funciona, pero está reforzando una visión del mundo súper limitada. Y el resultado es que perpetúa un sesgo sin que nadie se dé cuenta. El profe cree que está personalizando, pero en realidad está limitando el universo cultural de sus estudiantes.
+<br>
+(5:12) Exactamente.Y esto nos lleva a la necesidad de auditar los resultados. La guía de la UNESCO sobre EIA generativa es muy directa. Sugiere verificar si las herramientas producen información falsa o contenido problemático, pero sin un mínimo de transparencia, esa auditoría es imposible.
+<br>
+(5:31) Es como si un mecánico te dijera que tu coche está perfecto, pero que no puedes abrir el capó para verificarlo. ¿Confiarías? Imposible. Para nada.Y esa desconfianza me lleva a una pregunta inmediata. Digamos que sí, que abro el capó y descubro que algo está mal. Que una EIA califique injustamente a un grupo de estudiantes.
+<br>
+(5:50) ¿Y ahora qué? ¿A quién le reclamo? ¿Al software? Esa es la transición perfecta al segundo pilar. La trazabilidad. Y aquí las fuentes son unánimes y muy firmes. La responsabilidad final es siempre humana. No se le puede echar la culpa a la máquina.
+<br>
+(6:07) El marco de la UNESCO lo llama responsabilidad humana. La culpa no es del algoritmo, sino de una cadena de actores. Los que lo crearon, la institución que lo compró, y en última instancia el docente que decide cómo y cuándo usarlo en su clase.
+<br>
+(6:25) Entiendo la idea de la cadena, pero ¿en la práctica no se corre el riesgo de que la responsabilidad se diluya? ¿El desarrollador culpará a la escuela, la escuela al docente, y al final nadie es responsable? Ese es el riesgo, sí.Y es un punto crítico.
+<br>
+(6:41) Para evitar que toda la carga caiga sobre el docente, las guías proponen un mecanismo institucional muy interesante. Crear una lista blanca de herramientas de IA. ¿Una lista blanca? Sí. Esto significa que la propia escuela o el distrito escolar hace una validación previa.
+<br>
+(6:59) Crean un comité que analiza las herramientas y dice, A ver, estas cinco plataformas cumplen nuestros estándares de seguridad, privacidad y ética. Son seguras para usar. Eso aliviaría una presión enorme. Porque es irreal esperar que cada docente sea, además de pedagogo, experto en ciberseguridad y ética algorítmica.
+<br>
+(7:19) Sería imposible. Y profundamente injusto. Ahora, lo que mencionas es pertinente. Una lista blanca suena genial. Pero, ¿cuántas escuelas tienen los recursos para auditar software de IA? Es un desafío real.
+<br>
+(7:36) Y es aquí donde, aunque exista esa lista, el rol del docente sigue siendo clave. En el aula, él o ella es el responsable del despliegue final. ¿And qué implica ser ese responsable del despliegue?
+<br>
+(7:48) Implica que, incluso con una herramienta aprobada, es su responsabilidad pedagógica supervisar los resultados, contextualizarlos, y, como dicen las directrices europeas, ser un docente informado que puede y debe intervenir. Si la IA genera un texto con errores históricos, el docente debe corregirlo. Si una evaluación automática parece extraña, debe revisarla a mano.
+<br>
+(8:11) Entiendo. Y con eso enseña una lección vital. La tecnología es una asistente, no una autoridad infalible. Siempre hay una instancia humana a la que apelar. O sea, si la responsabilidad final, a la hora de la verdad, aterriza en el escritorio del docente, esto nos lleva directo a la parte más práctica.
+<br>
+(8:30) ¿Cómo se ve eso en el día a día? Suena abrumador. Aquí es donde entra el tercer pilar, la selección crítica. Exacto. Y no es hacerlo todo de golpe, sino adoptar una mentalidad de curador.
+<br>
+(8:42) Como un curador de museo no cuelga cualquier cuadro, un docente no debería meter cualquier app en su clase. Las guías ofrecen estrategias muy concretas. La primera es sencilla. Pilotear. ¿Probar antes de comprar, básicamente? Exactamente.
+<br>
+(8:59) La guía de la Comisión Europea es muy clara. Antes de implementar un sistema nuevo en toda la escuela, pruébalo con un grupo pequeño. En un entorno controlado, mira cómo reaccionan los estudiantes, qué problemas surgen, si de verdad cumple lo que promete.
+<br>
+(9:16) Y supongo que esa prueba tiene que ir más allá de si funciona o no. Por supuesto. Y ese es el segundo paso. Evaluar con criterio. El marco DigComp Edu anima a los educadores a hacerse preguntas más profundas.
+<br>
+(9:31) Por ejemplo, ¿esta herramienta es accesible para estudiantes con discapacidad visual? ¿Qué hace con los datos de mis alumnos? ¿Dónde los guarda? ¿Los vende? Y la pregunta del millón. ¿Esto se alinea con mis objetivos? ¿O es solo un juguete tecnológico brillante?
+<br>
+(9:48) Me parece fascinante, pero también suena como un trabajo de tiempo completo. Estás describiendo a un docente que no solo enseña su materia, sino que además es un investigador de tecnología. Le estamos pidiendo que sea un activista digital. ¿De dónde sale el tiempo para eso?
+<br>
+(10:02) Es la pregunta clave. Y la respuesta que proponen las fuentes es comunidad. Por ejemplo, el marco de la UNESCO propone una actividad que suena muy formal, denuncias informadas de las irregularidades. Pero la idea es simple.
+<br>
+(10:18) Un docente de sociales prueba un generador de imágenes pidiéndole una foto de un científico y documenta cuántas veces sale un hombre blanco. O le pide una familia y analiza qué tipo de familia muestra. Y luego no se guarda ese hallazgo, sino que lo comparte.
+<br>
+(10:33) Ese es el punto. No es una carga individual. Es documentar eso y compartirlo con otros colegas, en un blog, en un foro. Se trata de crear, como dice la UNESCO, una colección personal de herramientas confiables que luego se vuelve colectiva. Se crea una comunidad de práctica. La carga, si se comparte, es mucho más ligera.
+<br>
+(10:54) Tiene todo el sentido. No es que cada docente reinvente la rueda, sino que cada uno aporte un rayo a esa rueda. Y así se construye un criterio colectivo. Conozco el caso de un profesor de historia que usó una IA para crear debates. Le pidió un diálogo ficticio entre dos figuras de la Revolución Francesa.
+<br>
+(11:14) La IA lo hizo, pero inventó detalles, citas, eventos que nunca pasaron. Sonaba creíble, pero era falso. Uf, qué peligro. Él, como experto, lo detectó. Pero se dio cuenta de que sus estudiantes lo habrían tomado como un hecho histórico. Ese es el riesgo exacto.
+<br>
+(11:32) Y al compartir esa experiencia, alerta a cientos de otros profesores. Exacto. Ese acto de poner a prueba la herramienta y compartir el resultado, eso es la selección crítica en acción.
+<br>
+(11:46) Y todo esto, estos tres pilares, me hacen pensar en los estudiantes. Al final, ¿cómo se benefician ellos de que su docente adopte este enfoque tan meticuloso? Creo que este es el corazón del asunto. Al modelar este comportamiento, los docentes imparten sin dar ni una clase teórica la lección más importante de esta era, la alfabetización en inteligencia artificial.
+<br>
+(12:08) Están enseñando a pensar críticamente sobre la tecnología. Están mostrando el camino, no solo señalándolo. Justo. Un docente así puede hacer cosas muy poderosas. Puede abrir un debate en clase sobre por qué el algoritmo de recomendación de videos les muestra siempre lo mismo.
+<br>
+(12:25) Eso no es una clase de tecnología. Es civismo digital. Puede enseñarles a verificar lo que les da un chatbot. A contrastarlo. Les enseña a dialogar con la tecnología. A interrogarla. No solo a recibir órdenes.
+<br>
+(12:39) Y supongo que lo más potente es cuando el docente hace visible su propio proceso. Sin duda. Imagina un docente que dice, a ver equipo, para este proyecto vamos a usar esta herramienta. La elegí por esto porque protege su privacidad de esta manera. Y descarte esta otra, que es más popular porque sus políticas de datos no son claras.
+<br>
+(13:00) Claro. Les muestra el detrás de escena. Les está abriendo su propia caja negra mental. Les muestra el cómo se toma una decisión informada. Y esa es una lección que ninguna IA va a poder enseñar jamás. Es una clase magistral de pensamiento crítico en vivo.
+<br>
+(13:17) Entonces, para recapitular, si unimos los puntos, no hablamos de tres pasos aislados, sino de un ciclo, ¿no? La transparencia es el punto de partida, para poder entender. La trazabilidad nos da la seguridad de que siempre hay un humano al volante, alguien que responde.
+<br>
+(13:32) Y la selección crítica es la acción, el proceso constante de elegir, probar y usar con un propósito. Un ciclo que, en conjunto, redefine lo que es ser un educador en este siglo. Y queda claro que el mensaje no es frenar la innovación o rechazar la IA.
+<br>
+(13:47) Al contrario, es un llamado a comprometerse con ella de forma más profunda, más reflexiva y, sobre todo, más humana. En este nuevo triángulo, el rol del docente como guía y como modelo a seguir nunca había sido tan crucial.
+<br>
+(14:01) Lo que me deja con una última idea. Una pregunta para quienes nos escuchan. Las fuentes nos presentan este triángulo docente-IA-estudiante. Pero a medida que la IA se vuelve más y más capaz de generar planes de estudio, de corregir ensayos, de ser un tutor personalizado casi perfecto, ¿cuál es esa habilidad, esa interacción, esa chispa exclusivamente humana que un docente debe proteger a toda costa? Aquello que la tecnología, por más avanzada que sea, nunca, nunca podrá replicar.
+
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marca modo embebido si está dentro de un iframe -->
+  <script>
+    (function markEmbeddedMode() {
+      try {
+        if (window.self !== window.top) {
+          document.documentElement.classList.add("embedded-mode");
+        }
+      } catch (e) {
+        /* ignore */
+      }
+    })();
+  </script>
+
+  <!-- Lógica del componente -->
+  <script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      const id = wrap.getAttribute('data-component-id') || 'media-component';
+      const audio = document.getElementById('audioEl');
+      const video = document.getElementById('videoEl');
+      const bar = document.getElementById('bar');
+
+      const trans = document.getElementById('trans');
+      const tHead = document.getElementById('tHead');
+      const tBody = document.getElementById('tBody');
+      const tIcon = document.getElementById('tIcon');
+
+      // Toggle transcript
+      tHead.addEventListener('click', () => {
+        trans.classList.toggle('open');
+        tIcon.textContent = trans.classList.contains('open') ? '▲' : '▼';
+      });
+
+      // --- Sincronización: audio principal controla el video de fondo ---
+      function syncPlay() {
+        if (video) {
+          video.play().catch(() => { });
+        }
+      }
+      function syncPause() {
+        if (video) { video.pause(); }
+      }
+      function syncEnd() {
+        if (video) {
+          video.pause();
+          try { video.currentTime = 0; } catch (e) { }
+        }
+      }
+
+      audio.addEventListener('play', syncPlay);
+      audio.addEventListener('pause', syncPause);
+      audio.addEventListener('ended', syncEnd);
+
+      // --- Progreso basado en AUDIO ---
+      function tick() {
+        const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const c = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const pct = d > 0 ? Math.min(100, Math.round((c / d) * 100)) : 0;
+        bar.style.width = pct + '%';
+        post(pct);
+      }
+
+      ['timeupdate', 'seeked', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        audio.addEventListener(ev, tick);
+      });
+
+      ['timeupdate', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        video.addEventListener(ev, tick);
+      });
+
+      if (!audio.paused) syncPlay();
+
+      tick();
+    })();
+  </script>
+</body>
+
+</html>

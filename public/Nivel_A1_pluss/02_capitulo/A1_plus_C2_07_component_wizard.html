@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Arquitectos de la IA Fiable</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../CSS/component-styles.css" />
+<style>
+    :root {
+      /* Paleta from Classification (morado) */
+
+      /* Tokens originales del wizard mapeados a la nueva paleta */
+      --blue-dark: #2b044f;
+      --blue-soft: #eef2ff;
+   }
+
+  * {
+      box-sizing: border-box;
+      /* Scrollbar: thin and light for modern browsers */
+      /* Firefox */
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+    }
+
+    /* WebKit-based browsers (Chrome, Edge, Safari) */
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      /* creates padding effect */
+      background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    /* Marco exterior: equivalente a .frame del classification */
+    .card-frame {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      box-shadow: var(--shadow-frame);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+    }
+
+    /* Contenedor interior equivalente a .inner-card */
+    #slideContainer {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      flex: 1;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.35s ease-out;
+            overflow: auto;
+    }
+
+    /* SOLO PRIMER SLIDE: margen inferior y separación entre imagen y texto */
+    .slide-intro {
+      padding-bottom: 0px; /* igual al alto del top-bar */
+    }
+
+    .slide-intro .intro-layout {
+      column-gap: 24px; /* separación entre imagen y panel de texto */
+    }
+
+    /* SOLO CASOS FINALES: mismo margen inferior y imagen ocupando todo el contenedor */
+    .slide-end {
+      padding-bottom: 0px; /* mismo margen inferior que el slide de presentación */
+    }
+
+    .slide-end .branch-right {
+      padding: 0;
+      align-items: stretch;
+      justify-content: stretch;
+      height: auto;
+    }
+
+    .slide-end .photo-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .home-btn {
+      width: 72px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--blue-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .home-btn:hover {
+      background: #dbe3ff;
+    }
+
+    /* Intro split layout */
+
+    .intro-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 0;
+    }
+
+    .intro-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.05)),
+        linear-gradient(135deg, #fefefe, #dbeafe);
+    }
+
+    .intro-photo::after {
+      content: "";
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.74);
+      color: white;
+      font-size: 0.78rem;
+    }
+
+    .intro-text-panel {
+      background: var(--accent);
+      color: white;
+      padding: 36px 44px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .intro-text-panel h1 {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .intro-text-panel p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin: 0;
+      color: var(--fondo);
+    }
+
+    .start-cta {
+      position: absolute;
+      left: -112px;
+      bottom: 70px;
+      display: flex;
+      align-items: stretch;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .start-main {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-right: none;
+      padding: 12px 36px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .start-arrow {
+      background: #0b0b3f;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-left: none;
+      width: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .start-main:hover,
+    .start-arrow:hover {
+      filter: brightness(1.05);
+    }
+
+    /* Case layout */
+
+    .case-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr;
+      min-height: 0;
+    }
+
+    .case-left {
+      background: var(--accent);
+      color: white;
+      padding: 40px 46px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .case-left h2 {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+      font-size: 2.4rem;
+      margin: 0;
+    }
+
+    .case-left p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin: 0;
+      color: var(--fondo);
+    }
+
+    .case-underline {
+      width: 110px;
+      height: 4px;
+      background: white;
+      border-radius: 999px;
+      margin: 10px auto 0; /* centrada debajo del texto */
+    }
+
+    .case-right {
+      padding: 40px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .case-right h3 {
+      font-size: 1.2rem;
+      margin: 0;
+      text-align: left;
+    }
+
+    .case-right p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+      text-align: left;
+    }
+
+    .case-options {
+      display: grid;
+     /* flex-wrap: wrap;*/
+      gap: 16px ;
+      margin-top: 10px;
+      justify-content: center; /* centrar filas */
+    }
+
+    /* Distribución de botones:
+       - Case A y Case B (o A1/A2) en la primera fila
+       - Case C en la segunda fila centrado (solo para slide de Case root) */
+    .case-options .pill-btn {
+      flex: 0 0 calc(50% - 12px);
+    }
+
+ 
+    .pill-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 10px 22px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: auto;
+      gap: 8px;
+    }
+
+    .pill-btn span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .pill-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Branch / info layout */
+
+    .branch-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 0;
+    }
+
+    .branch-left {
+      padding: 40px 48px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .branch-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+
+    .branch-title {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .branch-body {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .branch-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .branch-right {
+      position: relative;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .branch-right::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(circle at 90% 90%, rgba(255,255,255,0.26), transparent 60%);
+    }
+
+    .photo-card {
+      position: relative;
+      width: 70%;
+      height: 70%;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.48);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    .photo-card-label {
+      margin: 16px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.76);
+      color: white;
+      font-size: 0.78rem;
+    }
+
+    .restart-btn {
+      margin-top: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      padding: 8px 18px;
+      background: #ffffff;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover {
+      background: var(--blue-soft);
+    }
+
+    html.embedded-mode #slideContainer {
+      border-radius: var(--radius-card) !important;
+    }
+
+    /* Responsive general exterior (mismo criterio que classification) */
+    @media screen and (max-width: 600px) {
+ 
+      #slideContainer {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+
+      .intro-layout,
+      .branch-layout,
+      .case-layout {
+        grid-template-columns: 1fr;
+      }
+      .intro-text-panel {
+        padding: 24px;
+      }
+      .case-left, .case-right, .branch-left {
+        padding: 24px;
+      }
+      .start-cta {
+        position: static;
+        margin-top: 24px;
+      }
+
+      .case-options{
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .case-options .pill-btn,
+      .case-options .pill-btn:nth-child(3) {
+        flex: 0 0 100%;
+      }
+    }
+  </style>
+
+  <!-- Script de modo embebido copiado de component_classification -->
+  <script>
+    (function() {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        if (document.body) document.body.classList.add('embedded-mode');
+      }
+
+      try {
+        if (window.self !== window.top || window.parent !== window) {
+          setEmbedded();
+        }
+      } catch (e) {
+        setEmbedded();
+      }
+
+      window.addEventListener('DOMContentLoaded', function() {
+        try {
+          if (window.self !== window.top || window.parent !== window) {
+            setEmbedded();
+          }
+        } catch (e) {
+          setEmbedded();
+        }
+      });
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-root">
+    <div class="card-frame">
+      <div id="slideContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================
+    // DEFINICIÓN DE LA ESTRUCTURA
+    // ============================
+
+    const slides = {
+      intro: {
+        layout: "intro",
+        title: "Arquitectos de la IA Fiable",
+        body:
+          "Explorarás la consecuencia de cada decisión y hasta dónde puede llevarte." +
+          "<br>"+
+          "Elige casos, descubre escenarios y observa cómo cambia la situación según tus elecciones.",
+        next: "caseRoot"
+      },
+      photoLabel: "intro",
+
+      // Slide para selección de conceptos
+
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+
+
+      caseRoot: {
+        layout: "case",
+        leftTitle: "¿Qué quieres abordar?",
+        leftBody:
+          "Selecciona aquel concepto para el que quieres tomar decisiones según el caso." ,
+        rightTitle: "Escoge lo que quieres explorar",
+        rightBody:
+          "Cada decisión tendrá un recorrido diferente, te invito a tomar todos los caminos." ,
+        options: [
+          { label: "Transparencia", target: "T" },
+          { label: "Privacidad", target: "P" },
+          { label: "Sesgo", target: "S" }
+        ],
+        photoLabel: "intro"
+      },
+
+
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+
+      // Nivel 1 casos principales por concepto T
+      T: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "Selecciona el caso",
+        body:          
+          "Para cada caso toma las decisiones que te parezcan pertinentes, si ya lo has hecho, prueba otras rutas.",
+        options: [
+          { label: "El Asistente <em>Humano</em> Invisible", target: "T1" },
+          { label: "El Algoritmo de Calificación Opaco", target: "T2" }
+        ],
+        photoLabel: "Caso A · Aula conectada"
+      },    
+    
+
+      // Nivel 2 T1
+      T1: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>El Asistente <em>Humano</em> Invisible</strong>"+
+          "<br>"+
+          "Una institución educativa implementa una IA generativa para atención al alumno 24/7. Deciden no informar que es una máquina para que los estudiantes sientan una <em>conexión humana</em> más profunda.",
+        options: [
+          { label: "Los proveedores y responsables deben garantizar que las personas estén informadas de que interactúan con un sistema de IA.", target: "T11" },
+          { label: "Mantener la opacidad bajo el argumento de que la IA es una 'caja negra' inevitable y que la transparencia reduciría la eficacia del servicio.", target: "T12" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 T11 T12
+
+      T11: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Asistente <em>Humano</em> Invisible</strong>"+
+          "<br>"+
+          "Una institución educativa implementa una IA generativa para atención al alumno 24/7. Deciden no informar que es una máquina para que los estudiantes sientan una <em>conexión humana</em> más profunda."+
+          "<br>"+
+          "<strong><u>Los alumnos valoran la honestidad pero cuestionan la precisión.</u></strong>",
+        options: [
+          { label: "Publicar una guía sobre las limitaciones de la IA y establecer un protocolo de supervisión humana para casos complejos.", target: "T111" },
+          { label: "Colocar una etiqueta de 'IA' en el chat, pero sin explicar cómo se procesan los datos o quién es el responsable detrás.", target: "T112" }
+        ],
+      },
+
+      T12: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Asistente <em>Humano</em> Invisible</strong>"+
+          "<br>"+
+          "Una institución educativa implementa una IA generativa para atención al alumno 24/7. Deciden no informar que es una máquina para que los estudiantes sientan una <em>conexión humana</em> más profunda."+
+          "<br>"+
+          "<strong><u>Los estudiantes descubren el engaño al recibir respuestas incoherentes.</u><strong>",
+        options: [
+          { label: "Disculparse públicamente y activar el etiquetado, pero sin detener el servicio para auditoría.", target: "T121" },
+          { label: "Negar el uso de IA y culpar a los servidores por los errores en las respuestas.", target: "T122" }
+        ],
+      },
+      
+      
+      // Nivel 4 final T111, T112, T121, T122
+      T111: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "El camino de la transparencia total fomenta la confianza y permite una interacción pedagógicamente apropiada donde el humano mantiene el control.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T112: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "Solución a medias, se cumple la norma mínima de etiquetado pero se falla en educar al usuario sobre las limitaciones del 'loro estocástico', dejando a los alumnos vulnerables a errores.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T121: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "La mitigación detiene el conflicto ético inmediato, pero el daño a la reputación institucional persiste por haber priorizado intereses comerciales sobre la honestidad educativa.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T122: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "La opacidad total genera una ruptura irremediable en la relación docente-estudiante y expone a la institución a infracciones graves del Reglamento de IA.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+
+      // Nivel 2 T2
+      T2: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>El Algoritmo de Calificación Opaco"+
+          "<br>"+
+          "Un sistema de IA califica ensayos masivos. Los estudiantes reciben notas bajas sin retroalimentación y el docente afirma que el algoritmo es 'objetivo e inapelable'.",
+        options: [
+          { label: "Las personas afectadas tienen derecho a obtener una explicación clara y significativa sobre el papel de la IA en la decisión.", target: "T21" },
+          { label: "Negar la explicación alegando propiedad intelectual y secreto comercial sobre el código fuente.", target: "T22" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 T21 T22
+
+      T21: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Algoritmo de Calificación Opaco"+
+          "<br>"+
+          "Un sistema de IA califica ensayos masivos. Los estudiantes reciben notas bajas sin retroalimentación y el docente afirma que el algoritmo es 'objetivo e inapelable'."+
+          "<br>"+
+          "<strong><u>El docente identifica errores en el procesamiento de ciertos estilos de redacción.</u></strong>",
+        options: [
+          { label: "Utilizar la IA solo para sugerencias preliminares que el docente debe validar y comentar manualmente.", target: "T211" },
+          { label: "Revisar manualmente solo las notas de los alumnos que presenten una queja formal.", target: "T212" }
+        ],
+      },
+
+      T22: {
+        layout: "branch",
+        tag: "Transparencia",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Algoritmo de Calificación Opaco"+
+          "<br>"+
+          "Un sistema de IA califica ensayos masivos. Los estudiantes reciben notas bajas sin retroalimentación y el docente afirma que el algoritmo es 'objetivo e inapelable'."+
+          "<br>"+
+          "<strong><u>Se presenta una denuncia colectiva ante la autoridad de supervisión.</u><strong>",
+        options: [
+          { label: "Ofrecer una charla genérica sobre cómo funciona la IA en general, pero sin abrir los criterios de evaluación del caso específico.", target: "T221" },
+          { label: "Mantener las notas y amenazar con sanciones por cuestionar la modernización tecnológica del centro.", target: "T222" }
+        ],
+      },
+      
+      
+      // Nivel 4 final T211, T212, T221, T222
+      T211: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "La explicabilidad transforma la IA en una herramienta de apoyo, preservando el rol del docente como evaluador humano indispensable.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T212: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "Solución a medias, crea una inequidad donde solo los alumnos que protestan son tratados con justicia, ignorando el sesgo sistémico para el resto.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T221: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "La mitigación técnica no resuelve la falta de transparencia algorítmica, perpetuando la desconfianza hacia los sistemas de evaluación automatizados.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      T222: {
+        layout: "end",
+        tag: "Transparencia",
+        title: "El camino de la infalibilidad tecnológica reduce la educación a simples cálculos automatizados y devalúa la dignidad intelectual del estudiante.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+
+      // Nivel 1 casos principales por concepto P
+      P: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "Selecciona el caso",
+        body:          
+          "Para cada caso toma las decisiones que te parezcan pertinentes, si ya lo has hecho, prueba otras rutas.",
+        options: [
+          { label: "La App Gratuita 'Hambrienta de Datos'", target: "P1" },
+          { label: "Reconocimiento de Emociones en el Aula", target: "P2" }
+        ],
+        photoLabel: "Caso A · Aula conectada"
+      },    
+    
+
+      // Nivel 2 P1
+      P1: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>La App Gratuita 'Hambrienta de Datos'</strong>"+
+          "<br>"+
+          "Un profesor usa una app de IA generativa de imágenes que requiere acceso a los contactos, ubicación y fotos privadas de los alumnos para 'mejorar el modelo'.",
+        options: [
+          { label: "Aplicar el principio de minimización de datos y realizar una evaluación de impacto relativa a la protección de datos.", target: "P11" },
+          { label: "Permitir el uso de la app argumentando que los términos y condiciones ya fueron 'aceptados' tácitamente por los alumnos al registrarse.", target: "P12" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 P11 P12
+
+      P11: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>La App Gratuita 'Hambrienta de Datos'</strong>"+
+          "<br>"+
+          "Un profesor usa una app de IA generativa de imágenes que requiere acceso a los contactos, ubicación y fotos privadas de los alumnos para 'mejorar el modelo'."+
+          "<br>"+
+          "<strong><u>Se determina que la app recolecta datos excesivos.</u></strong>",
+        options: [
+          { label: "Prohibir esa app específica y migrar a herramientas de código abierto que respeten la privacidad.", target: "P111" },
+          { label: "Pedir a los alumnos que limiten manualmente los permisos en sus teléfonos, pero sin buscar una alternativa más segura.", target: "P112" }
+        ],
+      },
+
+      P12: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>La App Gratuita 'Hambrienta de Datos'</strong>"+
+          "<br>"+
+          "Un profesor usa una app de IA generativa de imágenes que requiere acceso a los contactos, ubicación y fotos privadas de los alumnos para 'mejorar el modelo'."+
+          "<br>"+
+          "<strong><u>Se reporta una filtración de fotos privadas de los alumnos en un repositorio externo.</u><strong>",
+        options: [
+          { label: "Dar una charla de ciberseguridad a los padres después del incidente para evitar futuras filtraciones.", target: "P121" },
+          { label: "Culpar a los alumnos por haber subido contenido sensible a la aplicación utilizada en clase.", target: "P122" }
+        ],
+      },
+      
+      
+      // Nivel 4 final P111, P112, P121, P122
+      P111: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "La protección por diseño garantiza la soberanía de datos de los menores y previene la explotación comercial de su información privada.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P112: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "Solución a medias, traslada la carga de la privacidad al estudiante, quien por su edad a veces no tiene la capacidad de gestionar permisos técnicos complejos.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P121: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "La mitigación reactiva no recupera los datos ya perdidos ni evita las sanciones legales por no haber auditado la herramienta previamente.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P122: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "La negligencia institucional convierte al aula en un espacio de recolección de datos sin control, violando derechos fundamentales básicos de la infancia.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+
+      // Nivel 2 P2
+      P2: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>Reconocimiento de Emociones en el Aula"+
+          "<br>"+
+          "Un colegio instala cámaras con IA para detectar el aburrimiento o estrés de los alumnos analizando sus rostros, enviando alertas automáticas a los psicólogos.",
+        options: [
+          { label: "Debe prohibirse el uso de IA para inferir emociones en centros educativos, salvo excepciones médicas muy reguladas.", target: "P21" },
+          { label: "Desplegar el sistema bajo la premisa de 'bienestar estudiantil', sin considerar su carácter intrusivo y la falta de base científica robusta.", target: "P22" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 P21 P22
+
+      P21: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>Reconocimiento de Emociones en el Aula"+
+          "<br>"+
+          "Un colegio instala cámaras con IA para detectar el aburrimiento o estrés de los alumnos analizando sus rostros, enviando alertas automáticas a los psicólogos."+
+          "<br>"+
+          "<strong><u>Se detiene el proyecto y se busca otra forma de apoyo psicológico.</u></strong>",
+        options: [
+          { label: "Eliminar permanentemente todos los registros biométricos capturados y notificar a las familias sobre el cierre del proyecto.", target: "P211" },
+          { label: "Apagar las cámaras, pero mantener los datos históricos almacenados para 'investigación futura'.", target: "P212" }
+        ],
+      },
+
+      P22: {
+        layout: "branch",
+        tag: "Privacidad",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>Reconocimiento de Emociones en el Aula"+
+          "<br>"+
+          "Un colegio instala cámaras con IA para detectar el aburrimiento o estrés de los alumnos analizando sus rostros, enviando alertas automáticas a los psicólogos."+
+          "<br>"+
+          "<strong><u>Los alumnos cambian su comportamiento natural al sentirse vigilados (efecto panóptico).</u><strong>",
+        options: [
+          { label: "Dejar de usar el análisis facial pero empezar a analizar los textos de sus chats privados para el mismo fin.", target: "P221" },
+          { label: "Ignorar las quejas de privacidad y afirmar que 'quien nada debe, nada teme' en el entorno escolar.", target: "P222" }
+        ],
+      },
+      
+      
+      // Nivel 4 final P211, P212, P221, P222
+      P211: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "Respetar la prohibición biométrica protege la dignidad del estudiante y evita la normalización de la vigilancia masiva en espacios educativos.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P212: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "Solución a medias, se sigue violando el derecho al olvido, manteniendo riesgos de seguridad por la posesión de datos biométricos sensibles.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P221: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "La mitigación por cambio de canal sigue siendo una invasión a la privacidad emocional, simplemente trasladando la intrusión del rostro al lenguaje.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      P222: {
+        layout: "end",
+        tag: "Privacidad",
+        title: "El camino de la vigilancia absoluta destruye la motivación intrínseca y convierte el aprendizaje en un proceso de conformidad conductual forzada.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+      //------------------------------------------------------------------------------------------------------------
+
+      // Nivel 1 casos principales por concepto S
+      S: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "Selecciona el caso",
+        body:          
+          "Para cada caso toma las decisiones que te parezcan pertinentes, si ya lo has hecho, prueba otras rutas.",
+        options: [
+          { label: "Admisión Universitaria con IA", target: "S1" },
+          { label: "El Docente y los Estereotipos de Género", target: "S2" }
+        ],
+        photoLabel: "Caso A · Aula conectada"
+      },    
+    
+
+      // Nivel 2 S1
+      S1: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>Admisión Universitaria con IA</strong>"+
+          "<br>"+
+          "Una universidad usa IA para filtrar becas. El modelo puntúa más bajo a estudiantes de zonas rurales porque fue entrenado con datos históricos de 'éxito' que no los representaban.",
+        options: [
+          { label: "Someter los conjuntos de datos a prácticas de gobernanza para detectar, prevenir y mitigar posibles sesgos.", target: "S11" },
+          { label: "Confiar en que el sistema es imparcial porque se basa en 'datos matemáticos' y no en prejuicios humanos directos.", target: "S12" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 S11 S12
+
+      S11: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>Admisión Universitaria con IA</strong>"+
+          "<br>"+
+          "Una universidad usa IA para filtrar becas. El modelo puntúa más bajo a estudiantes de zonas rurales porque fue entrenado con datos históricos de 'éxito' que no los representaban."+
+          "<br>"+
+          "<strong><u>Se descubre la brecha de representación.</u></strong>",
+        options: [
+          { label: "Suspender el sistema, realizar una auditoría algorítmica y re-entrenarlo con datos representativos y equitativos.", target: "S111" },
+          { label: "Mantener el sistema pero añadir una cuota manual para alumnos rurales, sin corregir el error del algoritmo base.", target: "S112" }
+        ],
+      },
+
+      S12: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>Admisión Universitaria con IA</strong>"+
+          "<br>"+
+          "Una universidad usa IA para filtrar becas. El modelo puntúa más bajo a estudiantes de zonas rurales porque fue entrenado con datos históricos de 'éxito' que no los representaban."+
+          "<br>"+
+          "<strong><u>La diversidad institucional cae drásticamente.</u><strong>",
+        options: [
+          { label: "Publicar un folleto sobre inclusión mientras se sigue usando el mismo software sesgado por 'eficiencia'.", target: "S121" },
+          { label: "Justificar el resultado diciendo que la IA ha descubierto que los alumnos rurales tienen 'menos potencial'.", target: "S122" }
+        ],
+      },
+      
+      
+      // Nivel 4 final S111, S112, S121, S122
+      S111: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "La mitigación activa del sesgo garantiza la equidad y previene que la IA perpetúe patrones históricos de discriminación estructural.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S112: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "Solución a medias, se crea un parche paliativo que no soluciona el problema de fondo: el 'corazón' del algoritmo sigue siendo discriminatorio.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S121: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "La mitigación superficial es una forma de 'limpieza de imagen' que oculta la exclusión real bajo una retórica de modernidad tecnológica.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S122: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "El camino de la fe tecnológica ciega profundiza la exclusión sistémica y marginaliza aún más a las comunidades ya vulnerables.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+
+      // Nivel 2 S2
+      S2: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Cómo se debe abordar la situación?",
+        body:
+          "<strong>El Docente y los Estereotipos de Género"+
+          "<br>"+
+          "Un docente genera cuentos infantiles con IA. El sistema siempre pone a niñas en roles de cuidado y a niños en roles de liderazgo.",
+        options: [
+          { label: "Evaluar críticamente si los resultados representan visiones del mundo dominantes que socavan la igualdad de género.", target: "S21" },
+          { label: "Usar los cuentos tal cual, argumentando que la IA es una fuente 'objetiva' de lo que es común en la sociedad.", target: "S22" }
+        ],
+        photoLabel: "A1 · Mapear necesidades"
+      },
+      
+
+      // Nivel 3 S21 S22
+
+      S21: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Docente y los Estereotipos de Género"+
+          "<br>"+
+          "Un docente genera cuentos infantiles con IA. El sistema siempre pone a niñas en roles de cuidado y a niños en roles de liderazgo."+
+          "<br>"+
+          "<strong><u>El docente nota el sesgo y lo usa para educar.</u></strong>",
+        options: [
+          { label: "Crear una unidad sobre alfabetización en IA donde los alumnos identifiquen y corrijan los estereotipos generados.", target: "S211" },
+          { label: "Corregir el texto manualmente antes de entregarlo, pero sin explicar a los alumnos por qué ocurrió el sesgo.", target: "S212" }
+        ],
+      },
+
+      S22: {
+        layout: "branch",
+        tag: "Sesgo",
+        title: "¿Qué hacer?",
+        body:
+          "<strong>El Docente y los Estereotipos de Género"+
+          "<br>"+
+          "Un docente genera cuentos infantiles con IA. El sistema siempre pone a niñas en roles de cuidado y a niños en roles de liderazgo."+
+          "<br>"+
+          "<strong><u>Los alumnos interiorizan que esos roles son los únicos posibles.</u><strong>",
+        options: [
+          { label: "Decir en clase que la IA 'se equivoca a veces', pero seguir usando sus resultados sin filtro previo.", target: "S221" },
+          { label: "Sancionar a los estudiantes que cuestionen por qué los cuentos siempre son iguales.", target: "S222" }
+        ],
+      },
+      
+      
+      // Nivel 4 final S211, S212, S221, S222
+      S211: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "Fomentar el pensamiento crítico empodera a los estudiantes para ser ciudadanos digitales responsables que no aceptan pasivamente los sesgos algorítmicos.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S212: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "Solución a medias, el docente asume toda la responsabilidad, privando al alumno de desarrollar la competencia de detectar sesgos por sí mismo.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S221: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "La mitigación vaga no detiene la contaminación de Internet con contenidos sesgados que los propios alumnos replicarán en el futuro.",
+        body:
+          "Este es el impacto de tus decisiones"
+      },
+
+      S222: {
+        layout: "end",
+        tag: "Sesgo",
+        title: "El camino del uso acrítico refuerza estereotipos dañinos y socava la diversidad cultural y el pluralismo de ideas en el aula.",
+        body:
+          "Este es el impacto de tus decisiones"
+      }
+
+    };
+
+    // ============================
+    // RENDER
+    // ============================
+
+    const container = document.getElementById("slideContainer");
+    let currentSlideId = "intro";
+
+    function goTo(id) {
+      if (!slides[id]) return;
+      currentSlideId = id;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const slide = slides[currentSlideId];
+      container.innerHTML = "";
+
+      if (slide.layout === "intro") {
+        renderIntro(slide);
+      } else if (slide.layout === "case") {
+        renderCase(slide);
+      } else if (slide.layout === "branch") {
+        renderBranch(slide);
+      } else if (slide.layout === "end") {
+        renderEnd(slide);
+      }
+    }
+
+    function renderTopBar(withHome = false) {
+      const top = document.createElement("header");
+      top.className = "top-bar";
+
+      // Espaciador izquierdo (sin logo)
+      const leftSpacer = document.createElement("div");
+      leftSpacer.style.width = "32px";
+      top.appendChild(leftSpacer);
+
+      if (withHome) {
+        const btn = document.createElement("button");
+        btn.className = "home-btn";
+        btn.innerHTML = "⌂";
+        btn.title = "Volver al inicio";
+        btn.addEventListener("click", () => goTo("intro"));
+        top.appendChild(btn);
+      } else {
+        const rightSpacer = document.createElement("div");
+        rightSpacer.style.width = "32px";
+        top.appendChild(rightSpacer);
+      }
+
+      return top;
+    }
+
+    function renderIntro(slide) {
+      const root = document.createElement("div");
+      root.className = "slide slide-intro";
+
+      const top = renderTopBar(false);
+      root.appendChild(top);
+
+      const body = document.createElement("div");
+      body.className = "slide-body intro-layout";
+
+      const left = document.createElement("div");
+      left.className = "intro-photo";
+
+      // Imagen para intro-photo
+      const introImg = document.createElement("img");
+      introImg.src = "../images/A1_plus_C2_07_component_wizard_1_intro.webp";
+      introImg.alt = "Escena narrativa";
+      introImg.style.position = "absolute";
+      introImg.style.inset = "0";
+      introImg.style.width = "100%";
+      introImg.style.height = "100%";
+      introImg.style.objectFit = "cover";
+      left.appendChild(introImg);
+
+      const right = document.createElement("div");
+      right.className = "intro-text-panel";
+      right.innerHTML = `
+        <h1>${slide.title}</h1>
+        <p>${slide.body}</p>
+      `;
+
+      const cta = document.createElement("div");
+      cta.className = "start-cta";
+
+      const btnMain = document.createElement("button");
+      btnMain.className = "start-main";
+      btnMain.textContent = "Inicio";
+
+      const btnArrow = document.createElement("button");
+      btnArrow.className = "start-arrow";
+      btnArrow.innerHTML = "➜";
+
+      const start = () => goTo(slide.next);
+      btnMain.addEventListener("click", start);
+      btnArrow.addEventListener("click", start);
+
+      cta.appendChild(btnMain);
+      cta.appendChild(btnArrow);
+      right.appendChild(cta);
+
+      body.appendChild(left);
+      body.appendChild(right);
+      root.appendChild(body);
+      container.appendChild(root);
+    }
+
+    function renderCase(slide) {
+      const root = document.createElement("div");
+      root.className = "slide";
+
+      const top = renderTopBar(true);
+      root.appendChild(top);
+
+      const body = document.createElement("div");
+      body.className = "slide-body case-layout";
+
+      const left = document.createElement("div");
+      left.className = "case-left";
+      left.innerHTML = `
+        <h2>${slide.leftTitle}</h2>
+        <p>${slide.leftBody}</p>
+        <div class="case-underline"></div>
+      `;
+
+      const right = document.createElement("div");
+      right.className = "case-right";
+      right.innerHTML = `
+        <h3>${slide.rightTitle}</h3>
+        <p>${slide.rightBody}</p>
+      `;
+
+      const options = document.createElement("div");
+      options.className = "case-options";
+
+      slide.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn";
+        btn.innerHTML = `<span class="icon">✓</span> ${opt.label}`;
+        btn.addEventListener("click", () => goTo(opt.target));
+        options.appendChild(btn);
+      });
+
+      right.appendChild(options);
+
+      body.appendChild(left);
+      body.appendChild(right);
+      root.appendChild(body);
+
+      container.appendChild(root);
+    }
+
+    function renderBranch(slide) {
+      const root = document.createElement("div");
+      root.className = "slide";
+
+      const top = renderTopBar(true);
+      root.appendChild(top);
+
+      // Casos principales A, B, C y secundarios A1, A2, B1, B2, C1, C2
+      const isMainCase =
+        slide.tag === "Transparencia" ||
+        slide.tag === "Privacidad" ||
+        slide.tag === "Sesgo" ||
+        slide.tag === "Transparencia1" ||
+        slide.tag === "Transparencia2" ||
+        slide.tag === "Privacidad1" ||
+        slide.tag === "Privacidad2" ||
+        slide.tag === "Sesgo1" ||
+        slide.tag === "Sesgo2";
+
+      if (isMainCase) {
+        const body = document.createElement("div");
+        body.className = "slide-body case-layout";
+
+        const left = document.createElement("div");
+        left.className = "case-left";
+        left.innerHTML = `
+          <h2>${slide.tag}</h2>
+          <p>${slide.body}</p>
+          <div class="case-underline"></div>
+        `;
+
+        const right = document.createElement("div");
+        right.className = "case-right";
+        right.innerHTML = `
+          <h3>${slide.title}</h3>
+        `;
+
+        const options = document.createElement("div");
+        options.className = "case-options";
+
+        slide.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "pill-btn";
+          btn.innerHTML = `<span class="icon">•</span> ${opt.label}`;
+          btn.addEventListener("click", () => goTo(opt.target));
+          options.appendChild(btn);
+        });
+
+        right.appendChild(options);
+
+        body.appendChild(left);
+        body.appendChild(right);
+        root.appendChild(body);
+        container.appendChild(root);
+        return;
+      }
+
+      // Resto de ramas (A1a, A1b, ..., C2b)
+      const body = document.createElement("div");
+      body.className = "slide-body branch-layout";
+
+      const left = document.createElement("div");
+      left.className = "branch-left";
+      left.innerHTML = `
+        <div class="branch-tag">${slide.tag}</div>
+        <h2 class="branch-title">${slide.title}</h2>
+        <div class="branch-body">${slide.body}</div>
+      `;
+
+      const actions = document.createElement("div");
+      actions.className = "branch-actions";
+
+      if (slide.options) {
+        slide.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "pill-btn";
+          btn.innerHTML = `<span class="icon">•</span> ${opt.label}`;
+          btn.addEventListener("click", () => goTo(opt.target));
+          actions.appendChild(btn);
+        });
+      }
+
+      left.appendChild(actions);
+
+      const right = document.createElement("div");
+      right.className = "branch-right";
+      const photoCard = document.createElement("div");
+      photoCard.className = "photo-card";
+
+      // Imágenes para photo-card según el caso
+      let branchImgSrc = "";
+      if (currentSlideId === "intro") {
+        branchImgSrc = "../Nivel_A1/images/A1_C3_narrativo_a.png";
+      } else if (currentSlideId === "A1") {
+        branchImgSrc = "../Nivel_A1/images/A1_C3_narrativo_b.png";
+      }
+
+      const branchImg = document.createElement("img");
+      branchImg.src = branchImgSrc;
+      branchImg.alt = slide.tag || slide.title || "Escenario";
+      branchImg.style.position = "absolute";
+      branchImg.style.inset = "0";
+      branchImg.style.width = "100%";
+      branchImg.style.height = "100%";
+      branchImg.style.objectFit = "cover";
+      photoCard.appendChild(branchImg);
+
+      const label = document.createElement("div");
+      label.className = "photo-card-label";
+      label.textContent = slide.photoLabel || "Escenario";
+      photoCard.appendChild(label);
+      right.appendChild(photoCard);
+
+      body.appendChild(left);
+      body.appendChild(right);
+      root.appendChild(body);
+
+      container.appendChild(root);
+    }
+
+    function renderEnd(slide) {
+      const root = document.createElement("div");
+      root.className = "slide slide-end";
+
+      const top = renderTopBar(true);
+      root.appendChild(top);
+
+      const body = document.createElement("div");
+      body.className = "slide-body branch-layout";
+
+      const left = document.createElement("div");
+      left.className = "branch-left";
+      left.innerHTML = `
+        <div class="branch-tag">${slide.tag}</div>
+        <h2 class="branch-title">${slide.title}</h2>
+        <div class="branch-body">${slide.body}</div>
+      `;
+
+      const actions = document.createElement("div");
+      actions.className = "branch-actions";
+      const restart = document.createElement("button");
+      restart.className = "restart-btn";
+      restart.textContent = "Volver al inicio";
+      restart.addEventListener("click", () => goTo("intro"));
+      actions.appendChild(restart);
+
+      left.appendChild(actions);
+
+      const right = document.createElement("div");
+      right.className = "branch-right";
+      const photoCard = document.createElement("div");
+      photoCard.className = "photo-card";
+      
+      //Imágenes finales de conclusión
+
+      let finalImgSrc = "";
+      
+      const correctos = ["T111", "T211", "P111", "P211", "S111", "S211"];
+      const incompletos = ["T112", "T212", "P112", "P212", "S112", "S212"];
+      const mitigados = ["T121", "T221", "P121", "P221", "S121", "S221"];
+      const incorrectos = ["T122", "T222", "P122", "P222", "S122", "S222"];
+      
+      if (correctos.includes(currentSlideId)) {
+        finalImgSrc = "../images/A1_plus_C2_07_component_wizard_2_correctas.webp";
+      } else if (incompletos.includes(currentSlideId)) {
+        finalImgSrc = "../images/A1_plus_C2_07_component_wizard_3_correctas_incompletas.webp";
+      } else if (mitigados.includes(currentSlideId)) {
+        finalImgSrc = "../images/A1_plus_C2_07_component_wizard_4_incorrectas_mitigadas.webp";
+      } else {
+        finalImgSrc = "../images/A1_plus_C2_07_component_wizard_5_incorrectas.webp";
+      }
+
+      const endImg = document.createElement("img");
+      endImg.src = finalImgSrc;
+      endImg.alt = slide.tag;
+      endImg.style.position = "absolute";
+      endImg.style.inset = "0";
+      endImg.style.width = "100%";
+      endImg.style.height = "100%";
+      endImg.style.objectFit = "cover";
+      
+      photoCard.appendChild(endImg);
+      
+      const label = document.createElement("div");
+      label.className = "photo-card-label";
+      label.textContent = "Destino de la ruta";
+      photoCard.appendChild(label);
+      right.appendChild(photoCard);
+
+      body.appendChild(left);
+      body.appendChild(right);
+      root.appendChild(body);
+      container.appendChild(root);
+    }
+
+    // Inicializar
+    renderSlide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ordena las tarjetas: ¿IA o no?</title>
+
+  <!-- ✅ Mantén unidad gráfica con tu hoja de estilos -->
+  <link rel="stylesheet" href="../CSS/component-styles.css" />
+
+  <style>
+    :root{
+      --game-bg: color-mix(in srgb, var(--accent) 2%, #eeeeee);
+      --outline: color-mix(in srgb, var(--accent) 45%, #ffffff);
+      --card-bg: #ffffff;
+      --card-ink: #4085c6;
+    }
+
+    .sort-game-wrap{
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: var(--game-bg);
+      position: relative;
+    }
+
+    .sort-game-body{
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      padding: 10px 14px 14px;
+    }
+
+    .sort-subtitle{
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(17, 24, 39, 0.85);
+      text-align: center;
+    }
+
+    .play-area{
+      position: relative;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+
+      /* ✅ CAMBIO: permitir que la tarjeta se vea por encima de las cajas al arrastrar */
+      overflow: visible;
+
+      /* ✅ CAMBIO: asegura que esta capa se pinte por encima de la fila de bins */
+      z-index: 10;
+
+      min-height: 230px;
+    }
+
+    /* ===== Tarjeta con flip (apilada con GRID para que crezca con el contenido) ===== */
+    .card-stage{
+      width: min(560px, 92%);
+      height: auto;
+      position: relative;
+      perspective: 1000px;
+      display: grid;
+      place-items: center;
+      z-index: 20;
+      touch-action: none;
+    }
+
+    .card{
+      width: 100%;
+      display: grid; /* ✅ apila caras sin absolute */
+      border-radius: 10px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-frame);
+      border: 2px solid transparent;
+      transform-style: preserve-3d;
+      transition: transform 520ms ease, border-color 200ms ease, opacity 200ms ease;
+      position: relative;
+      user-select: none;
+      cursor: grab;
+    }
+    .card:active{ cursor: grabbing; }
+
+    .card.is-dragging{
+      border-color: var(--outline);
+      box-shadow: 0 0.85rem 1.4rem rgba(15, 23, 42, 0.18);
+      z-index: 9999;
+    }
+
+    .card.is-flipped{
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+
+    .card.is-hidden{
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* caras apiladas */
+    .card-face{
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 18px 16px;
+      gap: 10px;
+      min-height: 190px;
+      box-sizing: border-box;
+    }
+
+    .card-front .term{
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--card-ink);
+      text-align: center;
+    }
+
+    .drag-handle{
+      width: 22px;
+      height: 16px;
+      opacity: 0.45;
+      display: grid;
+      gap: 2px;
+      margin-top: 6px;
+    }
+    .drag-handle span{
+      height: 2px;
+      background: #111827;
+      border-radius: 999px;
+      opacity: 0.55;
+    }
+
+    .card-back{
+      transform: rotateY(180deg);
+      text-align: left;
+      align-items: stretch;
+      justify-content: flex-start;
+      position: relative;
+      padding-top: 44px; /* espacio para el check de esquina */
+    }
+
+    /* ✅ Check en esquina superior izquierda (cara trasera) */
+    .corner-check{
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0f172a;
+      background: color-mix(in srgb, var(--success) 20%, rgba(255,255,255,0.85));
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow-chip);
+    }
+
+    /* ✅ Explicación SIN scroll */
+    .explain{
+      overflow: visible;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--panel) 85%, #fff);
+      border: 1px solid rgba(148, 163, 184, .25);
+      padding: 12px 12px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .card-actions{
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* 🔒 Evita que estilos globales escondan el botón por disabled */
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-chip);
+    }
+    .btn-primary{
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    /* ✅ ocultar/mostrar Next sin usar disabled */
+    .next-hidden{
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+    }
+
+    /* ===== Zonas de drop ===== */
+    .bins{
+      display: grid;
+      position: relative;
+      z-index: 1;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      justify-items: stretch;
+      min-height: 170px;
+    }
+
+    .bin{
+      position: relative;
+      border-radius: 10px;
+      border: 2px dashed rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      min-height: 160px;
+      overflow: hidden;
+    }
+
+    .bin .label{
+      font-size: 16px;
+      font-weight: 900;
+      color: #4085c6;
+      text-align: center;
+      transition: opacity 160ms ease;
+      z-index: 1;
+    }
+
+    .bin.is-hot{
+      border-color: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.34);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.12) inset;
+    }
+
+    /* Mini-card (sirve para mostrar el enunciado en la categoría correcta) */
+    .bin .mini-card{
+      position: absolute;
+      inset: 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid rgba(148, 163, 184, .45);
+      display: grid;
+      place-items: center;
+      transform: scale(0.98);
+      opacity: 0;              /* oculto por defecto */
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      z-index: 2;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      color: #4085c6;
+    }
+
+    /* durante drag (opcional) */
+    .bin.show-preview .mini-card{ opacity: 1; }
+
+    /* ✅ cuando acertó: SOLO el bin correcto queda “bloqueado” mostrando el enunciado */
+    .bin.locked-card .mini-card{ opacity: 1; }
+    .bin.locked-card .label{ opacity: 0.0; } /* deja el enunciado limpio */
+
+    /* ✅ Check del contenedor (aparece al acertar) */
+    .checkmark{
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 180ms ease, transform 180ms ease;
+      pointer-events: none;
+      font-weight: 900;
+      z-index: 3;
+    }
+    .bin.is-correct .checkmark{
+      opacity: 1;
+      transform: scale(1);
+      background: color-mix(in srgb, var(--accent) 20%, rgba(255,255,255,0.75));
+      border-color: rgba(255,255,255,0.60);
+    }
+
+    /* ===== Resultado final ===== */
+    .overlay{
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,0.0);
+      pointer-events: none;
+
+      /* ✅ clave: por encima del juego */
+      z-index: 9999;
+    }
+
+    /* ✅ al mostrar: ya permite clic y oscurece */
+    .overlay.show{
+      pointer-events: auto;
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .result-panel{
+      width: min(520px, 92%);
+      border-radius: 14px;
+      padding: 18px 16px 14px;
+      text-align: center;
+      background: #ffffff;;
+      border: 1px solid rgba(148, 163, 184, .35);
+      box-shadow: var(--shadow-frame);
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .overlay.show .result-panel{
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .result-big{
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 10px;
+    }
+    .result-small{
+      margin: 0 0 14px;
+      color: #334155;
+    }
+
+    /* ===== Sacudida ===== */
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      18% { transform: translateX(-10px); }
+      36% { transform: translateX(10px); }
+      54% { transform: translateX(-8px); }
+      72% { transform: translateX(8px); }
+      90% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+    .shake{ animation: shake 360ms ease; }
+
+    /* ===== Responsive 600px ===== */
+    @media (max-width: 600px){
+      .sort-game-body{ padding: 10px 10px 12px; }
+      .bins{ grid-template-columns: 1fr; }
+      .bin{ min-height: 130px; }
+      .card-stage{ width: min(560px, 96%); }
+      .card-front .term{ font-size: 18px; }
+      .card-face{ min-height: 185px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <div class="top-bar">
+          <h1 class="app-title">Ordena las tarjetas: ¿Qué es y qué no es IA?</h1>
+          <p class="sort-subtitle">Arrastra cada tarjeta a la categoría correcta</p>
+        </div>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <section class="sort-game-wrap" aria-label="Sorting game">
+            <div class="sort-game-body">
+
+              <div class="play-area">
+                <div class="card-stage" id="cardStage">
+                  <div class="card" id="activeCard" role="group" aria-roledescription="draggable card" tabindex="0">
+                    <!-- Front -->
+                    <div class="card-face card-front" aria-label="Card front">
+                      <div class="term" id="cardTerm">—</div>
+                      <div class="drag-handle" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-face card-back" aria-label="Card back">
+                      <div class="corner-check" aria-hidden="true">✓</div>
+                      <div class="explain" id="cardExplain">—</div>
+                      <div class="card-actions">
+                        <button class="btn btn-primary next-hidden" id="btnNext" type="button">Siguiente</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Resultado final -->
+                <div class="overlay" id="overlay">
+                  <div class="result-panel" role="dialog" aria-modal="true" aria-label="Game result">
+                    <p class="result-big" id="finalScore">0/0 Tarjetas correctas</p>
+                    <p class="result-small" id="finalMsg">Reinicia para volver a intentarlo.</p>
+                    <div class="card-actions">
+                      <button class="btn btn-primary" id="btnReplay" type="button">Reiniciar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drop zones -->
+              <div class="bins" aria-label="Drop zones">
+                <div class="bin" data-bin="IA" id="binIA" aria-label="IA bin">
+                  <div class="checkmark" aria-hidden="true">✓</div>
+                  <div class="mini-card" aria-hidden="true"><span id="binTextIA">—</span></div>
+                  <div class="label" id="labelIA">IA</div>
+                </div>
+
+                <div class="bin" data-bin="No-IA" id="binNoIA" aria-label="No-IA bin">
+                  <div class="checkmark" aria-hidden="true">✓</div>
+                  <div class="mini-card" aria-hidden="true"><span id="binTextNoIA">—</span></div>
+                  <div class="label" id="labelNoIA">No-IA</div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BIN_LABELS = ["IA", "No-IA"];
+
+    /**
+     * (Opcional) Si quieres limpiar el check del contenedor automáticamente
+     * después de un tiempo, ajusta FEEDBACK_MS.
+     * Si no quieres auto-limpieza, ponlo en 0.
+     */
+    const FEEDBACK_MS = 0;
+
+    /**
+     * Animación de salida al pulsar Next
+     */
+    const EXIT_MS = 240;
+
+    const CARDS = [
+      { term: "Un LMS (Learning Management System) como Google Classroom publica automáticamente la guía el lunes a las 8:00 y cierra el quiz el viernes a las 5:00.", category: "No-IA", explanation: "No es IA porque tiene reglas programadas, no aprende de datos. Señales: horario fijo; misma acción siempre." },
+      { term: "El corrector ortográfico subraya “haver” y sugiere “haber” basándose en su diccionario.", category: "No-IA", explanation: "No es IA porque aplica reglas/listas; no ajusta con experiencia. Señales: mismos errores conllevan mismas correcciones." },
+      { term: "Un recomendador de lecturas sugiere textos según aciertos, tiempo de lectura y clics del estudiante.", category: "IA", explanation: "Es IA porque aprende de datos y personaliza. Señales: cambia con el historial; mejora con uso." },
+      { term: "Un chat de dudas mejora sus respuestas al docente tras varias sesiones, usando ejemplos de conversaciones previas.", category: "IA", explanation: "Es IA porque ajusta patrones con datos históricos. Señales: respuestas más precisas con el tiempo. (si fuera un árbol fijo de respuestas (FAQ con botones), sería No IA.)" },
+      { term: "Una macro de Excel califica como A si la nota ≥ 4.0 y R si < 4.0, y envía un correo.", category: "No-IA", explanation: "No es IA porque tiene reglas determinísticas. Señales: sin entrenamiento; misma lógica siempre." },
+      { term: "Un “detector de copia” busca coincidencias exactas con textos de Internet y marca similitudes.", category: "No-IA", explanation: "No es IA porque tiene búsqueda o coincidencia; no es un modelo entrenado. Señales: resalta frases idénticas; sin predicción. (existen detectores basados en IA; aquí el escenario es explícitamente por coincidencia exacta.)" },
+      { term: "El sistema adapta ejercicios según errores recurrentes del estudiante y cambia la secuencia.", category: "IA", explanation: "Es IA porque modela desempeño y personaliza la ruta. Señales: secuencias distintas por alumno; mejora progresiva." },
+      { term: "En Ciencias, un clasificador de imágenes identifica hojas de plantas tras haber sido entrenado con ejemplos.", category: "IA", explanation: "Es IA porque requiere entrenamiento y hace inferencia sobre imágenes nuevas. Señales: probabilidad de clase; aprende con datos etiquetados." }
+    ];
+
+    const els = {
+      card: document.getElementById("activeCard"),
+      term: document.getElementById("cardTerm"),
+      explain: document.getElementById("cardExplain"),
+      btnNext: document.getElementById("btnNext"),
+      overlay: document.getElementById("overlay"),
+      finalScore: document.getElementById("finalScore"),
+      finalMsg: document.getElementById("finalMsg"),
+      btnReplay: document.getElementById("btnReplay"),
+
+      binIA: document.getElementById("binIA"),
+      binNoIA: document.getElementById("binNoIA"),
+      labelIA: document.getElementById("labelIA"),
+      labelNoIA: document.getElementById("labelNoIA"),
+      binTextIA: document.getElementById("binTextIA"),
+      binTextNoIA: document.getElementById("binTextNoIA"),
+    };
+
+    const bins = [els.binIA, els.binNoIA];
+
+    let deck = [];
+    let idx = 0;
+    let correct = 0;
+
+    let locked = false;      // bloquea drag
+    let solved = false;      // tarjeta ya acertada
+    let correctBinRef = null;
+    let feedbackTimer = null;
+
+    const drag = { active:false, pointerId:null, startX:0, startY:0 };
+
+    function shuffle(arr){
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setBinLabels(){
+      els.labelIA.textContent = BIN_LABELS[0];
+      els.labelNoIA.textContent = BIN_LABELS[1];
+      els.binIA.dataset.bin = BIN_LABELS[0];
+      els.binNoIA.dataset.bin = BIN_LABELS[1];
+    }
+
+    function clearBins(){
+      bins.forEach(b => b.classList.remove("is-hot","is-correct","show-preview","locked-card"));
+      els.binTextIA.textContent = "—";
+      els.binTextNoIA.textContent = "—";
+    }
+
+    function resetCardVisual(){
+      els.card.classList.remove("is-flipped","is-hidden","is-dragging","shake");
+      els.card.style.transform = "";
+      els.card.style.transition = "";
+      els.btnNext.classList.add("next-hidden"); // ✅ oculta Next hasta acertar
+    }
+
+    function renderCard(){
+      const c = deck[idx];
+      if(!c){ finishGame(); return; }
+
+      if(feedbackTimer) { clearTimeout(feedbackTimer); feedbackTimer = null; }
+
+      locked = false;
+      solved = false;
+      correctBinRef = null;
+
+      clearBins();
+      resetCardVisual();
+
+      els.term.textContent = c.term;
+      els.explain.textContent = c.explanation;
+    }
+
+    function finishGame(){
+      locked = true;
+      solved = true;
+      clearBins();
+      els.finalScore.textContent = `${correct}/${deck.length} Tarjetas correctas`;
+      els.finalMsg.textContent = (correct === deck.length)
+        ? "¡Perfecto! Reinicia si quieres practicar de nuevo."
+        : "Reinicia para jugar nuevamente y mejorar tu puntuación";
+      els.overlay.classList.add("show");
+    }
+
+    function loadGame(){
+      setBinLabels();
+      els.overlay.classList.remove("show");
+      deck = shuffle(CARDS);
+      idx = 0;
+      correct = 0;
+      clearBins();
+      resetCardVisual();
+      renderCard();
+    }
+
+    function getCurrentCard(){
+      return deck[idx] || null;
+    }
+
+    function getBinUnderPointer(x,y){
+      for(const bin of bins){
+        const r = bin.getBoundingClientRect();
+        if(x >= r.left && x <= r.right && y >= r.top && y <= r.bottom){
+          return bin;
+        }
+      }
+      return null;
+    }
+
+    function setHotBin(bin){
+      bins.forEach(b => b.classList.toggle("is-hot", b === bin));
+    }
+
+    function snapBack(){
+      els.card.classList.remove("is-dragging");
+      bins.forEach(b => b.classList.remove("is-hot","is-correct"));
+      els.card.style.transition = "transform 160ms ease";
+      els.card.style.transform = "translate3d(0,0,0)";
+      setTimeout(() => {
+        els.card.style.transition = "";
+        els.card.style.transform = "";
+      }, 170);
+    }
+
+    function wrongDrop(){
+      els.card.classList.remove("is-dragging");
+      bins.forEach(b => b.classList.remove("is-hot","is-correct"));
+
+      els.card.classList.add("shake");
+      els.card.addEventListener("animationend", () => {
+        els.card.classList.remove("shake");
+      }, { once:true });
+
+      snapBack();
+    }
+
+    function lockBinWithTerm(bin, term){
+      // ✅ SOLO el bin correcto muestra el enunciado
+      bins.forEach(b => b.classList.remove("locked-card","show-preview"));
+      bin.classList.add("locked-card");
+
+      if(bin === els.binIA){
+        els.binTextIA.textContent = term;
+      }else{
+        els.binTextNoIA.textContent = term;
+      }
+    }
+
+    function correctDrop(bin){
+      const c = getCurrentCard();
+      if(!c) return;
+
+      locked = true;
+      solved = true;
+      correctBinRef = bin;
+
+      // limpia estados y deja check + enunciado SOLO en el bin correcto
+      bins.forEach(b => b.classList.remove("is-hot"));
+      bins.forEach(b => b.classList.remove("is-correct"));
+      bin.classList.add("is-correct");
+
+      lockBinWithTerm(bin, c.term);
+
+      // voltea tarjeta y muestra Next
+      els.card.classList.add("is-flipped");
+      els.btnNext.classList.remove("next-hidden"); // ✅ aparece durante feedback
+
+      correct++;
+
+      // opcional: auto-limpiar check luego de un tiempo (si FEEDBACK_MS > 0)
+      if(FEEDBACK_MS > 0){
+        feedbackTimer = setTimeout(() => {
+          if(correctBinRef){
+            correctBinRef.classList.remove("is-correct");
+          }
+        }, FEEDBACK_MS);
+      }
+    }
+
+    function handleDropOn(bin){
+      const c = getCurrentCard();
+      if(!c || solved) return;
+
+      const target = bin?.dataset?.bin;
+      const isCorrect = target && c.category === target;
+
+      if(isCorrect) correctDrop(bin);
+      else wrongDrop();
+    }
+
+    function beginDrag(e){
+      if(locked || solved) return;
+      if(els.card.classList.contains("is-flipped")) return;
+
+      drag.active = true;
+      drag.pointerId = e.pointerId;
+      els.card.setPointerCapture(drag.pointerId);
+
+      drag.startX = e.clientX;
+      drag.startY = e.clientY;
+
+      els.card.classList.add("is-dragging");
+      e.preventDefault();
+    }
+
+    function moveDrag(e){
+      if(!drag.active) return;
+
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+
+      els.card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+
+      const bin = getBinUnderPointer(e.clientX, e.clientY);
+      setHotBin(bin);
+    }
+
+    function endDrag(e){
+      if(!drag.active) return;
+
+      drag.active = false;
+      const bin = getBinUnderPointer(e.clientX, e.clientY);
+
+      els.card.classList.remove("is-dragging");
+      setHotBin(null);
+
+      if(bin){
+        handleDropOn(bin);
+        if(els.card.classList.contains("is-flipped")){
+          els.card.style.transform = "";
+        }
+      }else{
+        snapBack();
+      }
+
+      try { els.card.releasePointerCapture(e.pointerId); } catch(_){}
+    }
+
+    function goNext(){
+      if(!solved) return;
+
+      // ✅ al Next, restablecer categorías (quitar enunciados del bin)
+      if(feedbackTimer) { clearTimeout(feedbackTimer); feedbackTimer = null; }
+      clearBins();
+
+      els.card.classList.add("is-hidden");
+      setTimeout(() => {
+        els.card.classList.remove("is-hidden");
+        els.card.classList.remove("is-flipped");
+        els.btnNext.classList.add("next-hidden");
+
+        idx++;
+        if(idx >= deck.length){
+          finishGame();
+        }else{
+          renderCard();
+        }
+      }, EXIT_MS);
+    }
+
+    function onKey(e){
+      if(locked || solved) return;
+      if(e.key === "ArrowLeft") handleDropOn(els.binIA);
+      if(e.key === "ArrowRight") handleDropOn(els.binNoIA);
+    }
+
+    els.card.addEventListener("pointerdown", beginDrag);
+    window.addEventListener("pointermove", moveDrag, { passive:false });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    els.card.addEventListener("keydown", onKey);
+    els.btnNext.addEventListener("click", goNext);
+    els.btnReplay.addEventListener("click", loadGame);
+
+    loadGame();
+  </script>
+</body>
+</html>

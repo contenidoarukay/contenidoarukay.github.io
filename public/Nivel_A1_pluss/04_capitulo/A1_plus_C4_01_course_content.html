@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plantilla de curso — Módulos con detalles (ajustada 450px)</title>
+    <link rel="stylesheet" href="../CSS/component-styles.css" />
+    <style>
+        html,
+        body {
+            height: 100%;
+        }
+
+        .subtitle {
+            margin: 0;
+        }
+
+        /* Contenedor principal limitado */
+        .outer-container {
+            width: 100%;
+            height: 100%;
+            max-height: 540px;
+            /* Altura máxima fija */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 9px 0px;
+        }
+
+        .main-card {
+            position: relative;
+            height: 100%;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 14px 16px 8px 16px;
+            border-bottom: 1px solid var(--border-light);
+            flex: 0 0 auto;
+        }
+
+        .content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 10px 12px 12px 12px;
+            overflow: hidden;
+            flex: 0 1 auto;
+        }
+
+        .modules-scroll {
+            overflow: auto;
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #ebebeb rgba(255, 255, 255, 0);
+        }
+
+        .module {
+            background: #F9FAFB;
+            border: 1px solid rgba(148, 163, 184, .18);
+            border-radius: 12px;
+            padding: 12px 12px;
+            margin: 5px 0;
+            position: relative;
+            transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+        }
+
+        .module:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+            border-color: rgba(148, 163, 184, .35);
+        }
+
+        .module__row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 34px;
+        }
+
+        .module__title {
+            font-weight: 650;
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        /* Alineación: Capítulo + duración a la derecha */
+        .module__row .muted:first-of-type {
+            margin-left: auto;
+        }
+
+        /* Paneles desplegables */
+        .panel {
+            display: none;
+        }
+
+        .panel.open {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .panel__inner ul {
+            padding-left: 18px;
+            margin: 8px 0;
+        }
+
+        .panel__inner strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .details-btn {
+            margin-left: 12px;
+            appearance: none;
+            border: 0;
+            background: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .18s ease;
+        }
+
+        .details-btn:focus-visible {
+            outline: 3px solid var(--ring);
+        }
+
+        .details-btn:hover {
+            background: rgba(91, 0, 255, .08);
+        }
+
+        .chev {
+            width: 16px;
+            height: 16px;
+            transition: transform .18s ease;
+            flex: 0 0 auto;
+        }
+
+        .details-btn[aria-expanded="true"] .chev {
+            transform: rotate(90deg);
+        }
+
+        /* Botones de acción / CTA */
+        .cta {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--accent);
+            border: 1px dashed rgba(91, 0, 255, .25);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 6px 0 2px;
+            flex: 0 0 auto;
+            color: #ffffff;
+        }
+
+        /* Asegurar texto blanco dentro de cajas de acento */
+        .bg-accent *,
+        .on-accent *,
+        [style*="background:#5B00FF"] * {
+            color: #fff !important;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clock {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(91, 0, 255, .1);
+            display: grid;
+            place-items: center;
+        }
+
+        .hr {
+            border: 0;
+            border-top: 1px solid rgba(148, 163, 184, .35);
+            margin: 8px 0;
+        }
+
+        .course-details-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-right: 4px;
+        }
+
+        .course-details {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media(max-width: 700px) {
+            .course-details-container {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                margin-right: 4px;
+            }
+
+            .course-details {
+                margin-left: 1px;
+                gap: 16px;
+                align-items: start;
+                text-align: start;
+            }
+
+            .dot {
+                display: none;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .dot {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="outer-container">
+        <div class="main-card">
+            <header>
+                <h1>Contenido del capítulo 4</h1>
+                <p class="subtitle">Asume un papel propositivo, analítico y evaluador para el desarrollo de una actividad alineada con lo aprendido hasta el momento.</p>
+            </header>
+
+            <div class="content">
+
+                <!-- Lista scrollable -->
+                <div class="modules-scroll" id="modules">
+
+                    <!-- ====== MÓDULO 1 ====== -->
+                    <section class="module" data-duration="40 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Ejercicio docente para reflexionar sobre el sesgo en IA</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 1</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration"></span>40 min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p1">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+
+                        <div id="p1" class="panel" role="region" aria-label="Detalles de Parte 1">
+                            <div class="panel__inner">
+                                Adéntrate en los tipos de sesgo de la IA dentro del contexto escolar, recuerda que la labor docente es constantemente reflexiva y analítica.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                  Escuchar un podcast para indagar sobre los diferentes sesgos de IA en educación y las repercusiones que tienen en procesos de enseñanza.
+                                  <br>
+                                  Profundizar sobre los tipos de sesgo y aprender sobre el papel docente en la revisión de herramientas de IA.
+                                  <br>
+                                  Clasifica situaciones de sesgo que se presentan habitualmente en respuestas de IA.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 2 ====== -->
+                    <section class="module" data-duration="25 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Componentes escenciales para una actividad</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 2</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration">25</span> min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p2">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p2" class="panel" role="region" aria-label="Detalles de Parte 2">
+                            <div class="panel__inner">
+                                Explora las partes fundamentales que debe tener una actividad o consigna de trabajo con uso de IA.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                Construir punto por punto una actividad que describa una tarea concreta con un objetivo medible al tiempo que se definen recursos, criterios de evaluación y normas de transparencia que también se aplican en el contenido propio de la actividad.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 3 ====== -->
+                    <section class="module" data-duration="5 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Guía de mejoras</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 3</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration">5</span> min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p2">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p3" class="panel" role="region" aria-label="Detalles de Parte 3">
+                            <div class="panel__inner">
+                                Recorre el proceso para el perfeccionamiento de la actividad propuesta por ti con la ayuda de Notebook LM.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                Crear en Notebook LM un cuaderno con la actividad creada y datos del grupo de estudiantes, de esta manera, 
+                                solicitar que reescriba la actividad en dos opciones largas y una abreviada para finalizar detalles de lo planteado.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 4 ====== -->
+                    <section class="module" data-duration="30 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Puesta a prueba</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 4</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration">30</span> min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p3">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p4" class="panel" role="region" aria-label="Detalles de Parte 4">
+                            <div class="panel__inner">
+                                Simula respuestas de estudiantes con Notebook LM para poner prueba la actividad mejorada en busca de sesgos y errores de formato.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                    Agregar la actividad y dos fuentes con formatos diferentes al cuaderno del capítulo, seleccionar tres nombres sintéticos y pedir a Notebook LM que simule seis respuestas de estudiantes con una estructura específica.
+                                    <br>
+                                    Diseñar una tabla de hallazgos para comparar tono y detectar sesgos con dichas respuestas y modificar la actividad con base en los resultados.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 5 ====== -->
+                    <section class="module" data-duration="5 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Checklist de cumplimiento</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 5</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration">5</span> min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p4">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p5" class="panel" role="region" aria-label="Detalles de Parte 5">
+                            <div class="panel__inner">
+                                Rectifica las partes de la actividad y si cumplen con el propósito que se plantea.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                    Verificar que las partes y el todo de la actividad corresponden con una propuesta coherente con el buen uso de la IA, los criterios de evalueación y por supuesto, con el objetivo principal.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 6 ====== -->
+                    <section class="module" data-duration="15 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Protocolo de respuesta ante sesgo en IA</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 6</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration">15</span> min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p4">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p6" class="panel" role="region" aria-label="Detalles de Parte 6">
+                            <div class="panel__inner">
+                                Toma decisiones críticas frente a un evento concreto de sesgo en IA
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                    Ejecutar un simulacro de decisión crítica frente a la aparición de respuestas con sesgo dadas por una inteligencia artificial.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comportamiento tipo acordeón: la información se despliega hacia ABAJO dentro de cada módulo.
+        // Mantiene el resto del HTML intacto (no se elimina contenido ni se usa el cajón lateral).
+        document.querySelectorAll('.module').forEach((mod) => {
+            const btn = mod.querySelector('.details-btn');
+            const panel = mod.querySelector('.panel');
+
+            // Por accesibilidad, mostrar duración como tooltip si existe
+            const duration = mod.querySelector('.duration')?.textContent?.trim();
+            if (duration) mod.title = `${duration} minutos de duración`;
+
+            btn.addEventListener('click', () => {
+                const isOpen = panel.classList.contains('open');
+
+                // Cerrar todos los demás paneles para comportamiento acordeón
+                document.querySelectorAll('.module .panel.open').forEach(p => {
+                    p.classList.remove('open');
+                    const parentModule = p.closest('.module');
+                    const itsBtn = parentModule?.querySelector('.details-btn');
+                    if (itsBtn) itsBtn.setAttribute('aria-expanded', 'false');
+                });
+
+                // Alternar el del módulo actual
+                if (!isOpen) {
+                    panel.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                } else {
+                    panel.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Nota: El cajón lateral original permanece en el DOM pero no se utiliza.
+    </script>
+</body>
+
+</html>

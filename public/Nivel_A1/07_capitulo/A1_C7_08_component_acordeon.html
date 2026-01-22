@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamificación</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css" />
+  <style>
+    /* Contenedor visual del acordeón */
+    .app-content {
+      gap: 0 !important;
+    }
+
+    .accordion {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .acc-item {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #E5E7EB;
+      background: var(--fondo);
+      margin: 8px 0;
+      transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .acc-item:hover {
+      background: #ffffff;
+      border-color: #D1D5DB;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+    }
+
+    .acc-header {
+      width: 100%;
+      background: var(--panel);
+      color: var(--panel-ink);
+      padding: 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border: 0;
+      font: 700 16px Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+
+    .acc-header:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .acc-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 3px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      font-size: 0;
+      color: var(--accent);
+      flex: 0 0 26px;
+      background: #ffffff;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .acc-plus::before {
+      content: "";
+      display: block;
+      width: 7px;
+      height: 8px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 12px 14px 14px;
+      background: #F9FAFB;
+      color: #434343;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    .acc-item.open .acc-plus {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .acc-item.open .acc-plus::before {
+      transform: rotate(135deg);
+    }
+
+    .acc-item.open .acc-header {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      overflow-x: auto;
+      border: 1px solid #ddd;
+      margin: 10px 0;
+    }
+
+    code {
+      font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    }
+
+    /* Responsive para pantallas pequeñas */
+    @media screen and (max-width: 700px) {
+      .comp-wrap .content {
+        padding: 8px 4px 8px !important;
+      }
+
+      .acc-header {
+        padding: 12px 10px !important;
+        font-size: var(--size-h3);
+      }
+
+      .acc-body {
+        padding: 10px 10px 12px !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        if (document.body) document.body.classList.add('embedded-mode');
+      }
+
+      try {
+        if (window.self !== window.top || window.parent !== window) {
+          setEmbedded();
+        }
+      } catch (e) {
+        setEmbedded();
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        try {
+          if (window.self !== window.top || window.parent !== window) {
+            setEmbedded();
+          }
+        } catch (e) {
+          setEmbedded();
+        }
+      });
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="app-root overflow-auto">
+    <div class="frame">
+      <div class="inner-card">
+        <header class="top-bar">
+          <h1 class="template">Gamificación</h1>
+        </header>
+
+        <div class="app-content">
+          <div class="divider"></div>
+          <section class="comp-wrap" data-component-id="acc-007-08">
+            <header>
+              <p>
+                Utiliza estas mecánicas de juego para aumentar el compromiso y la motivación de tus estudiantes.
+              </p>
+              <p class="callout">Seleccione los encabezados para obtener más información.</p>
+            </header>
+
+            <div class="content overflow-auto">
+              <div class="accordion overflow-auto" id="acc">
+                <!-- ======= Item 1 ======= -->
+                <section class="acc-item" data-id="1">
+                  <button class="acc-header" aria-expanded="false" aria-controls="acc1-body" id="acc1-head">
+                    <span class="acc-plus" aria-hidden="true"></span>
+                    Mecánica 1: trivias o quizzes competitivos
+                  </button>
+                  <div class="acc-body" id="acc1-body" role="region" aria-labelledby="acc1-head">
+                    <p><strong>Prompt:</strong></p>
+                    <pre><code>"Crea un quiz estilo 'Kahoot' sobre [TEMA] con 15 preguntas:
+- 10 preguntas fáciles (10 puntos c/u)
+- 3 preguntas medias (20 puntos c/u)
+- 2 preguntas difíciles (30 puntos c/u)
+Incluye: pregunta, 4 opciones, respuesta correcta, dato curioso/explicación breve"</code></pre>
+                  </div>
+                </section>
+
+                <!-- ======= Item 2 ======= -->
+                <section class="acc-item" data-id="2">
+                  <button class="acc-header" aria-expanded="false" aria-controls="acc2-body" id="acc2-head">
+                    <span class="acc-plus" aria-hidden="true"></span>
+                    Mecánica 2: escape room educativo
+                  </button>
+                  <div class="acc-body" id="acc2-body" role="region" aria-labelledby="acc2-head">
+                    <p><strong>Prompt:</strong></p>
+                    <pre><code>"Diseña un 'Escape Room' de 30 min sobre [TEMA]:
+1. Narrativa/historia que engancha
+2. 5 acertijos/desafíos que requieren aplicar conceptos de [TEMA]
+3. Pistas progresivas
+4. Código/solución final
+5. Materiales imprimibles
+6. Instrucciones para facilitador"</code></pre>
+                  </div>
+                </section>
+
+                <!-- ======= Item 3 ======= -->
+                <section class="acc-item" data-id="3">
+                  <button class="acc-header" aria-expanded="false" aria-controls="acc3-body" id="acc3-head">
+                    <span class="acc-plus" aria-hidden="true"></span>
+                    Mecánica 3: simulación o rol playing
+                  </button>
+                  <div class="acc-body" id="acc3-body" role="region" aria-labelledby="acc3-head">
+                    <p><strong>Prompt:</strong></p>
+                    <pre><code>"Crea una simulación donde estudiantes asuman roles relacionados con [TEMA]:
+1. Escenario/contexto (ej: 'Eres un científico en...')
+2. 4-6 roles diferentes con objetivos específicos
+3. Información/recursos para cada rol
+4. Problema o decisión a resolver
+5. Guía de facilitación
+6. Reflexión post-simulación"</code></pre>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const acc = document.getElementById('acc');
+      const items = Array.from(acc.querySelectorAll('.acc-item'));
+
+      function toggle(item, header) {
+        const isOpen = item.classList.toggle('open');
+        header.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      items.forEach((item) => {
+        const header = item.querySelector('.acc-header');
+        header.addEventListener('click', () => toggle(item, header));
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle(item, header);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

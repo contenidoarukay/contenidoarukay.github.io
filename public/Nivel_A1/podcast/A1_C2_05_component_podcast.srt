@@ -1,0 +1,1044 @@
+1
+00:00:00,000 --> 00:00:02,000
+Bienvenidos a El Debate.
+
+2
+00:00:02,000 --> 00:00:04,320
+Hoy nos adentramos en uno de los temas,
+
+3
+00:00:04,320 --> 00:00:08,320
+yo diría más transformadores y polémicos de nuestro tiempo.
+
+4
+00:00:08,320 --> 00:00:12,000
+El impacto de la inteligencia artificial en la educación.
+
+5
+00:00:12,000 --> 00:00:17,199
+En concreto, el material que hemos analizado se centra en cómo esta tecnología está,
+
+6
+00:00:17,199 --> 00:00:19,400
+bueno, redefiniéndola figura del docente.
+
+7
+00:00:19,400 --> 00:00:20,320
+Exacto.
+
+8
+00:00:20,320 --> 00:00:24,199
+Y la pregunta que articula toda nuestra conversación de hoy es fundamental.
+
+9
+00:00:24,199 --> 00:00:29,080
+A ver, estamos presenciando el nacimiento de un renacimiento docente
+
+10
+00:00:29,079 --> 00:00:33,640
+donde la ir a libera los profesores para que se centren en lo que es exclusivamente humano.
+
+11
+00:00:33,640 --> 00:00:34,640
+Ojo.
+
+12
+00:00:34,640 --> 00:00:39,640
+O por el contrario, estamos introduciendo una herramienta que, sin una reflexión profunda,
+
+13
+00:00:39,640 --> 00:00:44,320
+podría acabar devaluando la profesión y de su humanizando la aprendizaje.
+
+14
+00:00:44,320 --> 00:00:50,439
+Pues yo voy a argumentar que esa visión de un renacimiento es una simplificación peligrosa.
+
+15
+00:00:50,439 --> 00:00:54,280
+Sostenré que detrás de toda esa promesa de eficiencia
+
+16
+00:00:54,280 --> 00:00:59,359
+se esconden unos riesgos sistémicos, pedagógicos y deprivacidad muy graves
+
+17
+00:00:59,359 --> 00:01:02,400
+que no podemos, vamos, no podemos ignorar.
+
+18
+00:01:02,400 --> 00:01:05,879
+Y yo, por mi parte, defenderé la postura contraria,
+
+19
+00:01:05,879 --> 00:01:08,000
+que laía no es una amenaza,
+
+20
+00:01:08,000 --> 00:01:12,200
+sino el mayor aliado que la profesión docente ha tenido en décadas.
+
+21
+00:01:12,200 --> 00:01:16,200
+Un exoesqueleto cognitivo que, lejos de reemplazar,
+
+22
+00:01:16,200 --> 00:01:22,040
+va a potenciar al educador y permitirá una enseñanza más profunda y humana que nunca.
+
+23
+00:01:22,080 --> 00:01:25,000
+Claro, entiendo perfectamente esa visión.
+
+24
+00:01:25,000 --> 00:01:27,760
+Es que es la gran promesa que nos venden, ¿no?
+
+25
+00:01:27,760 --> 00:01:34,240
+La idea de un profesor liberado de la carga burocrática, dedicado en cuerpo y alma a sus alumnos,
+
+26
+00:01:34,240 --> 00:01:36,320
+es increíblemente atractiva.
+
+27
+00:01:36,320 --> 00:01:41,120
+Pero creo que esa narrativa, que el propio material de la UNESCO califica de estar dominada por
+
+28
+00:01:41,120 --> 00:01:46,040
+conjeturas especulaciones y optimismo, se salta el paso más importante.
+
+29
+00:01:46,040 --> 00:01:46,960
+La evidencia.
+
+30
+00:01:46,959 --> 00:01:53,399
+A día de hoy, tenemos muy pocas primas sólidas de su eficacia pedagógica a gran escala.
+
+31
+00:01:53,399 --> 00:01:57,239
+Y lo que es peor, ignoramos los costes ocultos.
+
+32
+00:01:57,239 --> 00:02:02,519
+El más grave para mí, reside en la devaluación de la propia pericia docente.
+
+33
+00:02:02,519 --> 00:02:08,319
+O sea, si delegamos la personalización de contenidos a un algoritmo y la evaluación a otro,
+
+34
+00:02:08,319 --> 00:02:09,959
+¿qué le queda el profesor?
+
+35
+00:02:09,959 --> 00:02:14,079
+¿Ser un mero gestor de aula, un supervisor de las máquinas?
+
+36
+00:02:14,080 --> 00:02:17,200
+La corrección, por ejemplo, no es solo una tarea administrativa.
+
+37
+00:02:17,200 --> 00:02:21,160
+Es un momento privilegiado para diagnosticar cómo piensa un alumno.
+
+38
+00:02:21,160 --> 00:02:23,360
+Automatizarlo no es liberar tiempo.
+
+39
+00:02:23,360 --> 00:02:28,960
+Es perder una fuente de información pedagógica que es, bueno, insustituible.
+
+40
+00:02:28,960 --> 00:02:32,880
+Veo el punto, pero es que yo parto de una premisa radicalmente distinta.
+
+41
+00:02:32,880 --> 00:02:36,439
+A ver, el miedo al reemplazo es un fantasma, es un mito.
+
+42
+00:02:36,439 --> 00:02:42,960
+Laía no tiene patía, no puede inspirar, no sabe leer el silencio de un alumno si lo que hay es duda o estristeza.
+
+43
+00:02:42,960 --> 00:02:47,000
+La verdadera amenaza no es el reemplazo, es la usolescencia.
+
+44
+00:02:47,000 --> 00:02:49,800
+Entonces una comodity está en todas partes,
+
+45
+00:02:49,800 --> 00:02:55,640
+por eso laía no viene a quitar el trabajo, sino a transformarlo en algo mucho más valioso.
+
+46
+00:02:55,640 --> 00:03:02,400
+Un arquitecto de experiencias de aprendizaje, le otorga literalmente superpoderes.
+
+47
+00:03:02,400 --> 00:03:08,640
+La capacidad de personalizar una misma elección para 30 alumnos, con sus distintos ritmos, sus intereses,
+
+48
+00:03:08,639 --> 00:03:13,039
+eso era una utopía pedagógica y ahora se puede hacer en segundos.
+
+49
+00:03:13,039 --> 00:03:19,039
+A la automatizarlo robotizable, la planificación, la creación de rubricas, toda la burocracia,
+
+50
+00:03:19,039 --> 00:03:23,639
+se libera el profesor para que se dedique a lo que una máquina jamás podrá hacer.
+
+51
+00:03:23,639 --> 00:03:28,599
+La conexión humana, el fomento del pensamiento crítico, laía en un mundo complejo.
+
+52
+00:03:28,599 --> 00:03:33,000
+Es una paradoja, pero la tecnología nos va a permitir ser más humanos en el aula.
+
+53
+00:03:33,000 --> 00:03:38,599
+Esta paradoja suena muy bien, sí, pero en la práctica, esa humanización,
+
+54
+00:03:38,599 --> 00:03:44,120
+tiene un precio muy, muy alto, la vigilancia, para que esos sistemas de personalización
+
+55
+00:03:44,120 --> 00:03:47,439
+funcionen, necesitan datos y no pocos.
+
+56
+00:03:47,439 --> 00:03:51,799
+Necesitan un flujo constante de información sobre el comportamiento del alumno,
+
+57
+00:03:51,799 --> 00:03:55,000
+que responde, cuánto tarda, donde se detiene.
+
+58
+00:03:55,000 --> 00:03:58,799
+El material que hemos visto, describe sistemas que van mucho más allá,
+
+59
+00:03:58,799 --> 00:04:03,039
+utilizando cámaras para monitorizar las expresiones faciales y la atención,
+
+60
+00:04:03,039 --> 00:04:07,479
+e incluso se habla de sensores EEG para medir la actividad cerebral.
+
+61
+00:04:07,479 --> 00:04:11,280
+A ver, de verdad, es esa el aula más humana que buscamos,
+
+62
+00:04:11,280 --> 00:04:14,840
+un entorno de monitorización constante que generan ciedad
+
+63
+00:04:14,840 --> 00:04:18,039
+y que altera por completo la espontanidad de la aprendizaje.
+
+64
+00:04:18,039 --> 00:04:21,920
+No me parece un ecosistema muy sano para el desarrollo de un niño, la verdad?
+
+65
+00:04:21,920 --> 00:04:25,599
+Un momento, un momento. Creo que estás mezclando el potencial de la herramienta
+
+66
+00:04:25,599 --> 00:04:30,399
+con su posible mal uso. Eso sería como descartar el bisturí
+
+67
+00:04:30,399 --> 00:04:32,159
+porque también puede usarse como un arma.
+
+68
+00:04:32,159 --> 00:04:35,360
+Un sistema de IA, guiéndiseñado y, sobre todo,
+
+69
+00:04:35,360 --> 00:04:39,400
+éticamente implementado, no es un gran hermano que vigila,
+
+70
+00:04:39,400 --> 00:04:42,759
+sino un asistente discreto que informa.
+
+71
+00:04:42,759 --> 00:04:46,720
+Imagínate que la IA analiza la dinámica de un trabajo en grupo
+
+72
+00:04:46,720 --> 00:04:50,080
+y le envía una alerta privada al profesor diciendo,
+
+73
+00:04:50,080 --> 00:04:53,920
+oye, el grupo 3 lleva 10 minutos atascado en el mismo punto
+
+74
+00:04:53,920 --> 00:04:56,439
+y María no ha intervenido todavía.
+
+75
+00:04:56,439 --> 00:04:59,560
+No está juzgando, no está exponiendo a nadie.
+
+76
+00:04:59,560 --> 00:05:02,560
+Le está dando al profesor una información valiosísima
+
+77
+00:05:02,560 --> 00:05:06,399
+que le permite intervenir de forma quirúrgica, precisa,
+
+78
+00:05:06,399 --> 00:05:08,399
+justo donde se le necesita.
+
+79
+00:05:08,399 --> 00:05:11,000
+Le da ojos en la nuca, por así decirlo.
+
+80
+00:05:11,000 --> 00:05:13,800
+No anula su juicio, lo potencia.
+
+81
+00:05:13,800 --> 00:05:17,000
+Le permite orquestar un aprendizaje mucho más rico y complejo
+
+82
+00:05:17,000 --> 00:05:20,639
+que sería, vamos imposible de gestionar sin esa ayuda.
+
+83
+00:05:20,639 --> 00:05:22,240
+Precisa o invasiva.
+
+84
+00:05:22,240 --> 00:05:25,160
+Precisa. Se trata de dar al profesor información
+
+85
+00:05:25,160 --> 00:05:26,879
+que de otro modo se les escaparía.
+
+86
+00:05:26,879 --> 00:05:29,800
+O de crear un sistema de vigilancia que le dice
+
+87
+00:05:29,800 --> 00:05:33,280
+cuando un niño se aburre es que no es lo mismo.
+
+88
+00:05:33,280 --> 00:05:36,199
+Y eso me lleva al problema del buen diseño que mencionas.
+
+89
+00:05:36,199 --> 00:05:39,079
+A ver, ¿quién decide que es un buen diseño?
+
+90
+00:05:39,079 --> 00:05:41,280
+La empresa tecnológica que vende el producto,
+
+91
+00:05:41,280 --> 00:05:44,879
+cuyo objetivo es el beneficio o el docente en el aula.
+
+92
+00:05:44,879 --> 00:05:48,000
+Porque si el diseño ya viene cerrado y es prescriptivo,
+
+93
+00:05:48,000 --> 00:05:49,920
+por muy asistente que lo llamen,
+
+94
+00:05:49,920 --> 00:05:52,840
+en la práctica está dictando la pedagogía.
+
+95
+00:05:52,840 --> 00:05:55,639
+El concepto de arquitecto de la aprendizaje se desvanece
+
+96
+00:05:55,639 --> 00:05:58,040
+si las herramientas que usan lo obligan a construir
+
+97
+00:05:58,040 --> 00:05:59,879
+siempre el mismo edificio,
+
+98
+00:05:59,879 --> 00:06:02,439
+se convierte al final en un simple operario
+
+99
+00:06:02,439 --> 00:06:05,160
+que ejecuta los planos diseñados por un algoritmo.
+
+100
+00:06:05,160 --> 00:06:08,600
+Pero esa es una visión muy tesimista del rol del docente.
+
+101
+00:06:08,600 --> 00:06:12,600
+Asume que va a aceptar la tecnología de forma pasiva a crítica.
+
+102
+00:06:12,600 --> 00:06:14,720
+Un buen profesional no hace eso.
+
+103
+00:06:14,720 --> 00:06:16,640
+Cuestiona la herramienta, la adapta,
+
+104
+00:06:16,640 --> 00:06:18,879
+la combina con su propia experiencia.
+
+105
+00:06:18,879 --> 00:06:21,840
+La IA es un socio de brainstorming que nunca se cansa,
+
+106
+00:06:21,840 --> 00:06:24,360
+que te puede sugerir 20 dinámicas distintas
+
+107
+00:06:24,360 --> 00:06:26,200
+para explicar la fotosintesis.
+
+108
+00:06:26,199 --> 00:06:30,039
+Pero la decisión final sobre cuál usar, cómo y con qué propósito
+
+109
+00:06:30,039 --> 00:06:31,680
+sigue siendo del profesor.
+
+110
+00:06:31,680 --> 00:06:33,599
+Él es el que conoce a sus alumnos.
+
+111
+00:06:33,599 --> 00:06:36,039
+La IA gestiona los patrones a gran escala.
+
+112
+00:06:36,039 --> 00:06:39,319
+El humano aporta el contexto, la creatividad, el juicio.
+
+113
+00:06:39,319 --> 00:06:43,319
+Es una simbiosis, una inteligencia aumentada, no una sustitución.
+
+114
+00:06:43,319 --> 00:06:45,519
+Entiendo la lógica, pero en la práctica
+
+115
+00:06:45,519 --> 00:06:48,159
+nos encontramos con un problema que es fundamental.
+
+116
+00:06:48,159 --> 00:06:49,360
+La caja negra.
+
+117
+00:06:49,360 --> 00:06:51,639
+Muchos de estos sistemas de tutoría inteligente,
+
+118
+00:06:51,639 --> 00:06:53,879
+como señala el propio análisis de la UNESCO,
+
+119
+00:06:53,879 --> 00:06:56,079
+guián al estudiante por rutas de aprendizaje
+
+120
+00:06:56,079 --> 00:06:58,240
+muy rígidas, muy fragmentadas.
+
+121
+00:06:58,240 --> 00:07:02,279
+El profesor puede creer que está diseñando la experiencia,
+
+122
+00:07:02,279 --> 00:07:06,120
+pero las microdecisiones las está tomando un algoritmo.
+
+123
+00:07:06,120 --> 00:07:07,959
+Y aquí está la clare.
+
+124
+00:07:07,959 --> 00:07:10,639
+A menudo funciona como una caja negra.
+
+125
+00:07:10,639 --> 00:07:12,919
+Métemos los datos del alumno por un lado
+
+126
+00:07:12,919 --> 00:07:15,159
+y por el otro sale una recomendación.
+
+127
+00:07:15,159 --> 00:07:17,799
+Este niño necesita refuerzo en fracciones,
+
+128
+00:07:17,799 --> 00:07:20,399
+pero no podemos abrir la caja y preguntarle.
+
+129
+00:07:20,399 --> 00:07:21,360
+¿Por qué?
+
+130
+00:07:21,360 --> 00:07:24,120
+¿En qué te has basado exactamente para llegar a esa conclusión
+
+131
+00:07:24,120 --> 00:07:25,120
+y no a otra?
+
+132
+00:07:25,120 --> 00:07:27,399
+El profesor pierde la capacidad de cuestionar
+
+133
+00:07:27,399 --> 00:07:31,000
+el razonamiento pedagógico que subyace a la recomendación.
+
+134
+00:07:31,000 --> 00:07:34,000
+Se le pide que confía ciegas, básicamente.
+
+135
+00:07:34,000 --> 00:07:36,480
+Estoy de acuerdo en que la transparencia del algoritmo
+
+136
+00:07:36,480 --> 00:07:40,399
+es un desafío técnico y ético crucial, sin duda.
+
+137
+00:07:40,399 --> 00:07:42,800
+Pero no podemos dejar que ese desafío
+
+138
+00:07:42,800 --> 00:07:46,360
+eclipse un beneficio que a mí me parece transformador,
+
+139
+00:07:46,360 --> 00:07:47,519
+la equidad.
+
+140
+00:07:47,519 --> 00:07:49,280
+Esa caja negra que criticas
+
+141
+00:07:49,280 --> 00:07:51,480
+puede ser la fuerza más democratizadora
+
+142
+00:07:51,480 --> 00:07:53,399
+que ha entrado en la educación en mucho tiempo.
+
+143
+00:07:53,399 --> 00:07:56,919
+Piensa en el potencial para ofrecer tutorías personalizadas
+
+144
+00:07:56,919 --> 00:08:00,079
+y de alta calidad alumnos que jamás podrían permitirse lo.
+
+145
+00:08:00,079 --> 00:08:03,319
+O en herramientas como DitecTIF, que se citan los informes,
+
+146
+00:08:03,319 --> 00:08:06,279
+que ya usan la IA para la detección temprana de dificultades
+
+147
+00:08:06,279 --> 00:08:07,399
+como la dislexia.
+
+148
+00:08:07,399 --> 00:08:11,199
+Esto no es ciencia ficción, es una forma de nivelar el campo de juego,
+
+149
+00:08:11,199 --> 00:08:14,439
+de dar un apoyo específico y adaptado a quien más lo necesita,
+
+150
+00:08:14,439 --> 00:08:16,560
+independientemente de su código postal
+
+151
+00:08:16,560 --> 00:08:18,799
+o del nivel socio-económico de su familia.
+
+152
+00:08:18,799 --> 00:08:21,719
+Es un salto cualitativo en la atención a la diversidad.
+
+153
+00:08:21,720 --> 00:08:23,920
+Ese argumento es muy potente, sí.
+
+154
+00:08:23,920 --> 00:08:26,600
+Y es quizá el más esperanzador de todos.
+
+155
+00:08:26,600 --> 00:08:30,640
+Pero tiene un punto ciego y es que asume que la tecnología es neutral.
+
+156
+00:08:30,640 --> 00:08:31,960
+Y no lo es.
+
+157
+00:08:31,960 --> 00:08:35,040
+Los sistemas de IA aprenden del mundo tal y como es
+
+158
+00:08:35,040 --> 00:08:37,680
+con todos sus sesgos y desigualdades.
+
+159
+00:08:37,680 --> 00:08:40,120
+La guía de lo UNESCO está jante en esto.
+
+160
+00:08:40,120 --> 00:08:43,519
+La IA puede exaservar en lugar de reducir
+
+161
+00:08:43,519 --> 00:08:45,720
+las desigualdades existentes.
+
+162
+00:08:45,720 --> 00:08:48,279
+Pensemos en cómo aprender uno de estos sistemas.
+
+163
+00:08:48,279 --> 00:08:51,120
+Si lo alimentamos principalmente con datos históricos
+
+164
+00:08:51,120 --> 00:08:54,399
+de un sistema educativo que, por las razones que sean,
+
+165
+00:08:54,399 --> 00:08:58,879
+ha favorecido sistemáticamente a un grupo demográfico sobre otro,
+
+166
+00:08:58,879 --> 00:09:00,320
+¿qué va a hacer la IA?
+
+167
+00:09:00,320 --> 00:09:03,440
+Pues no va a corregir mágicamente esa injusticia.
+
+168
+00:09:03,440 --> 00:09:07,080
+Al contrario, la aprenderá, la codificará
+
+169
+00:09:07,080 --> 00:09:10,840
+y la aplicará a una escala y con una velocidad que asustan.
+
+170
+00:09:10,840 --> 00:09:13,720
+Convertir a un sesgo humano en una ley matemática
+
+171
+00:09:13,720 --> 00:09:15,279
+aparentemente objetiva.
+
+172
+00:09:15,279 --> 00:09:18,159
+El precedente del algoritmo de contratación de Amazon
+
+173
+00:09:18,159 --> 00:09:19,840
+que discriminaba las mujeres
+
+174
+00:09:19,960 --> 00:09:22,879
+es un aviso que deberíamos tomarnos muy, muy en serio.
+
+175
+00:09:22,879 --> 00:09:24,120
+Por supuesto.
+
+176
+00:09:24,120 --> 00:09:26,560
+El riesgo de automatizar el sesgo
+
+177
+00:09:26,560 --> 00:09:29,840
+es probablemente el mayor reto al que nos enfrentamos.
+
+178
+00:09:29,840 --> 00:09:32,840
+Pero de nuevo, la solución no es prohibir la tecnología,
+
+179
+00:09:32,840 --> 00:09:34,560
+sino gobernarla.
+
+180
+00:09:34,560 --> 00:09:36,840
+No es un argumento en contra de la IA.
+
+181
+00:09:36,840 --> 00:09:40,080
+Es un argumento a favor de una regulación estricta,
+
+182
+00:09:40,080 --> 00:09:42,000
+de auditorías independientes
+
+183
+00:09:42,000 --> 00:09:44,840
+y de una formación docente de altísimo nivel.
+
+184
+00:09:44,840 --> 00:09:47,080
+Porque al final, la última línea de defensa,
+
+185
+00:09:47,080 --> 00:09:49,040
+el guardián ético de la ULA
+
+186
+00:09:49,079 --> 00:09:50,799
+sigue siendo el profesor.
+
+187
+00:09:50,799 --> 00:09:52,919
+La IA puede proponer un itinerario,
+
+188
+00:09:52,919 --> 00:09:55,279
+pero es el docente quien debe tener la formación
+
+189
+00:09:55,279 --> 00:09:57,399
+y el criterio para decir, no.
+
+190
+00:09:57,399 --> 00:10:00,000
+Esta ruta no es adecuada para este alumno
+
+191
+00:10:00,000 --> 00:10:01,719
+por su contexto cultural.
+
+192
+00:10:01,719 --> 00:10:04,639
+O este material, aunque recomendado por el sistema,
+
+193
+00:10:04,639 --> 00:10:06,399
+perpetúa un estereotipo.
+
+194
+00:10:06,399 --> 00:10:08,599
+La IA propone el humano dispone.
+
+195
+00:10:08,599 --> 00:10:11,919
+La tecnología no nos exime de nuestra responsabilidad ética.
+
+196
+00:10:11,919 --> 00:10:14,759
+Al contrario, la hace más importante que nunca.
+
+197
+00:10:14,759 --> 00:10:17,919
+Me gusta esa idea del profesor como guardián ético.
+
+198
+00:10:17,919 --> 00:10:19,199
+De verdad que me gusta,
+
+199
+00:10:19,199 --> 00:10:21,319
+pero me pregunto si es realista
+
+200
+00:10:21,319 --> 00:10:24,079
+en un sistema educativo sobrecargado
+
+201
+00:10:24,079 --> 00:10:26,279
+y con recursos limitados.
+
+202
+00:10:26,279 --> 00:10:28,399
+Estamos pidiendo a los docentes que,
+
+203
+00:10:28,399 --> 00:10:30,199
+además de todo su trabajo,
+
+204
+00:10:30,199 --> 00:10:32,279
+se conviertan en expertos capaces
+
+205
+00:10:32,279 --> 00:10:35,559
+de auditar sistemas algoritmicos complejos.
+
+206
+00:10:35,559 --> 00:10:37,279
+Es una carga enorme.
+
+207
+00:10:37,279 --> 00:10:39,639
+Y volvemos al problema de la caja negra.
+
+208
+00:10:39,639 --> 00:10:41,759
+Como puede un profesor ser el guardián
+
+209
+00:10:41,759 --> 00:10:45,679
+de un sistema cuya lógica interna desconece por completo?
+
+210
+00:10:45,679 --> 00:10:47,519
+Si la herramienta le dice que un alumno
+
+211
+00:10:47,519 --> 00:10:51,439
+tiene un 70% de probabilidades de abandonar los estudios
+
+212
+00:10:51,439 --> 00:10:53,279
+que hace con esa información.
+
+213
+00:10:53,279 --> 00:10:55,799
+La ignora o actúa sobre ella,
+
+214
+00:10:55,799 --> 00:10:58,600
+quizá creando una profecía autocumplida.
+
+215
+00:10:58,600 --> 00:11:02,559
+Sin una transparencia total sobre cómo se llega a esas conclusiones,
+
+216
+00:11:02,559 --> 00:11:04,759
+la IA, en lugar de ser un asistente,
+
+217
+00:11:04,759 --> 00:11:06,879
+se convierte en una fuente de determinismo
+
+218
+00:11:06,879 --> 00:11:09,399
+que puede tiquetar a los estudiantes de por vida.
+
+219
+00:11:09,399 --> 00:11:11,600
+A ver, yo mantengo mi posición.
+
+220
+00:11:11,600 --> 00:11:13,600
+La transición hacía un modelo educativo
+
+221
+00:11:13,600 --> 00:11:15,079
+que integre de forma inteligente,
+
+222
+00:11:15,079 --> 00:11:16,720
+la inteligencia artificial,
+
+223
+00:11:16,720 --> 00:11:19,680
+no es una opción, es una realidad inevitable.
+
+224
+00:11:19,680 --> 00:11:21,600
+La cuestión no es si vamos a usarla,
+
+225
+00:11:21,600 --> 00:11:24,759
+sino cómo vamos a hacerlo para maximizar sus beneficios
+
+226
+00:11:24,759 --> 00:11:26,200
+y mitigar sus riesgos.
+
+227
+00:11:26,200 --> 00:11:29,080
+Sigo convencido de que estamos ante una oportunidad histórica
+
+228
+00:11:29,080 --> 00:11:32,120
+para redefinar y dignificar la profesión docente,
+
+229
+00:11:32,120 --> 00:11:34,920
+para desplazar el foco de la mera transmisión de contenidos
+
+230
+00:11:34,920 --> 00:11:37,200
+al desarrollo integral de la persona.
+
+231
+00:11:37,200 --> 00:11:39,519
+La IA no es una panacea, claro que no,
+
+232
+00:11:39,519 --> 00:11:42,040
+pero es una herramienta extraordinariamente poderosa
+
+233
+00:11:42,040 --> 00:11:43,840
+que en manos de un educador experto,
+
+234
+00:11:43,840 --> 00:11:45,759
+bien formado y concretario
+
+235
+00:11:45,759 --> 00:11:48,679
+puede crear experiencias de aprendizaje más personalizadas,
+
+236
+00:11:48,679 --> 00:11:52,240
+más eficaces y en última instancia profundamente humanas.
+
+237
+00:11:52,240 --> 00:11:56,319
+Y yo, aunque reconozco que los beneficios potenciales son enormes,
+
+238
+00:11:56,319 --> 00:11:59,759
+creo que nos estamos precipitando hacia esta nueva era
+
+239
+00:11:59,759 --> 00:12:03,759
+con una alarmante falta de cautela y de reflexión crítica.
+
+240
+00:12:03,759 --> 00:12:07,279
+El discurso optimista que rodea a la IA en la educación
+
+241
+00:12:07,279 --> 00:12:09,360
+a menudo sirve como cortina de humo
+
+242
+00:12:09,360 --> 00:12:12,480
+para ocultar los inmenzos desafígos que plantea.
+
+243
+00:12:12,480 --> 00:12:14,759
+La erosión de la privacidad en el aula,
+
+244
+00:12:14,759 --> 00:12:19,000
+la posibilidad de codificar y amplificar sesgos sociales a gran escala
+
+245
+00:12:19,000 --> 00:12:22,080
+y el riesgo real de una progresiva devaluación
+
+246
+00:12:22,080 --> 00:12:25,159
+de la experiencia y el juicio pedagógico del profesor.
+
+247
+00:12:25,159 --> 00:12:28,200
+Mi postura no es de un rechazo tecnófobo, para nada,
+
+248
+00:12:28,200 --> 00:12:30,960
+sino una llamada urgente a la prudencia.
+
+249
+00:12:30,960 --> 00:12:33,960
+Antes de entregar las llaves de laula a los algoritmos,
+
+250
+00:12:33,960 --> 00:12:37,319
+debemos construir marcos éticos y regulatorios sólidos
+
+251
+00:12:37,319 --> 00:12:41,080
+y exigir evidencia clara y transparente de su impacto real.
+
+252
+00:12:41,080 --> 00:12:43,200
+En lo que ambos estamos de acuerdo creo,
+
+253
+00:12:43,200 --> 00:12:46,800
+es que el rol del docente se encuentra en un punto de inflexión fundamental.
+
+254
+00:12:46,800 --> 00:12:47,759
+Desde luego.
+
+255
+00:12:47,759 --> 00:12:52,440
+Y si esta transformación nos conduce a ese renacimiento que tú anhelas
+
+256
+00:12:52,440 --> 00:12:56,200
+o a una distopía de vigilancia y estandarización,
+
+257
+00:12:56,200 --> 00:12:59,040
+pues dependerá de las decisiones críticas que tomemos
+
+258
+00:12:59,040 --> 00:13:04,160
+ahora mismo en los ámbitos político, ético y, sobre todo, pedagógico.
+
+259
+00:13:04,160 --> 00:13:06,520
+El material analizado, desde luego deja claro,
+
+260
+00:13:06,520 --> 00:13:09,680
+que apenas hemos comenzado a explorar este territorio tan complejo.
+
+261
+00:13:09,680 --> 00:13:12,160
+Gracias por acompañarnos en el debate.
+

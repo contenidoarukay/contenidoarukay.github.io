@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plantilla de curso — Módulos con detalles (ajustada 450px)</title>
+    <link rel="stylesheet" href="../CSS/component-styles.css" />
+    <style>
+        html,
+        body {
+            height: 100%;
+        }
+
+        .subtitle {
+            margin: 0;
+        }
+
+        /* Contenedor principal limitado */
+        .outer-container {
+            width: 100%;
+            height: 100%;
+            max-height: 540px;
+            /* Altura máxima fija */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 9px 0px;
+        }
+
+        .main-card {
+            position: relative;
+            height: 100%;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 14px 16px 8px 16px;
+            border-bottom: 1px solid var(--border-light);
+            flex: 0 0 auto;
+        }
+
+        .content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 10px 12px 12px 12px;
+            overflow: hidden;
+            flex: 0 1 auto;
+        }
+
+        .modules-scroll {
+            overflow: auto;
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #ebebeb rgba(255, 255, 255, 0);
+        }
+
+        .module {
+            background: #F9FAFB;
+            border: 1px solid rgba(148, 163, 184, .18);
+            border-radius: 12px;
+            padding: 12px 12px;
+            margin: 5px 0;
+            position: relative;
+            transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+        }
+
+        .module:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+            border-color: rgba(148, 163, 184, .35);
+        }
+
+        .module__row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 34px;
+        }
+
+        .module__title {
+            font-weight: 650;
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        /* Alineación: Capítulo + duración a la derecha */
+        .module__row .muted:first-of-type {
+            margin-left: auto;
+        }
+
+        /* Paneles desplegables */
+        .panel {
+            display: none;
+        }
+
+        .panel.open {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .panel__inner ul {
+            padding-left: 18px;
+            margin: 8px 0;
+        }
+
+        .panel__inner strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .details-btn {
+            margin-left: 12px;
+            appearance: none;
+            border: 0;
+            background: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .18s ease;
+        }
+
+        .details-btn:focus-visible {
+            outline: 3px solid var(--ring);
+        }
+
+        .details-btn:hover {
+            background: rgba(91, 0, 255, .08);
+        }
+
+        .chev {
+            width: 16px;
+            height: 16px;
+            transition: transform .18s ease;
+            flex: 0 0 auto;
+        }
+
+        .details-btn[aria-expanded="true"] .chev {
+            transform: rotate(90deg);
+        }
+
+        /* Botones de acción / CTA */
+        .cta {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--accent);
+            border: 1px dashed rgba(91, 0, 255, .25);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 6px 0 2px;
+            flex: 0 0 auto;
+            color: #ffffff;
+        }
+
+        /* Asegurar texto blanco dentro de cajas de acento */
+        .bg-accent *,
+        .on-accent *,
+        [style*="background:#5B00FF"] * {
+            color: #fff !important;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clock {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(91, 0, 255, .1);
+            display: grid;
+            place-items: center;
+        }
+
+        .hr {
+            border: 0;
+            border-top: 1px solid rgba(148, 163, 184, .35);
+            margin: 8px 0;
+        }
+
+        .course-details-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-right: 4px;
+        }
+
+        .course-details {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media(max-width: 700px) {
+            .course-details-container {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                margin-right: 4px;
+            }
+
+            .course-details {
+                margin-left: 1px;
+                gap: 16px;
+                align-items: start;
+                text-align: start;
+            }
+
+            .dot {
+                display: none;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .dot {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="outer-container">
+        <div class="main-card">
+            <header>
+                <h1>Contenido del capítulo 5</h1>
+                <p class="subtitle">Momento de compilar lo hecho y aprendido durante el nivel para realizar un Dossier que muestre fluidamente tus ideas.</p>
+            </header>
+
+            <div class="content">
+
+                <!-- Lista scrollable -->
+                <div class="modules-scroll" id="modules">
+
+                    <!-- ====== MÓDULO 1 ====== -->
+                    <section class="module" data-duration="30 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Mapa mental sintético</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 1</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration"></span>30 min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p1">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+
+                        <div id="p1" class="panel" role="region" aria-label="Detalles de Parte 1">
+                            <div class="panel__inner">
+                                Haz una revisión de lo aprendido desde una perspectiva estructurada, jerárquica y holísitica.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                  Reconocer los componentes de la IA, la ética relacionada y su uso en educación planteando una estrategia para conservar
+                                  los puntos fuertes y mejorar los débiles en el contexto que enseñas.
+                                  <br>
+                                  Responder un conjunto de preguntas como actos frente a lo aprendido durante A1+.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 2 ====== -->
+                    <section class="module" data-duration="20 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Principios personales y conclusión</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 2</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration"></span>20 min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p2">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p2" class="panel" role="region" aria-label="Detalles de Parte 2">
+                            <div class="panel__inner">
+                                Plantea un conjunto de principios personales que apunten a tus acciones como profesional docente
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                    Expresar acciones básicas que logren mostrar tu postura como docente.
+                                    <br>
+                                    Escribir una conclusión reflexiva sobre la influencia personal de A1+.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====== MÓDULO 3 ====== -->
+                    <section class="module" data-duration="70 min">
+                        <div class="module__row">
+                            <div class="course-details-container">
+                                <div class="module__title">Un dossier recopilatorio</div>
+                                <div class="course-details">
+                                    <span class="muted">Parte 3</span>
+                                    <span class="dot" aria-hidden="true">·</span>
+                                    <span class="muted">
+                                        <svg class="clock" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        <span><span class="duration"></span>70 min</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="details-btn" aria-expanded="false" aria-controls="p3">
+                                <svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div id="p3" class="panel" role="region" aria-label="Detalles de Parte 3">
+                            <div class="panel__inner">
+                                Reúne la información de los archivos realizados a lo largo del curso para exponerla de forma amigable.
+                                <hr class="hr">
+                                <strong>Actividades</strong>
+                                <ul>
+                                    Recopila los archivos hechos en cada capítulo y con ayuda de Notebook LM, resume su contenido para que sea 
+                                    visualizado en un dossier que puedas compartir con estudiantes, padres de familia y compañeros de trabajo.
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comportamiento tipo acordeón: la información se despliega hacia ABAJO dentro de cada módulo.
+        // Mantiene el resto del HTML intacto (no se elimina contenido ni se usa el cajón lateral).
+        document.querySelectorAll('.module').forEach((mod) => {
+            const btn = mod.querySelector('.details-btn');
+            const panel = mod.querySelector('.panel');
+
+            // Por accesibilidad, mostrar duración como tooltip si existe
+            const duration = mod.querySelector('.duration')?.textContent?.trim();
+            if (duration) mod.title = `${duration} minutos de duración`;
+
+            btn.addEventListener('click', () => {
+                const isOpen = panel.classList.contains('open');
+
+                // Cerrar todos los demás paneles para comportamiento acordeón
+                document.querySelectorAll('.module .panel.open').forEach(p => {
+                    p.classList.remove('open');
+                    const parentModule = p.closest('.module');
+                    const itsBtn = parentModule?.querySelector('.details-btn');
+                    if (itsBtn) itsBtn.setAttribute('aria-expanded', 'false');
+                });
+
+                // Alternar el del módulo actual
+                if (!isOpen) {
+                    panel.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                } else {
+                    panel.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Nota: El cajón lateral original permanece en el DOM pero no se utiliza.
+    </script>
+</body>
+
+</html>

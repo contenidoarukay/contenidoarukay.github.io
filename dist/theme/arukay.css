@@ -1,0 +1,160 @@
+/**
+ * Arukay theme for reveal.js.
+ * Inspired by the design of informe_cierre_2025.html
+ */
+
+@import url(https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap);
+
+section.has-dark-background,
+section.has-dark-background h1,
+section.has-dark-background h2,
+section.has-dark-background h3,
+section.has-dark-background h4,
+section.has-dark-background h5,
+section.has-dark-background h6 {
+  color: #fff;
+}
+
+/*********************************************
+ * GLOBAL STYLES
+ *********************************************/
+:root {
+  --r-background-color: #345ea8;
+  --r-main-font: "Inter", sans-serif;
+  --r-main-font-size: 40px;
+  --r-main-color: #fff;
+  --r-block-margin: 20px;
+  --r-heading-margin: 0 0 20px 0;
+  --r-heading-font: "Inter", sans-serif;
+  --r-heading-color: #fff;
+  --r-heading-line-height: 1.2;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  --r-heading-font-weight: 800;
+  --r-heading1-text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  --r-heading1-size: 2.5em;
+  --r-heading2-size: 1.6em;
+  --r-heading3-size: 1.3em;
+  --r-heading4-size: 1em;
+  --r-code-font: monospace;
+  --r-link-color: #d1a749;
+  --r-link-color-dark: #b88d3a;
+  --r-link-color-hover: #e4bd6a;
+  --r-selection-background-color: #d1a749;
+  --r-selection-color: #fff;
+}
+
+.reveal-viewport {
+  background: #345ea8;
+  background: linear-gradient(135deg, #345ea8 0%, #2a4d8f 100%);
+}
+
+.reveal {
+  font-family: var(--r-main-font);
+  font-size: var(--r-main-font-size);
+  font-weight: 400;
+  color: var(--r-main-color);
+}
+
+.reveal .slides section,
+.reveal .slides section > section {
+  line-height: 1.4;
+  font-weight: inherit;
+}
+
+/*********************************************
+ * HEADERS
+ *********************************************/
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  margin: var(--r-heading-margin);
+  color: var(--r-heading-color);
+  font-family: var(--r-heading-font);
+  font-weight: var(--r-heading-font-weight);
+  line-height: var(--r-heading-line-height);
+  letter-spacing: var(--r-heading-letter-spacing);
+  text-transform: var(--r-heading-text-transform);
+  text-shadow: var(--r-heading-text-shadow);
+  word-wrap: break-word;
+}
+
+.reveal h1 {
+  font-size: var(--r-heading1-size);
+}
+.reveal h2 {
+  font-size: var(--r-heading2-size);
+}
+.reveal h3 {
+  font-size: var(--r-heading3-size);
+}
+.reveal h4 {
+  font-size: var(--r-heading4-size);
+}
+
+/*********************************************
+ * OTHER
+ *********************************************/
+.reveal p {
+  margin: var(--r-block-margin) 0;
+  line-height: 1.4;
+}
+
+.reveal .controls {
+  color: var(--r-link-color);
+}
+
+.reveal .progress {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--r-link-color);
+}
+
+/* Custom classes for the Arukay/Product look */
+.reveal .section-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: #333;
+  text-align: left;
+}
+
+.reveal .section-card h1,
+.reveal .section-card h2,
+.reveal .section-card h3 {
+  color: #345ea8;
+  text-shadow: none;
+  border-bottom: 4px solid #d1a749;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.reveal .stat-card {
+  background: linear-gradient(135deg, #345ea8, #4a7bc8);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 6px 15px rgba(52, 94, 168, 0.3);
+}
+
+.reveal .stat-card.gold {
+  background: linear-gradient(135deg, #d1a749, #e4bd6a);
+}
+
+.reveal .stat-number {
+  font-size: 1.5em;
+  font-weight: 800;
+  display: block;
+}
+
+.reveal .stat-label {
+  font-size: 0.5em;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

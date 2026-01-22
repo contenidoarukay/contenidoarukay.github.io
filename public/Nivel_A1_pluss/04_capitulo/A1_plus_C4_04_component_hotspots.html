@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Componente – Gráfico caliente</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css" />
+  <style>
+    .comp-wrap .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    /* Escenario de la imagen (Contenedor con Scroll) */
+    .hotspot-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-height: 420px; /* Ajuste de altura para mejor ergonomía */
+      background: #f0f1f3;
+      border: 1px solid #e1e1e1;
+      border-radius: var(--radius-sm);
+      overflow: auto; /* Permite deslizar si la imagen es muy alta */
+      padding: 0;
+    }
+
+    /* Panel de desplazamiento: Anclado milimétricamente a la imagen */
+    .hotspot-scroll-pane {
+      position: relative;
+      display: block;
+      width: 100%;
+      line-height: 0; /* CLAVE: Elimina espacios extra debajo de la imagen */
+      font-size: 0;   /* Elimina cualquier espacio entre nodos inline */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* La Imagen: Ocupa el 100% horizontal */
+    .hotspot-scroll-pane img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Mini dots indicadores */
+    .comp-wrap .mini-progress {
+      flex-shrink: 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .comp-wrap .mini-progress .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cfd3d8;
+    }
+
+    .comp-wrap .mini-progress .dot.done {
+      background: var(--accent);
+    }
+
+    .comp-wrap .pin {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      border: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      transition: transform 0.2s ease, background-color 0.2s;
+    }
+
+    .comp-wrap .pin:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .comp-wrap .pin::after {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .comp-wrap .pin.visited {
+      box-shadow: 0 0 0 3px rgba(91, 0, 255, 0.2);
+    }
+
+    .comp-wrap .popover {
+      position: fixed; 
+      width: 260px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+      padding: 16px;
+      z-index: 9999;
+      transform: translateX(-50%);
+    }
+
+    .comp-wrap .popover::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-width: 10px 8px 0 8px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .comp-wrap .popover h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .comp-wrap .popover p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .comp-wrap .close-x {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    @media screen and (max-width: 700px) {
+      .hotspot-stage {
+        max-height: 350px;
+      }
+    }
+  </style>
+
+  <script>
+    // Script para detectar modo iframe/embebido
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        if (document.body) document.body.classList.add('embedded-mode');
+      }
+      try {
+        if (window.self !== window.top || window.parent !== window) setEmbedded();
+      } catch (e) { setEmbedded(); }
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        
+        <header class="top-bar">
+          <h1 class="template">Construye una actividad</h1>
+        </header>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <p class="app-subtitle">
+            Debes proponer algo que pueda describir, guiar y explicar la manera en que se realizará la actividad o tarea. Aquí encontrarás algunos parámetros para diseñar la tuya. Personaliza según tu área de enseñanza.
+          </p>
+
+          <section class="comp-wrap" data-component-id="hot-001">
+            <div class="content">
+              
+              <div class="hotspot-stage" id="stage" aria-label="Imagen interactiva">
+                <img src="../images/A1_plus_C4_04_component_hotspots.webp"
+                  alt="Gráfico interactivo" />
+
+                <button class="pin" style="left:12.5%; top:80%" data-title="Objetivo (qué se logrará)" 
+                data-body="<strong>Escribe la meta o propósito que quieres lograr con tu actividad</strong> (Debe ser verificable o medible).
+                <br>
+                Ejemplo: “Identificar postura y 2 evidencias en un artículo breve sobre la caza furtiva.”"></button>
+
+                <button class="pin" style="left:37%; top:80%" data-title="Tarea (acción concreta)" 
+                data-body="<strong>Explica qué hará el estudiante.</strong>
+                <br>
+                Ejemplo: “Redacta 120–150 palabras con tesis + 2 citas.”"></button>
+
+                <button class="pin" style="left:61.5%; top:80%" data-title="Insumos permitidos" 
+                data-body="<strong>Enumera fuentes o archivos. Evita datos reales; si hace falta, usa datos sintéticos.</strong>
+                <br>
+                Ejemplo: Libros, videos, artículos, reportajes, crónicas, etc."></button>
+
+                <button class="pin" style="left:86%; top:80%" data-title="Formato de entrega" 
+                data-body="<strong>Define la estructura y el tipo archivo o entrega que quieres.</strong>
+                <br>
+                Ejemplo: “1 párrafo; cita entre comillas; PDF o Docs.”"></button>
+
+                <button class="pin" style="left:12.5%; top:182%" data-title="Criterios (rúbrica breve 2–4 ítems)" 
+                data-body="<strong>Deja claro los criterios que usarás para la evaluación de la actividad.</strong>
+                <br>
+                Ejemplo: contenido correcto; claridad; uso ético de IA; cita + fragmento; formato indicado.""></button>
+
+                <button class="pin" style="left:37%; top:182%" data-title="Transparencia/IA" 
+                data-body="<strong>Incluye aviso y límites del contenido relacionado con la actividad (imágenes, audios, videos, textos, etc.).</strong>
+                <br>
+                Ejemplo: “Se usó IA para borrador; docente revisa; puede errar.”"></button>
+
+                <button class="pin" style="left:61.5%; top:182%" data-title="Privacidad" 
+                data-body="<strong>Prohíbe datos personales o sensibles.</strong>
+                <br>
+                Ejemplo: “No uses nombres o rostros reales, de ser necesario utiliza datos sintéticos”"></button>
+
+                <button class="pin" style="left:86%; top:182%" data-title="Compila tus especificaciones" 
+                data-body="<strong>Al finalizar exporta estas características con el nombre:</strong>
+                <br>
+                <em>Actividad_[Apellido].docx/PDF</em>"></button>
+
+                <div id="pop"></div>
+              </div>
+
+              <div class="mini-progress" id="mp"></div>
+            </div>
+
+           </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      if (!wrap) return;
+
+      const id = wrap.getAttribute('data-component-id') || 'hotspots-component';
+      const pins = Array.from(wrap.querySelectorAll('.pin'));
+      const popContainer = wrap.querySelector('#pop');
+      const mp = wrap.querySelector('#mp');
+      
+      // Eliminada referencia a '#bar' porque no existe en el HTML
+      
+      let visited = new Set();
+
+      function renderMini() {
+        if (!mp) return;
+        mp.innerHTML = '';
+        pins.forEach((_, i) => {
+          const d = document.createElement('div');
+          d.className = 'dot' + (visited.has(i) ? ' done' : '');
+          mp.appendChild(d);
+        });
+      }
+
+      function openPop(idx) {
+        const pin = pins[idx];
+        if (!pin || !popContainer) return;
+
+        const title = pin.dataset.title || 'Detalle';
+        const body = pin.dataset.body || '';
+
+        popContainer.innerHTML = '';
+        const p = document.createElement('div');
+        p.className = 'popover';
+        p.innerHTML = '<button class="close-x" aria-label="Cerrar">&times;</button>' +
+          '<h3>' + title + '</h3><p>' + body + '</p>';
+        popContainer.appendChild(p);
+
+        // Posicionamiento
+        const rect = pin.getBoundingClientRect();
+        const popRect = p.getBoundingClientRect();
+
+        // Centrar respecto al pin
+        const left = rect.left + rect.width / 2;
+        let top = rect.top - popRect.height - 12; // 12px de margen arriba
+
+        // Evitar que se salga por arriba de la pantalla
+        if (top < 10) top = 10;
+
+        p.style.left = left + 'px';
+        p.style.top = top + 'px';
+
+        // Evento cerrar
+        const closeBtn = p.querySelector('.close-x');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            popContainer.innerHTML = '';
+          });
+        }
+
+        visited.add(idx);
+        pin.classList.add('visited');
+        tick();
+        renderMini();
+      }
+
+      function tick() {
+        const pct = pins.length ? Math.round((visited.size / pins.length) * 100) : 0;
+        
+        // Eliminada lógica de bar.style.width
+
+        try {
+          window.parent && window.parent.postMessage({
+            type: 'componentProgress',
+            componentId: id,
+            progress: pct,
+            completed: pct >= 95
+          }, '*');
+        } catch (e) { }
+      }
+
+      pins.forEach((pin, idx) => {
+        pin.addEventListener('click', () => openPop(idx));
+        pin.tabIndex = 0;
+        pin.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPop(idx);
+          }
+        });
+        pin.setAttribute('aria-label', pin.dataset.title || 'Punto interactivo');
+      });
+
+      // Cerrar popup al hacer click fuera
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.pin') && !e.target.closest('.popover')) {
+          if (popContainer) popContainer.innerHTML = '';
+        }
+      });
+
+      renderMini();
+      tick();
+    })();
+  </script>
+</body>
+</html>

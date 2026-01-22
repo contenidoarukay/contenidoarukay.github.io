@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente – Medios de comunicación</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .app-content {
+      flex: 1;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* lo que desborda se controla dentro */
+    }
+
+    .comp-wrap {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1.6fr 1.1fr;
+      /* izquierda media, derecha transcripción */
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "head head"
+        "media trans";
+      column-gap: 16px;
+      row-gap: 10px;
+      background: #fff;
+    }
+
+    header {
+      grid-area: head;
+      padding: 4px 2px 4px 2px;
+    }
+
+    /* Zona media: video + audio a la izquierda */
+    .media {
+      grid-area: media;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .player {
+      width: 100%;
+      background: #c5c7cc;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .player video,
+    .player iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Garantiza que no se recorte */
+      background: #000;
+      border: 0;
+    }
+
+    /* Audio siempre visible con controles */
+    .media audio {
+      width: 100%;
+      min-height: 40px;
+      height: auto;
+      display: block !important;
+      position: relative !important;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+      background: #f0f0f0;
+    }
+
+    /* Transcripción a la derecha, con scroll interno */
+    .transcript {
+      grid-area: trans;
+      border-radius: 6px;
+      border: 1px solid #dcdcdc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .trans-head {
+      background: color-mix(in srgb, var(--accent) 80%, white);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 14px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .trans-body {
+      display: none;
+      padding: 12px 14px;
+      color: var(--muted);
+      background: #fafafa;
+      line-height: 1.5;
+      max-height: 330px;
+      /* scroll interno en desktop */
+      overflow: auto;
+    }
+
+    .transcript.open .trans-body {
+      display: block;
+      height: 100%;
+    }
+
+    html.embedded-mode body {
+      align-items: stretch !important;
+      justify-content: center !important;
+    }
+
+    html.embedded-mode .frame {
+      box-shadow: none !important;
+      padding: 10px !important;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+
+      .frame {
+        height: 100% !important;
+
+      }
+
+      .app-content {
+        padding: 12px 14px 14px !important;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 2fr 3fr;
+      }
+
+      header {
+        padding: 0 2px 2px 2px;
+      }
+
+      .media {
+        padding: 0;
+      }
+
+      .transcript {
+        margin: 0;
+      }
+
+      .app-title {
+        font-size: 16px;
+      }
+
+      .player {
+        min-height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <!-- TÍTULO tipo component_classification -->
+        <header class="top-bar">
+          <h1 class="app-title">El sesgo en IA ataca la equidad educativa</h1>
+        </header>
+        <div class="divider"></div>
+
+        <div class="app-content">
+          <section class="comp-wrap" data-component-id="media-001">
+            <header>
+              <!-- Ya no usamos <h1> aquí; solo texto de apoyo -->
+              <p class="intro">
+                No te pierdas este podcast, conoce sobre los diferentes sesgos que pueden tener las herramientas de IA y cómo impactan en procesos de enseñanza.
+                ¡Escúchalo y sorpréndete con los alcances de la IA en educación!
+              </p>
+              <p class="callout">Usa los controles del audio para reproducir/pausar.</p>
+            </header>
+
+            <div class="media">
+              <div class="player">
+                <video id="videoEl" muted loop playsinline preload="metadata" poster="">
+                  <source src="../podcast/animacion_nivel1.mp4" type="video/mp4" /> 
+                </video>
+              </div>
+
+              <audio id="audioEl" controls preload="metadata">
+                <source src="../podcast/A1_plus_C4_02_component_podcast.m4a" 
+                  type="audio/mpeg" />
+                Tu navegador no soporta audio HTML5.
+              </audio>
+            </div>
+
+            <section class="transcript" id="trans">
+              <div class="trans-head" id="tHead">
+                Transcripción
+                <span id="tIcon" aria-hidden="true">▼</span>
+              </div>
+              <div class="trans-body" id="tBody">
+              (0:00) Para los docentes que nos escuchan, les lanzo una pregunta. ¿Qué pasaría si esa nueva herramienta de IA que promete calificar ensayos en minutos, estuviera, eh, sin que nadie se dé cuenta, penalizando a los estudiantes que no escriben como la mayoría? O peor aún, si el sistema que recomienda actividades de aprendizaje estuviera sutilmente alejando a las chicas de las ciencias, solo porque se basa en datos de hace 30 años.
+<br>
+(0:26) Exacto.La IA en educación llegó con una promesa increíble de personalización y eficiencia. Pero claro, trae consigo un desafío oculto y fundamental. El sesgo.Un desafío que, como veremos, no es un simple error de código. Es un tema que toca la fibra más sensible del aula. La equidad y la igualdad de oportunidades.
+<br>
+(0:48) Precisamente. Hoy vamos a meternos de lleno en este tema. Queremos desempacar qué es exactamente el sesgo en la IA, cómo se manifiestan las herramientas que ya se están usando en las escuelas, y, lo más importante, qué podemos hacer al respecto.
+<br>
+(1:05) Y para guiarnos, nos vamos a apoyen en material de primera. Así es. Tenemos un informe muy completo de la UNESCO sobre IA y el derecho a la educación.Varias publicaciones técnicas del Instituto Nacional de Estándares y Tecnología de Estados Unidos, el NIST, y las directrices éticas de la Comisión Europea. Son documentos que, en conjunto, nos dan un mapa muy claro tanto del problema como de las posibles soluciones.
+<br>
+(1:30) Perfecto.Entonces, empecemos por el principio. Cuando oigo la palabra sesgo, yo pienso en prejuicios, en una intención de discriminar. Pero, por lo que entiendo de las fuentes, en el mundo de la IA, el término es mucho más técnico, ¿no?
+<br>
+(1:47) Totalmente.Y esa es una distinción clave. El documento del NIST es muy preciso aquí. Define el sesgo no como una malicia programada, sino como una distorsión sistemática en un resultado.
+<br>
+(1:59) O sea, ¿no es un error al azar? No, para nada. Es un comportamiento consistentemente inexacto. Si un sistema de reconocimiento facial funciona un 99% de las veces con rostros blancos, y solo un 70% con rostros negros, eso no es mala suerte.Eso es un sesgo sistemático.
+<br>
+(2:17) Entendido. No es malicia.Es un patrón de error. Las fuentes usan una frase que lo resume todo. Sesgo que entra, sesgo que sale.
+<br>
+(2:27) Exacto. Bias in, bias out. Esa es la idea central.La IA no se inventa los sesgos de la nada. Los aprende de los datos con los que la alimentamos. Si los datos están torcidos, el resultado estará torcido.Así de simple.
+<br>
+(2:41) Entonces, la pregunta del millón es, ¿de dónde viene esa distorsión inicial? Si no es un programador con malas intenciones, ¿quién o qué está torciendo los datos?
+<br>
+(2:51) Ahí es donde se pone interesante porque no es una sola cosa. El NIST identifica tres niveles que se entrelazan.El primero es el más profundo, el sistémico.
+<br>
+(3:02) Sistémico. Sí, este nivel no tiene que ver con la tecnología, sino con nosotros, con la sociedad.Refleja los sesgos que ya existen en nuestras instituciones. El racismo, el sexismo, las desigualdades económicas. O sea, no es que la IA sea maliciosa por diseño. Es que le estamos pidiendo que aprenda de un mundo que ya tiene sus propios problemas.
+<br>
+(3:24) Exactamente. La mejor metáfora que se desprende de las fuentes es que la IA es un espejo.Un espejo muy potente. Que no inventa los sesgos. Simplemente los refleja.Y a veces, al reflejarlos, los amplifica con una eficiencia aterradora.
+<br>
+(3:41) Refleja la historia que hemos escrito, no la que quisiéramos haber escrito. Un espejo que nos muestra nuestras propias imperfecciones, pero con una apariencia de objetividad tecnológica.
+<br>
+(3:52) Es una idea fuerte. ¿Y los otros dos niveles?
+<br>
+(3:56) El segundo nivel es el computacional y estadístico. Aquí el problema está en los datos mismos y en cómo los recolectamos.Quizás tenemos muchísimos datos de un grupo de estudiantes y muy pocos de otro. O los datos están incompletos.
+<br>
+(4:08) Justo.El sistema aprende de lo que ve. Y si solo ve una parte de la realidad, pues, asumirá que esa es la realidad completa.
+<br>
+(4:16) Entiendo el sesgo del sistema.Y el de los datos. Pero, ¿y nosotros? ¿No seguiríamos siendo el eslabón débil los humanos que la usamos?
+<br>
+(4:32) Esa es la pregunta clave. Y nos lleva al tercer nivel que identifica el NIST, el humano cognitivo.Nuestros propios prejuicios. Exacto. Nuestros atajos mentales.Los sesgos inconscientes que secuelan en cómo diseñamos la IA y, sobre todo, en cómo interpretamos sus resultados. Por eso las directrices de la Unión Europea hablan de sesgo injusto, para diferenciarlo de un simple error estadístico y señalar que tiene consecuencias reales y dañinas para las personas.
+<br>
+(5:00) De acuerdo.Si la IA es un espejo, analicemos más de cerca esas distorsiones. Las fuentes nos ayudan a clasificar estos sesgos, y creo que ponerles nombre puede ser muy útil para un docente.
+<br>
+(5:13) Empecemos por el más grande, el sesgo sistémico.Este es el reflejo directo de la sociedad. Es el sesgo que se filtra en los datos porque el mundo es desigual. El informe de la UNESCO lo llama homogeneización cultural.
+<br>
+(5:27) ¿A qué se refiere con eso? A que la gran mayoría de los modelos de IA se entrenan con datos de países occidentales, en inglés, reflejando una perspectiva cultural muy específica. Esto por defecto puede marginar otras culturas, idiomas y formas de ver el mundo.
+<br>
+(5:42) A ver, ¿podemos aterrizar eso en un ejemplo concreto del aula?
+<br>
+(5:46) Claro.Pensemos en un sistema de IA que aprende de millones de textos de Internet y libros. Es casi inevitable que aprenda a asociar la palabra doctor con hombres y enfermera con mujeres. O ingeniero con hombres y maestra con mujeres.
+<br>
+(6:00) Precisamente. No porque alguien lo programara así, sino porque está aprendiendo de un histórico de textos que reflejan ese estereotipo de género. Y si esa IA se usa en una herramienta de orientación vocacional, podría sutilmente dejar de recomendar carreras de ingeniería a las chicas, no por su capacidad, sino por un patrón histórico.
+<br>
+(6:21) Es la historia congelada en un algoritmo. Ese es el peligro. Terrible.
+<br>
+(6:25) Ahora, pasemos al sesgo computacional y estadístico. Este es más técnico, pero igual de impactante. Aquí el problema es la materia prima, los datos.El caso más común es el sesgo de muestreo, que es cuando la muestra de datos no representa a todo el universo que se quiere analizar.
+<br>
+(6:45) ¿Cómo se vería en una herramienta educativa? Imagina una herramienta de reconocimiento de voz diseñada para ayudar a los niños a practicar lectura en voz alta. Si fue entrenada casi exclusivamente con hablantes de un acento estándar o dominante de una región, ¿va a tener problemas para entender otros acentos?
+<br>
+(7:03) Claro.Le va a costar entender a estudiantes con otros dialectos, o incluso a aquellos con algún impedimento del habla. Y el sistema le diría a ese estudiante que está pronunciando mal, cuando en realidad el problema no es del estudiante, sino del sistema que no fue entrenado para entenderlo. Lo pone en una desventaja puramente técnica.
+<br>
+(7:24) Exacto. Y otro ejemplo que mencionan las fuentes es la falta de datos. Si los datos históricos sobre el rendimiento de grupos marginados son escasos o de mala calidad, el sistema simplemente no aprende a evaluar su potencial correctamente.Para el algoritmo, si no hay datos, no existen.
+<br>
+(7:41) Tal cual. Y eso nos lleva de vuelta a nosotros, al sesgo humano cognitivo.¿Cómo contribuimos los educadores, incluso con la mejor de las intenciones, a este problema?
+<br>
+(7:52) De varias maneras. Uno de los sesgos más estudiados y peligrosos es la complacencia por la automatización. ¿Qué es eso? Es esa tendencia humana a confiar ciegamente en el resultado que nos da una máquina, sobre todo si parece complejo y científico.
+<br>
+(8:08) Ah, claro. Si el sistema dice que un ensayo merece un 7 sobre 10, nuestra primera reacción es aceptarlo sin más. Le damos una hora de objetividad que quizás no tiene.
+<br>
+(8:19) Y a eso se le suma el sesgo de confirmación, ¿no? Sí, la tendencia a aceptar un resultado si confirman lo que ya pensábamos. Si yo creo que un estudiante es brillante y la IA le da una nota excelente, pienso, claro, la máquina lo confirma. Y si crees que es un alumno flojo y la IA le da una mala nota, piensas, lo sabía.
+<br>
+(8:37) Filtramos la información de la IA a través de nuestros propios prejuicios. Por eso todas las fuentes insisten en que la supervisión humana es fundamental. Activa y crítica.La IA no elimina el sesgo humano. A veces solo le da una justificación de apariencia tecnológica.
+<br>
+(8:52) Todo esto dibuja un panorama bastante complejo.Llevémoslo un paso más allá. ¿En qué áreas o herramientas concretas del día a día de un docente se pueden encontrar con estos sesgos en acción?
+<br>
+(9:05) Pues se manifiestan en áreas críticas. La primera, y quizá la más sutil, es en el contenido y los recursos educativos.Las plataformas que usan IA para recomendar videos, artículos o ejercicios pueden crear las famosas burbujas de filtro. Como en las redes sociales, pero para la educación. El sistema aprende qué le interesa a un estudiante y le muestra más de lo mismo.
+<br>
+(9:29) Justo eso. Lo encierra en un mundo de ideas que ya conoce. El informe de la Unesco advierte que esto es un riesgo directo a la diversidad de pensamiento.
+<br>
+(9:39) Claro, porque si un algoritmo decide no mostrarte una perspectiva histórica diferente o un enfoque científico alternativo, para ti como estudiante, esa perspectiva efectivamente no existe.
+<br>
+(9:51) Exacto. Pero donde el riesgo se vuelve más personal y tangible para un docente es en la evaluación automatizada.Este es el tema que creo que más preocupa a muchos colegas. La idea de que una máquina califique el trabajo de nuestros estudiantes.
+<br>
+(10:08) Y con razón.El riesgo aquí es enorme. Imagina un sistema que califica ensayos y fue entrenado con miles de textos de estudiantes de un nivel socioeconómico alto de escuelas privadas. Ese sistema podría aprender a premiar un cierto estilo de escritura, un vocabulario específico o una estructura argumental muy particular.
+<br>
+(10:27) Y en consecuencia, podría penalizar estilos de escritura diferentes, quizá más directos, o que usan otras referencias culturales, aunque la idea de fondo sea igual de brillante. No estaría evaluando la calidad del pensamiento, sino la similitud con el patrón que aprendió.
+<br>
+(10:44) Exactamente.Por eso la ley de IA de la Unión Europea es tan estricta y clasifica estos sistemas de evaluación como de alto riesgo. Es una señal de alerta muy clara.
+<br>
+(10:55) Entiendo.¿Qué más? Luego tenemos el análisis predictivo. Las herramientas que prometen predecir qué estudiantes están en riesgo de abandonar la escuela, por ejemplo.
+<br>
+(11:06) Suena útil, pero… También peligroso.Es quizá el uso más delicado. El peligro aquí es la falacia ecológica. ¿La qué? Basear una predicción sobre una persona en las estadísticas de su grupo.
+<br>
+(11:19) Un estudiante podría ser etiquetado como de alto riesgo no por su capacidad o su motivación, sino porque los datos históricos de su barrio, su código postal o su grupo étnico indican una alta tasa de abandono. Es una forma de estigmatización algorítmica. Te ponen una etiqueta antes de que tengas la oportunidad de demostrar quién eres.
+<br>
+(11:39) Es terrible. Y finalmente, las herramientas de apoyo. La UNESCO destaca el potencial increíble de la IA para estudiantes con discapacidades.
+<br>
+(11:49) Sin duda, el potencial es inmenso. Lectores de pantalla inteligentes, sistemas de comunicación personalizados. Pero el mismo informe advierte que si estas tecnologías no se diseñan desde el principio con un enfoque de diseño universal, pueden acabar siendo una nueva barrera.
+<br>
+(12:08) Una paradoja cruel. Una herramienta que debería incluir acaba excluyendo. ¡Exacto! Una herramienta educativa que no es compatible con un lector de pantalla o que requiere una motricidad fina que no todos los estudiantes tienen, termina excluyendo más a quienes se supone que debe ayudar.
+<br>
+(12:26) El panorama parece bastante desalentador. Pero las fuentes no nos dejan solo con el problema, ¿verdad? También proponen soluciones, caminos a seguir.
+<br>
+(12:35) Afortunadamente, sí.Y el punto de partida es muy traumático. El documento del NIST aclara que el objetivo no es un riesgo cero de sesgo. Porque eso es imposible en un mundo imperfecto.
+<br>
+(12:47) ¡Exacto! La meta es gestionarlo de forma activa y consciente. La mitigación del sesgo es un proceso continuo, no un producto que se compra y se instala.
+<br>
+(12:58) Un proceso.Me gusta esa idea. No es un botón de eliminar sesgo. Entonces, ¿cuáles son los pasos en ese proceso?
+<br>
+(13:06) Las fuentes coinciden en varios puntos clave.El primero y más obvio es atacar la raíz del problema, la calidad e integridad de los datos. Claro, si la regla es sesgo que entra, sesgo que sale, el primer paso es mejorar lo que entra. Tiene toda la lógica.
+<br>
+(13:23) Pero, ¿cómo se hace eso en la práctica? ¿Cómo se limpian los datos de décadas de sesgo social? No es fácil, pero hay estrategias. Las directrices de la UE, por ejemplo, hablan de auditar activamente los conjuntos de datos. Esto implica buscar sobrerepresentaciones o subrepresentaciones de ciertos grupos, identificar patrones históricos.
+<br>
+(13:42) Y corregirlos, o al menos documentarlos. Eso es, para que el sistema y sus usuarios sean conscientes de esas limitaciones. El segundo punto que aparece en todas partes es la transparencia y la explicabilidad. Abrir la famosa caja negra de la IA.
+<br>
+(13:58) Es un requisito no negociable para herramientas de alto impacto como las educativas. Debemos poder entender por qué un sistema tomó una decisión. Si un algoritmo califica bajo a un estudiante, tanto el docente como el estudiante, tienen derecho a saber por qué.
+<br>
+(14:11) Saber si fue por el uso de ciertas palabras, la estructura… ¡Exacto! Esa transparencia es la base para la rendición de cuentas, y para que se pueda impugnar una decisión que se considera injusta.
+<br>
+(14:23) Lo que me lleva al tercer punto, que es casi un mantra en las fuentes. La supervisión humana activa. La IA no está aquí para reemplazarnos, y la UNESCO es muy enfática en esto. La IA debe ser una herramienta para potenciar al docente, no para sustituirlo.
+<br>
+(14:39) La razón es simple. La IA carece de empatía, de comprensión del contexto único de cada estudiante. Y de la capacidad de inspirar, que son el núcleo de la enseñanza. ¡Justo! El juicio profesional de un educador que conoce al estudiante su historia y sus circunstancias debe tener siempre la última palabra.
+<br>
+(15:00) No es IA contra el docente, sino IA al servicio del docente. Hay un cuarto punto que me pareció muy revelador que tiene que ver con quiénes construyen estas herramientas.
+<br>
+(15:10) Sí, tanto el NIST como la UE lo subrayan. Hablan de la necesidad de equipos de desarrollo diversos. Claro. Si los equipos que diseñan estas herramientas son homogéneos, en género, cultura, origen socioeconómico, es mucho más probable que incorporen, sin darse cuenta, una visión del mundo muy limitada.
+<br>
+(15:31) Y esto va más allá de una simple métrica, ¿cierto? No se trata sólo de tener personas de diferentes orígenes en la foto del equipo. Para nada. Se trata de tener perspectivas diversas en la mesa de diseño desde el día uno.
+<br>
+(15:45) Por ejemplo, un equipo que está creando una herramienta de reconocimiento de voz y que incluye desde el inicio a hablantes con diferentes acentos o a expertos en logopedia, es infinitamente más propenso a construir un producto que funcione para todos. No como una ocurrencia tardía.
+<br>
+(16:01) Exacto. La diversidad en los equipos de desarrollo no es sólo un ideal social. Es una defensa técnica de primera línea contra el sesgo.
+<br>
+(16:10) Y el último punto nos trae de vuelta al aula, a nuestro rol como docentes, la alfabetización crítica sobre IA. Aquí los docentes somos protagonistas. La guía de la UNESCO recomienda explícitamente enseñar a los estudiantes no sólo a usar la IA, sino a ser consumidores críticos de la información que genera.
+<br>
+(16:27) Que entiendan que un resultado de IA a menudo representa una visión mayoritaria o dominante del mundo. Y que aprendan a cuestionar sus resultados, a preguntar, ¿qué perspectiva falta aquí? ¿Qué voz no estoy escuchando?
+<br>
+(16:44) Entonces, si tuviéramos que cerrar con una idea principal, sería que la IA no es esta fuerza neutral y objetiva que a veces nos venden. Es un espejo que refleja nuestra sociedad con sus avances y de forma muy clara con sus sesgos y desigualdades.
+<br>
+(17:01) Totalmente. Para nosotros los docentes, la clave no es prohibirla ni tenerle miedo, sino abordararla con una mirada crítica, informada y preparada. Exactamente. Se trata de entender sus límites, de exigir transparencia a los desarrolladores y, sobre todo, de empoderar a nuestros estudiantes para que hagan lo mismo.
+<br>
+(17:24) El objetivo es usar la tecnología para enriquecer un aprendizaje que siga siendo profundamente humano. Asegurando que los derechos de todos y cada uno de los estudiantes sean protegidos, como lo subraya una y otra vez el informe de la UNESCO.
+<br>
+(17:39) Ese es el fin último. Para cerrar, dejamos una pregunta en el aire para todos los docentes que nos escuchan. Ahora que preparamos a los estudiantes para un futuro de interacción constante con la IA, ¿cómo debe evolucionar nuestro concepto de ciudadanía digital? ¿Qué nuevas habilidades, más allá de saber usar la herramienta, serán esenciales para navegar y quizás ayudar a corregir un mundo moldeado por algoritmos que, como hemos visto, heredan nuestros propios sesgos?
+
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marca modo embebido si está dentro de un iframe -->
+  <script>
+    (function markEmbeddedMode() {
+      try {
+        if (window.self !== window.top) {
+          document.documentElement.classList.add("embedded-mode");
+        }
+      } catch (e) {
+        /* ignore */
+      }
+    })();
+  </script>
+
+  <!-- Lógica del componente -->
+  <script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      const id = wrap.getAttribute('data-component-id') || 'media-component';
+      const audio = document.getElementById('audioEl');
+      const video = document.getElementById('videoEl');
+      const bar = document.getElementById('bar');
+
+      const trans = document.getElementById('trans');
+      const tHead = document.getElementById('tHead');
+      const tBody = document.getElementById('tBody');
+      const tIcon = document.getElementById('tIcon');
+
+      // Toggle transcript
+      tHead.addEventListener('click', () => {
+        trans.classList.toggle('open');
+        tIcon.textContent = trans.classList.contains('open') ? '▲' : '▼';
+      });
+
+      // --- Sincronización: audio principal controla el video de fondo ---
+      function syncPlay() {
+        if (video) {
+          video.play().catch(() => { });
+        }
+      }
+      function syncPause() {
+        if (video) { video.pause(); }
+      }
+      function syncEnd() {
+        if (video) {
+          video.pause();
+          try { video.currentTime = 0; } catch (e) { }
+        }
+      }
+
+      audio.addEventListener('play', syncPlay);
+      audio.addEventListener('pause', syncPause);
+      audio.addEventListener('ended', syncEnd);
+
+      // --- Progreso basado en AUDIO ---
+      function tick() {
+        const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const c = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const pct = d > 0 ? Math.min(100, Math.round((c / d) * 100)) : 0;
+        bar.style.width = pct + '%';
+        post(pct);
+      }
+
+      ['timeupdate', 'seeked', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        audio.addEventListener(ev, tick);
+      });
+
+      ['timeupdate', 'playing', 'pause', 'loadedmetadata', 'ended'].forEach(ev => {
+        video.addEventListener(ev, tick);
+      });
+
+      if (!audio.paused) syncPlay();
+
+      tick();
+    })();
+  </script>
+</body>
+
+</html>

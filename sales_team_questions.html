@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reflexión Equipo de Ventas</title>
+  <style>
+    /* VARIABLES INTEGRADAS DE component-styles.css */
+    :root {
+      --nivel-1: #4085c6; /* Azul oficial Arukay */
+      --accent: var(--nivel-1);
+      --border: #e7e7e7;
+      --muted: #666666;
+      --fondo: #f7f7f7;
+      --cuerpo-texto: #434343;
+      --radius-card: 0.875rem;
+      --shadow-frame: 0 0.6rem 1.1rem rgba(30, 41, 68, 0.183);
+    }
+
+    * { box-sizing: border-box; }
+
+    /* ESTILO PARA OCUPAR TODO EL ESPACIO EN GOOGLE SITES */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--fondo);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-y: auto !important; /* Habilita el scroll */
+    }
+
+    .app-root {
+      width: 100%;
+      padding: 10px;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .comp-wrap {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ESTILO EXACTO DEL HEADER DE component_text_input.html */
+    header {
+      padding: 14px 20px 10px;
+      text-align: center;
+      border-bottom: 1px solid rgba(148, 163, 184, .15);
+    }
+
+    header h1 {
+      color: var(--accent);
+      margin: 0 0 4px;
+      font-size: 1.625rem;
+      font-weight: 700;
+    }
+
+    header .intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    /* ESTILO EXACTO DEL PANEL DE component_text_input.html */
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .question-wrap {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .question-wrap:last-child {
+      border-bottom: none;
+    }
+
+    .question-text {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+      margin: 0 0 10px;
+      display: block;
+    }
+
+    .question-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px 12px;
+      font: 400 14px system-ui, -apple-system, sans-serif;
+      color: #2f3136;
+      border: 3px solid var(--accent); /* Borde grueso como el template */
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+    }
+
+    /* ESTILO EXACTO DEL BOTÓN DE component_text_input.html */
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      color: #fff !important;
+      background: var(--accent);
+      border: 0;
+      border-radius: 999px; /* Forma de píldora */
+      padding: 8px 20px;
+      font: 700 14px;
+      cursor: pointer;
+      box-shadow: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+    
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    #status-message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .success { background: #ECFDF5; color: #065f46; border: 1px solid #10B981; }
+    .error { background: #FEF2F2; color: #991b1b; border: 1px solid #EF4444; }
+
+    @media screen and (max-width:700px) {
+      .panel { padding: 12px; }
+      header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <section class="comp-wrap">
+        <header>
+          <h1>Reflexión del Equipo de Ventas</h1>
+          <p class="intro">Ayúdanos a mejorar compartiendo tus perspectivas sobre el producto.</p>
+        </header>
+
+        <div class="content">
+          <div class="stage">
+            <div class="panel">
+              <form id="reflexion-form">
+                
+                <!-- Q1 -->
+                <div class="question-wrap">
+                  <label class="question-text">1. Diferenciador Principal</label>
+                  <p class="question-desc">¿Cuál crees que es el principal diferenciador de este curso frente a otras capacitaciones en IA para docentes?</p>
+                  <textarea name="pregunta1" placeholder="Ingrese su respuesta aquí..." required></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-wrap">
+                  <label class="question-text">2. Comprensión del Valor</label>
+                  <p class="question-desc">¿Qué parte de este capítulo te ayudó a entender mejor el valor del curso?</p>
+                  <textarea name="pregunta2" placeholder="Ingrese su respuesta aquí..." required></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-wrap">
+                  <label class="question-text">3. Desafíos de Venta</label>
+                  <p class="question-desc">¿Cuál es el mayor desafío que enfrentas al vender capacitaciones en IA?</p>
+                  <textarea name="pregunta3" placeholder="Ingrese su respuesta aquí..." required></textarea>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-wrap">
+                  <label class="question-text">4. Elevator Pitch</label>
+                  <p class="question-desc">Si tuvieras 30 segundos en un ascensor con un rector, ¿qué le dirías sobre este curso?</p>
+                  <textarea name="pregunta4" placeholder="Ingrese su respuesta aquí..." required></textarea>
+                </div>
+
+                <!-- Q5 -->
+                <div class="question-wrap">
+                  <label class="question-text">5. Concepto Más Interesante</label>
+                  <p class="question-desc">¿Qué concepto o herramienta de IA de este capítulo te pareció más interesante?</p>
+                  <textarea name="pregunta5" placeholder="Ingrese su respuesta aquí..." required></textarea>
+                </div>
+
+                <div class="actions">
+                  <button type="submit" class="btn" id="submit-btn" style="background:#4085c6 !important;">Enviar Respuestas</button>
+                </div>
+                
+                <div id="status-message"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEqOKrlyEEqcPYVE19LDBHpZxHuoginBnscrYqm1sAAEO5KLj8Tg15fSCd7bDPUyAr6g/exec";
+
+      const form = document.getElementById('reflexion-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const statusMsg = document.getElementById('status-message');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Evniando...";
+        statusMsg.style.display = 'none';
+
+        const formData = new FormData(form);
+        const data = {};
+        formData.forEach((value, key) => data[key] = value);
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(data)
+        })
+        .then(() => {
+          submitBtn.style.display = 'none';
+          statusMsg.className = 'success';
+          statusMsg.innerHTML = '<strong>¡Enviado con éxito!</strong><br>Tus respuestas han sido recibidas.';
+          statusMsg.style.display = 'block';
+          form.reset();
+          document.querySelectorAll('textarea').forEach(a => a.disabled = true);
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Intentar de nuevo";
+          statusMsg.className = 'error';
+          statusMsg.innerHTML = '<strong>Error al enviar.</strong><br>Inténtalo nuevamente en unos momentos.';
+          statusMsg.style.display = 'block';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

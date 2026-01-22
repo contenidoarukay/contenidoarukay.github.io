@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Certificación Docente en IA | Diferenciadores y Valor</title>
+
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/theme/arukay.css">
+
+    <!-- Theme used for syntax highlighted code -->
+    <link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #345EA8;cd
+            --secondary: #4a7bc8;
+            --accent: #D1A749;
+            --bg-gradient: linear-gradient(135deg, #345EA8 0%, #2a4d8f 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --text-main: #FFFFFF;
+            --text-dark: #333333;
+            --text-muted: rgba(255, 255, 255, 0.8);
+        }
+
+        .reveal-viewport {
+            background: var(--bg-gradient) !important;
+        }
+
+        .reveal {
+            font-family: 'Inter', sans-serif !important;
+            color: var(--text-main);
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 800 !important;
+            text-transform: none !important;
+            letter-spacing: -0.02em !important;
+            margin-bottom: 0.5em !important;
+            color: var(--text-main) !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;
+        }
+
+        .reveal h1 { 
+            font-size: 2.5em !important;
+            margin-bottom: 0.2em !important;
+        }
+
+        .reveal h2 { font-size: 1.8em !important; border-bottom: 4px solid var(--accent); display: inline-block; padding-bottom: 10px; margin-bottom: 40px !important; }
+        .reveal h3 { font-size: 1.4em !important; opacity: 0.9; }
+
+        /* Corporate Cards (instead of pure glass) */
+        .glass-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--card-shadow);
+            margin: 20px auto;
+            color: var(--text-dark);
+            border: none;
+        }
+
+        .glass-card h1, .glass-card h2, .glass-card h3, .glass-card h4 {
+            color: var(--primary) !important;
+            text-shadow: none !important;
+            border-color: var(--accent) !important;
+        }
+
+        .pilar-card {
+            padding: 25px !important;
+            transition: transform 0.3s ease;
+            text-align: left;
+            height: 100%;
+            border-bottom: 8px solid var(--accent) !important;
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pilar-card h4 {
+            font-size: 1em !important;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary) !important;
+        }
+
+        .pilar-card p {
+            font-size: 0.65em !important;
+            line-height: 1.5;
+            margin: 0;
+            color: #555 !important;
+        }
+
+        /* Iframe styling */
+        .container-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            background: white;
+            border: 4px solid var(--accent);
+        }
+
+        /* Browser decoration */
+        .container-frame::before {
+            content: "";
+            display: block;
+            height: 30px;
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .reveal .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .badge-number {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: 800;
+        }
+
+        .slide-caption {
+            font-size: 0.6em !important;
+            color: var(--text-muted);
+            margin-top: 20px !important;
+            font-weight: 500;
+        }
+
+        /* Comparison table style */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .comp-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: left;
+            height: 100%;
+            box-shadow: var(--card-shadow);
+            color: var(--text-dark);
+        }
+
+        .comp-card.a1 { border-top: 10px solid var(--primary); }
+        .comp-card.a1-plus { border-top: 10px solid var(--accent); }
+
+        .comp-card h4 { font-size: 0.9em !important; margin-bottom: 15px !important; color: var(--primary) !important; text-shadow: none !important; }
+        .comp-card ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            font-size: 0.6em;
+        }
+        .comp-card li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #444;
+        }
+        .comp-card li::before {
+            content: "●";
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 0.8em;
+            margin-top: 4px;
+        }
+
+        .reveal .accent {
+            color: var(--accent) !important;
+            font-weight: 800;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 0: DEMO INTRODUCCIÓN -->
+            <section>
+                <!-- Slide 1 (arriba) -->
+                <section style="width: 100%; height: 100%; padding: 0;">
+                    <div class="container-frame" style="width: 100%; height: 100%; border: none; position: relative;">
+                    <iframe
+                        id="community-iframe"
+                        data-src="../1_capacitacion_cx.html"
+                        width="100%"
+                        height="100%"
+                        style="border:none; position:absolute; top:0; left:0;"
+                    ></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 2 (abajo) -->
+                <section>
+                    <h3>Introducción</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe src="https://contenido-arukay-8513a.web.app/Nivel_A1/00_intro/A1_intro.html" 
+                                width="100%" height="100%" style="border:none;"loading="eager"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 3 (abajo) -->
+                <section>
+                    <h3>Tablas de contenido</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/00_intro/A1_plus_course_content.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 4 (abajo) -->
+                <section>
+                    <h3>Podcast</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/01_capitulo/A1_C1_02_component_podcast.html"  
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 5 (abajo) -->
+                <section>
+                    <h3>Foro</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe src="https://contenido-arukay-8513a.web.app/Nivel_A1/01_capitulo/A1_C1_06_component_form_community.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 6 (abajo) -->
+                <section>
+                    <h3>Acordeón</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/02_capitulo/A1_plus_C2_03_component_acordeon_imagenes.html"
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 7 (abajo) -->
+                <section>
+                    <h3>Ramas de decisión</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/02_capitulo/A1_plus_C2_07_component_wizard.html"
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 8 (abajo) -->
+                <section>
+                    <h3>Líneas de tiempo</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/03_capitulo/A1_plus_C3_04_component_timeline.html"
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- Slide 9 (abajo) -->
+                <section>
+                    <h3>Validación de lectura</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/03_capitulo/A1_plus_C3_07_component_sort_cards.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+            </section>
+            
+
+            <!-- PORTADA -->
+            <section>
+                <div class="glass-card" style="display: inline-block; padding: 50px 80px;">
+                    <h2 style="font-size: 1.2em !important; border: none !important; margin-bottom: 5px !important; color: var(--text-dark); text-shadow: none !important; opacity: 0.8;">Certificación Docente en IA</h2>
+                    <h1 style="color: var(--primary) !important; font-size: 3.5em !important; text-shadow: none !important; margin-bottom: 0 !important;">ARUKAY</h1>
+                </div>
+            </section>
+
+            <!-- ANÁLISIS DE MERCADO / INVESTIGACIÓN PREVIA -->
+            <section>
+                <h2 style="margin-bottom: 10px !important;">Realidad: ¿Cómo son el resto de formaciones?</h2>
+                <p class="slide-caption" style="margin-bottom: 0 !important;">¿Por qué el resto de formaciones no están funcionando?</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top:20px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+                    <!-- GAP 1: MONO-HERRAMIENTA -->
+                    <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #e74c3c; padding: 15px !important; text-align: left; margin: 0;">
+                        <h4 style="font-size: 0.7em !important; margin-bottom: 5px !important;">1. Mono-herramienta</h4>
+                        <p style="font-size: 0.5em !important; line-height: 1.3;">Se enfocan únicamente en una herramienta y una necesidad: <strong>"aprender a promptear"</strong> para hacer una actividad aislada.</p>
+                    </div>
+
+                    <!-- GAP 2: EXCESO TÉCNICO -->
+                    <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #34495e; padding: 15px !important; text-align: left; margin: 0;">
+                        <h4 style="font-size: 0.7em !important; margin-bottom: 5px !important;">2. Enfoque de Ingeniería</h4>
+                        <p style="font-size: 0.5em !important; line-height: 1.3;">Empiezan explicando tipos de modelos y <strong>Machine Learning</strong> desde una visión técnica, lejos de la realidad del aula.</p>
+                    </div>
+
+                    <!-- GAP 3: FILOSOFÍA SIN HERRAMIENTAS -->
+                    <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #2980b9; padding: 15px !important; text-align: left; margin: 0;">
+                        <h4 style="font-size: 0.7em !important; margin-bottom: 5px !important;">3. Abstracción Filosófica</h4>
+                        <p style="font-size: 0.5em !important; line-height: 1.3;">Enumeran qué habilidades debe tener el docente (creatividad, pensamiento crítico), pero <strong>no explican el "cómo"</strong> ni con qué herramientas lograrlas.</p>
+                    </div>
+
+                    <!-- GAP 4: EL VACÍO REAL -->
+                    <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #f1c40f; padding: 15px !important; text-align: left; margin: 0;">
+                        <h4 style="font-size: 0.7em !important; margin-bottom: 5px !important;">4. El Gran Olvido</h4>
+                        <p style="font-size: 0.5em !important; line-height: 1.3;">No existen cursos que unan las <strong>necesidades éticas</strong> con la urgencia del docente: <strong>ahorrar tiempo</strong> real.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTRODUCCIÓN A LA CERTIFICACIÓN (3 SUB-SLIDES) -->
+            <section>
+                <!-- SUB-SLIDE 1: EL ECOSISTEMA DE 12 NIVELES (NOMBRES) -->
+                <section>
+                    <h2>Un Viaje de 12 Niveles</h2>
+                    <p class="slide-caption">La ruta de transformación docente.</p>
+                    <div class="glass-card" style="text-align: left; padding: 30px;">
+                        <ul style="font-size: 0.6em; columns: 2; list-style-position: inside; line-height: 1.8;">
+                            <li style="color: var(--accent); font-weight: 800; margin-bottom: 10px;"><strong>A1 Curioso Digital</strong></li>
+                            <li style="color: var(--accent); font-weight: 800; margin-bottom: 10px;"><strong>A1+ Aprendiz Crítico</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>A2 Alfabetizado Digital</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>A2+ Explorador Tecnológico</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>B1 Arquitecto de Aprendizaje</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>B1+ Diseñador de Soluciones</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>B2 Implementador de Proyectos</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>B2+ Integrador Educativo</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>C1 Innovador de Aula</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>C1+ Transformador Inteligente</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>C2 Líder Educativo</strong></li>
+                            <li style="margin-bottom: 10px;"><strong>C2+ Visionario de Impacto</strong></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SUB-SLIDE 2: LOGROS POR NIVEL -->
+                <section>
+                    <h2>¿Qué se logra en cada nivel?</h2>
+                    <p class="slide-caption">Hitos concretos de aprendizaje y aplicación.</p>
+                    <div class="glass-card" style="text-align: left; padding: 30px;">
+                        <ul style="font-size: 0.48em; columns: 2; list-style-position: inside; line-height: 1.6;">
+                            <li style="color: var(--accent); font-weight: 800; margin-bottom: 5px;"><strong>A1</strong>: Bases de IA y Dominio de Prompting</li>
+                            <li style="color: var(--accent); font-weight: 800; margin-bottom: 5px;"><strong>A1+</strong>: Creación de Podcasts, Videos y Flashcards</li>
+                            <li style="margin-bottom: 5px;"><strong>A2</strong>: Rúbricas y Guías de Clase Personalizadas</li>
+                            <li style="margin-bottom: 5px;"><strong>A2+</strong>: Digitalización y Reutilización de Recursos</li>
+                            <li style="margin-bottom: 5px;"><strong>B1</strong>: Banco de Preguntas y Exámenes Adaptados</li>
+                            <li style="margin-bottom: 5px;"><strong>B1+</strong>: Ingeniería de Prompts y Plan Académico</li>
+                            <li style="margin-bottom: 5px;"><strong>B2</strong>: Retroalimentación Inmediata y Calificación</li>
+                            <li style="margin-bottom: 5px;"><strong>B2+</strong>: Recursos Visuales e Infografías Educativas</li>
+                            <li style="margin-bottom: 5px;"><strong>C1</strong>: Chatbots y Asistentes de Apoyo Docente</li>
+                            <li style="margin-bottom: 5px;"><strong>C1+</strong>: Comunicación Automatizada y Gamificación</li>
+                            <li style="margin-bottom: 5px;"><strong>C2</strong>: Ética, Riesgos y Bienestar Digital</li>
+                            <li style="margin-bottom: 5px;"><strong>C2+</strong>: IA "por dentro" (Teachable Machine)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SUB-SLIDE 3: ECOSISTEMA DE HERRAMIENTAS -->
+                <section>
+                    <h2 style="margin-bottom: 10px !important;">Ecosistema de Herramientas</h2>
+                    <p class="slide-caption" style="margin-bottom: 20px !important;">Seleccionadas por su utilidad real y <strong>costo cero</strong>.</p>
+                    
+                    <div class="glass-card" style="padding: 20px; margin-top: 0;">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left;">
+                            <!-- COLUMNA 1 -->
+                            <div style="font-size: 0.4em; line-height: 1.5;">
+                                <strong style="color: var(--accent);">🤖 Modelos Base</strong>
+                                <ul style="list-style: none; padding: 0; margin-top: 5px;">
+                                    <li>• ChatGPT / Gemini / Gems</li>
+                                    <li>• Deepseek / Kimi</li>
+                                    <li>• <strong>NotebookLM</strong></li>
+                                </ul>
+                                <strong style="color: var(--accent); display: block; margin-top: 10px;">🛠️ Aplicación Docente</strong>
+                                <ul style="list-style: none; padding: 0; margin-top: 5px;">
+                                    <li>• MagicSchool / Quizizz</li>
+                                    <li>• Quillbot / Canva IA</li>
+                                </ul>
+                            </div>
+                            <!-- COLUMNA 2 -->
+                            <div style="font-size: 0.4em; line-height: 1.5;">
+                                <strong style="color: var(--accent);">✨ Creatividad y Multi.</strong>
+                                <ul style="list-style: none; padding: 0; margin-top: 5px;">
+                                    <li>• Nano Banana</li>
+                                    <li>• Love Art AI</li>
+                                    <li>• Google Lens</li>
+                                </ul>
+                                <strong style="color: var(--accent); display: block; margin-top: 10px;">🚀 Proyectos y Espacios</strong>
+                                <ul style="list-style: none; padding: 0; margin-top: 5px;">
+                                    <li>• Hugging Face Space</li>
+                                    <li>• Gooogle Studio</li>
+                                </ul>
+                            </div>
+                            <!-- COLUMNA 3 -->
+                            <div style="font-size: 0.4em; line-height: 1.5;">
+                                <strong style="color: var(--accent);">🧪 Experimentos e IA</strong>
+                                <ul style="list-style: none; padding: 0; margin-top: 5px;">
+                                    <li>• Which Face is Real</li>
+                                    <li>• CNN Explainer / Quick Draw</li>
+                                    <li>• Teachable Machine</li>
+                                </ul>
+                                <div style="margin-top: 20px; padding: 10px; background: rgba(var(--primary-rgb), 0.05); border-radius: 8px; border-left: 4px solid var(--accent);">
+                                    <p style="margin:0 !important; font-weight: 700;">Diferenciador:</p>
+                                    <p style="margin:0 !important; font-style: italic; font-size: 0.9em;">Enseñamos soluciones, no solo botones.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- BANNER GRATUITO -->
+                        <div style="margin-top: 20px; background: #27ae60; border-radius: 10px; padding: 10px; box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);">
+                            <p style="margin: 0 !important; color: white !important; font-weight: 800; font-size: 0.65em; text-align: center; text-transform: uppercase;">
+                                  Más allá de la herramienta: ¡Estas son GRATIS!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+
+
+                <!-- SUB-SLIDE 4: ACTIVIDAD DE VENTA (EL RETO) -->
+                <section>
+                    <div style="background: var(--accent); color: white; display: inline-block; padding: 5px 20px; border-radius: 50px; font-size: 0.5em; font-weight: 800; text-transform: uppercase; margin-bottom: 20px;">
+                        🔥 Actividad de Venta: El Wow Effect
+                    </div>
+                    <h3>Demostración en Tiempo Real</h3>
+
+                    
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 30px; margin-top: 50px; color: #64748b; font-size: 0.8em; font-weight: 600;">
+                        <div style="background: white; padding: 20px 40px; border-radius: 15px; border: 1px solid #e2e8f0; width: 400px; display: flex; align-items: center; gap: 20px;">
+                            <span style="font-size: 1.5em;">📱</span> Saca tu móvil
+                        </div>
+                        <div style="background: white; padding: 20px 40px; border-radius: 15px; border: 1px solid #e2e8f0; width: 400px; display: flex; align-items: center; gap: 20px;">
+                            <span style="font-size: 1.5em;">🔍</span> Abre Google Lens
+                        </div>
+                        <div style="background: white; padding: 20px 40px; border-radius: 15px; border: 1px solid #e2e8f0; width: 400px; display: flex; align-items: center; gap: 20px;">
+                            <span style="font-size: 1.5em;">✨</span> Apunta a la siguiente slide
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SUB-SLIDE 5: EL TEXTO EN RUSO (FULLSCREEN) -->
+                <section>
+                    <div style="background: white; padding: 60px 40px; border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); width: 85%; margin: 0 auto; border: 2px solid #e2e8f0;">
+                        <p style="font-size: 1.8em; color: #1e293b; font-family: 'serif'; font-weight: 500; line-height: 1.4; margin: 0; text-align: center;">
+                            "Образование самое мощное оружие, которое вы можете использовать, чтобы изменить мир."
+                        </p>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- CAPÍTULO 1: COMPONENTES -->
+            <section>
+                <!-- VALOR ÚNICO A1 -->
+                <section>
+                    <h2>El Valor Único de Nivel A1</h2>
+                    <p class="slide-caption">¿Por qué este curso es la mejor inversión para una institución?</p>
+                    
+                    <div class="grid-3" style="margin-top:40px;">
+                        <!-- PILAR 1: CONFIANZA -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #e67e22;">
+                            <h4><span class="badge-number">1</span> Confianza Institucional</h4>
+                            <p style="font-size: 0.55em;">Resolvemos el miedo a la IA. El docente aprende ética y seguridad, protegiendo el prestigio de la institución.</p>
+                        </div>
+
+                        <!-- PILAR 2: PRODUCTIVIDAD -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #27ae60;">
+                            <h4><span class="badge-number">2</span> Eficiencia Operativa</h4>
+                            <p style="font-size: 0.55em;">Alfabetización práctica: Los docentes dominan herramientas que les ahorran horas de trabajo administrativo.</p>
+                        </div>
+
+                        <!-- PILAR 3: RESULTADOS -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #8e44ad;">
+                            <h4><span class="badge-number">3</span> Retorno Pedagógico</h4>
+                            <p style="font-size: 0.55em;">Proyectos reales: No es teoría, es la creación de recursos que impactan el aula desde el primer día.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- SLIDE 1: PODCAST -->
+                <section>
+                    <h3>El Punto de Partida: Contexto y Dilemas</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/01_capitulo/A1_C1_02_component_podcast.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- SLIDE 2: MAPA MENTAL -->
+                <section>
+                    <h3>Claridad Visual: Resumen del Debate</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/01_capitulo/A1_C1_03_component_mindmap.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+                <!-- SLIDE 3: FLASHCARDS -->
+                <section>
+                    <h3>Glosario de Conceptos en IA</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/01_capitulo/A1_C1_04_component_flashcards.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <!-- SLIDE 4: PROMESA DE VALOR -->
+                <section>
+                    <h3>Nuestra Ventaja Competitiva</h3>
+                    <div class="glass-card" style="border-left: 10px solid var(--primary); text-align: left;">
+                        <p style="font-size: 0.8em; margin-bottom: 20px;">
+                            Lo que el cliente realmente está comprando es:
+                        </p>
+                        <div style="background: white; padding: 25px; border-radius: 16px; border: 1px solid #e2e8f0;">
+                            <p style="font-size: 1.1em; color: var(--primary); font-weight: 800; margin-bottom: 10px;">
+                                "El Docente como Creador"
+                            </p>
+                            <p style="font-size: 0.55em; color: var(--text-dark);">
+                                Estas herramientas tienen un doble propósito: <strong>1)</strong> Facilitar el aprendizaje del docente hoy y <strong>2)</strong> Mostrarles los recursos que ellos mismos construirán con <strong>NotebookLM</strong> en los niveles avanzados.
+                            </p>
+                        </div>
+                        <p class="fragment" style="margin-top:20px; font-size: 0.55em; font-weight: 600; color: var(--primary);">
+                            "No solo les enseñamos IA, les damos una probadita del poder creativo que obtendrán al finalizar el curso."
+                        </p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- PILAR 2: ALFABETIZACIÓN DIGITAL -->
+            <section>
+                <section>
+                    <div class="glass-card" style="display: inline-block; border-left: 10px solid #27ae60;">
+                        <h2 style="color: #27ae60 !important; margin: 0 !important;">Alfabetización Digital</h2>
+                        <h3 style="margin-top: 10px !important; font-size: 1em !important;">Dominio de Herramientas sin Fricción</h3>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Storytelling: La Ruta de la Seguridad</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/02_capitulo/A1_C2_02_component_narrativo.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Inmersión en la Interfaz (Hands-on)</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/03_capitulo/A1_C3_02_component_hotspots.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Acceso y Navegación: Éxito Garantizado</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 900px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/03_capitulo/A1_C3_03_component_flashcards.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- PILAR 3: EL CIERRE DE VENTA -->
+            <section>
+                <section>
+                    <div class="glass-card" style="display: inline-block; border-left: 10px solid #8e44ad;">
+                        <h2 style="color: #8e44ad !important; margin: 0 !important;">Impacto en el Aula</h2>
+                        <h3 style="margin-top: 10px !important; font-size: 1em !important;">Transformación de la Práctica Real</h3>
+                        <p class="slide-caption">Argumentos finales de alto valor.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Creación de Contenido con IA</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/06_capitulo/A1_C6_05_component_text_grafico.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Ahorro de Tiempo Real</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/06_capitulo/A1_C6_08_component_text_grafico.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Gamificación y Engagement</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1/07_capitulo/A1_C7_08_component_acordeon.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+            </section>
+            </section>
+
+            <!-- CIERRE A1 (CONTENIDO TOTAL) -->
+            <section>
+                <h4>Contenido completo de A1</h4>
+                <div class="container-frame" style="height: 600px; max-width: 1100px; margin: 0 auto;">
+                    <iframe data-src="public/Nivel_A1/00_intro/A1_course_content.html" 
+                            width="100%" height="100%" style="border:none;"></iframe>
+                </div>
+            </section>
+
+            <!-- SECCIÓN A1+ (ADVANCED SALES) -->
+            <section>
+                <section>
+                    <h3>Nivel A1+: El Futuro de la Creación (Upselling)</h3>
+                    <p class="slide-caption">La evolución natural hacia el dominio absoluto de la IA.</p>
+                    
+                    <div class="grid-3" style="margin-top:-20px;">
+                        
+                        <!-- PILAR 1: NOTEBOOKLM -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #e67e22;">
+                            <h4><span class="badge-number">1</span> NotebookLM</h4>
+                            <p>
+                                Uso avanzado de fuentes para generación masiva de materiales de alta calidad.
+                            </p>
+                        </div>
+ 
+                        <!-- PILAR 2: ÉTICA AVANZADA -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #27ae60;">
+                            <h4><span class="badge-number">2</span> Liderazgo Ético</h4>
+                            <p>
+                                Contexto global: Unesco y Ley de IA. Posicionamos al docente como líder en normativas.
+                            </p>
+                        </div>
+ 
+                        <!-- PILAR 3: PROYECTOS PRO -->
+                        <div class="fragment fade-up glass-card pilar-card" style="border-top: 5px solid #8e44ad;">
+                            <h4><span class="badge-number">3</span> Dossier Digital</h4>
+                            <p>
+                                El resultado final: Un portafolio profesional listo para ser usado en clase.
+                            </p>
+                        </div>
+ 
+                    </div>
+                </section>
+            </section>
+
+            <!-- SLIDE PILLAR 1: NOTEBOOKLM -->
+            <section>
+                <section>
+                    <div class="glass-card" style="display: inline-block; border-left: 10px solid #e67e22; text-align: left; padding: 40px;">
+                        <h2 style="color: #e67e22 !important;">1. NotebookLM</h2>
+                        <p style="font-size: 1.2em; margin-top: 20px;">Uso avanzado de fuentes para generación masiva de materiales de alta calidad.</p>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 1: DEMO NARRATIVO 1 -->
+                <section>
+                    <h3>NotebookLM: Generación de Materiales</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/01_capitulo/A1_plus_C1_06_component_narrativo.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 2: DEMO NARRATIVO 2 -->
+                <section>
+                    <h3>NotebookLM: Aplicación</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/02_capitulo/A1_plus_C2_02_component_narrativo.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- SLIDE PILLAR 2: LIDERAZGO ÉTICO -->
+            <section>
+                <section>
+                    <div class="glass-card" style="display: inline-block; border-left: 10px solid #27ae60; text-align: left; padding: 40px;">
+                        <h2 style="color: #27ae60 !important;">2. Liderazgo Ético</h2>
+                        <p style="font-size: 1.2em; margin-top: 20px;">Contexto global: Unesco y Ley de IA. Posicionamos al docente como líder en normativas.</p>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 1: COMPROMISO ÉTICO -->
+                <section>
+                    <h3>Compromiso Ético del Docente</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/02_capitulo/A1_plus_C2_05_component_text_grafico.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 2: LÍNEA DE TIEMPO REGULACIÓN -->
+                <section>
+                    <h3>Marco Regulatorio Global</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/03_capitulo/A1_plus_C3_04_component_timeline.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- SLIDE PILLAR 3: DOSSIER DIGITAL -->
+            <section>
+                <section>
+                    <div class="glass-card" style="display: inline-block; border-left: 10px solid #8e44ad; text-align: left; padding: 40px;">
+                        <h2 style="color: #8e44ad !important;">3. Dossier Digital</h2>
+                        <p style="font-size: 1.2em; margin-top: 20px;">El resultado final: Un portafolio profesional listo para ser usado en clase.</p>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 1: CIERRE Y EVIDENCIAS -->
+                <section>
+                    <h3>Evidencias y Cierre de Proyecto</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/04_capitulo/A1_plus_C4_08_component_text_grafico.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+                <!-- SUB-SLIDE 2: PORTAFOLIO NARRATIVO -->
+                <section>
+                    <h3>Dossier de Experiencias Narrativas</h3>
+                    <div class="container-frame" style="height: 600px; max-width: 1000px; margin: 0 auto;">
+                        <iframe data-src="public/Nivel_A1_pluss/05_capitulo/A1_plus_C5_05_component_narrativo.html" 
+                                width="100%" height="100%" style="border:none;"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            
+
+            <!-- CIERRE A1+ (CONTENIDO TOTAL) -->
+            <section>
+                <h4>Contenido completo de A1+</h4>
+                <div class="container-frame" style="height: 600px; max-width: 1100px; margin: 0 auto;">
+                    <iframe data-src="public/Nivel_A1_pluss/00_intro/A1_plus_course_content.html" 
+                            width="100%" height="100%" style="border:none;"></iframe>
+                </div>
+            </section>
+
+            <!-- SLIDE 1: LINK EXTERNO (COPIABLE) -->
+            <section>
+                <div class="glass-card" style="display: inline-block; padding: 40px; text-align: center; max-width: 900px;">
+                    <h3 style="color: var(--primary) !important; margin-bottom: 20px !important;">Enlace para el equipo de ventas</h3>
+                    <p style="font-size: 0.7em; margin-bottom: 20px; color: var(--text-dark);">Copia y pega este enlace en tu navegador:</p>
+                    
+                    <div style="background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px dashed var(--primary); margin-bottom: 30px;">
+                        <code style="font-size: 0.6em; color: var(--primary); font-weight: 800; user-select: all;">https://sites.google.com/arukay.com/prueba1/inicio</code>
+                    </div>
+
+                    <p style="font-size: 0.5em; color: #666; margin-bottom: 15px;">O haz clic directamente aquí:</p>
+                    <a href="https://sites.google.com/arukay.com/prueba1/inicio" target="_blank" 
+                       style="background: var(--accent); color: white; padding: 12px 30px; border-radius: 50px; font-weight: 800; text-decoration: none; font-size: 0.5em; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        🔗 ABRIR FORMULARIO
+                    </a>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: DEMO INTERACTIVA (COMUNIDAD) -->
+            <section style="width: 100%; height: 100%; padding: 0;">
+                <!-- Botón de Reinicio Flotante -->
+                <button onclick="document.getElementById('community-iframe').src = document.getElementById('community-iframe').src" 
+                        style="position: absolute; top: 20px; right: 20px; z-index: 999; background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.5em; font-weight: 800; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px;">
+                    🔄 REINICIAR VISTA
+                </button>
+                
+                <div class="container-frame" style="width: 100%; height: 100%; border: none;">
+                    <iframe id="community-iframe" data-src="demo_form_community_ventas.html" 
+                            width="100%" height="100%" style="border:none; position: absolute; top:0; left:0;"></iframe>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            width: 1200, // Aumentamos ancho para que quepan las 3 columnas
+            height: 700,
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+        });
+    </script>
+</body>
+
+</html>

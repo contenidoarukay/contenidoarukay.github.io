@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente TEXTO GRAFICO</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .comp-wrap {
+      height: 100%;
+      background: #fff;
+      border-radius: var(--radius-card);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "head head" "left right";
+      overflow: hidden;
+    }
+
+    header {
+      grid-area: head;
+      padding: 14px 18px;
+      text-align: center !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ===========================
+   COLUMNAS
+=========================== */
+    .left {
+      grid-area: left;
+      padding: 18px 22px;
+      color: var(--muted);
+      line-height: 1.6;
+      overflow: auto;
+    }
+
+    .left p {
+      margin: 0 0 12px;
+    }
+
+    .right {
+      grid-area: right;
+      padding: 18px;
+      background: #f6f7f9;
+      border-left: 1px solid #ececec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===========================
+   MEDIA
+=========================== */
+    .media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c5c7cc;
+      color: #fff;
+      font: 600 14px Arial, Helvetica, sans-serif;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .media>* {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+      border: 0;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===========================
+   PANEL NARRATIVO
+=========================== */
+    .panel {
+      background: var(--fondo);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .panel p {
+      margin: 0 0 10px;
+    }
+
+    /* ===========================
+   HIGHLIGHT BOXES
+=========================== */
+    .highlight-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+
+    .highlight-box p {
+      margin: 4px 0;
+    }
+
+    /* ===========================
+   GRID DE ELEMENTOS
+=========================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tools-grid2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-item {
+      background: color-mix(in srgb, var(--accent) 15%, white);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ===========================
+   RESPONSIVE
+=========================== */
+    @media(max-width:700px) {
+      .app-root {
+        padding: 6px;
+        max-width: 100%;
+        max-height: 540px;
+      }
+
+      .frame {
+        padding: 8px;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "head" "right" "left";
+      }
+
+      header {
+        padding: 10px 12px;
+      }
+
+      .left {
+        padding: 14px;
+      }
+
+      .right {
+        padding: 14px;
+        min-height: 200px;
+       }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+
+      <section class="comp-wrap" data-component-id="comp-001">
+
+        <header>
+          <h1 class="centered-text template">El contexto define todo</h1>
+          <h2 class="centered-text"> </h2>
+        </header>
+
+        <article class="left">
+          <aside class="panel overflow-auto">
+
+            <p>Realiza un prompt guiado con tus condiciones y contexto para obtener un compromiso ético de IA ajustado a tus necesidades.</p>
+
+            <p>Carga las fuentes utilizadas en el capítulo anterior (<strong>Las encuentras al final de esta actividad</strong>).<p>    
+            
+           <!--  <div class="tools-grid2">
+              <div class="tool-item">
+                <em>Carga las fuentes utilizadas en el capítulo anterior.</em>                
+              </div>
+              <div class="tool-item">
+                <a href="https://drive.google.com/drive/folders/1Jm0nX0ujzjQ3orO7WtHvtV8x-SH7AoKO?usp=drive_link" target="_blank">Fuentes</a>
+              </div>
+            </div> -->
+            
+            <br>
+            <p><strong>1. </strong>Pide a Notebook LM que con solo tus fuentes, resuma privacidad, transparencia y sesgos en menos de 200 palabras, cada uno con 3 ejemplos de aula y las correspondientes citas.</p>
+
+            <div class="highlight-box bg-template">
+              <p>Especifica detalles para los ejemplos como el nivel (primaria o bachillerato) y la asignatura o área del conocimiento de la que eres docente.</p>
+            </div>
+
+            <br>
+            <p><strong>2. </strong>Genera una lista de 5 riesgos y 5 mitigaciones de máximo 50 palabras aplicables en el contexto escolar, solicita cita de las fuentes.</p>
+
+            <div class="highlight-box bg-template">
+              <p>Escribe la instrucción con condicionales propios de tu contexto</p>
+              <p><strong>Ejemplo: </strong>Dame 5 riesgos si mis estudiantes tienen entre 12 y 15 años de edad. Cita cada uno con mis fuentes.</p>
+            </div>
+
+            <br>
+            <p><strong>3. </strong>Solicitar 2 versiones de un “Compromiso ético” en  5 a 7 líneas, con 2 acciones medibles: 
+              (a) anonimización/privacidad, (b) transparencia/aviso de IA. 
+              Esta información deberá ser orientada con un tono claro para las familias de los estudiantes. Incluir las citas de las fuentes.</p>
+
+            <div class="highlight-box bg-template">
+              <p>Selecciona la versión que más te guste y si te parece, genera una tercera versión que se ajuste a lo que quieres.</p>              
+            </div>
+
+            <br>
+
+            <p><strong>4. </strong>Matriz <em>DOFA</em> (o FODA)</p>
+            <p>Complementa el compromiso ético con una matriz de Debilidades, Oprtunidades, Fortalezas y Amenazas que te faciliten la elaboración 
+              de estrategias en favor del cumplimiento de normas sobre privacidad, transparencia y sesgo dentro de tu contexto.</p>
+            <p><strong>Sigue esta configuración para la matriz y completa sus partes en un documento <em>PDF</em>, <em>docx</em>, o <em>xlsx</em></strong></p>
+            <div class='tools-grid'>
+
+              <div class='tool-item'>-</div>
+              <div class='tool-item'>Debilidades</div>
+              <div class='tool-item'>Fortalezas</div>
+
+              <div class='tool-item'>Oportunidades</div>
+              <div class='tool-item'>Estrategias DO</div>
+              <div class='tool-item'>Estrategias FO</div>
+
+              <div class='tool-item'>Amenazas</div>
+              <div class='tool-item'>Estrategias DA</div>
+              <div class='tool-item'>Estrategias FA</div>
+
+            </div>
+            <p>Haz que Notebook LM te ayude a construir la matriz pidiendo al menos dos ítems por cada elemento (2 debilidades, 2 fortalezas, 2 oportunidades y 2 amenazas).</p>
+            <p>Así mismo, pide a Notebook LM que proponga dos estretegias por cada emparejamiento, recuerda siempre revisar cada respuesta y validar si aplica o no en tu contexto, de ser necesario ajusta lo que te parezca necesario o pide una nueva respuesta.</p>
+
+            <p><strong>5. </strong>Recopila toda la información (compromiso ético y matriz DOFA) en un documento</p>
+
+            <div class="highlight-box bg-template">
+              <p>Guarda tus resultados como:</p>
+              <p><em>Compromiso_Ético_IA_[Apellido].pdf/docx</em></p>
+              <p><strong>Nota: Recuerda guardar el archivo y tenerlo presente para la elaboración del dossier final.</strong></p>
+            </div>
+
+            <!-- ----------------------------------Inicio Fuentes------------------------------------------ -->
+            <br>
+            <p><strong>Fuentes usadas en capítulo 1</strong></p>
+
+          <div class='tools-grid2'>
+          
+            <div class='tool-item'>
+              <p>Orientación para docentes sobre el uso y el mal uso de la IA en la educación.</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_1_UNESCO_marco_competencias_para_docentes_en_IA.pdf' target='_blank'> UNESCO - Marco de competencias para docentes en IA</a></p> 
+            </div>         
+            <div class='tool-item'> 
+              <p>Esbozando las aptitudes y competencias de educadores en IA para la educación.</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_2_WP3_Suplemento_al_DigCompEDU_Spanish.pdf' target='_blank'> Ampliación en IA al marco europeo para la competencia digital de los educadores</a></p> 
+            </div> 
+            <div class='tool-item'> 
+              <p>Establecimiento de normas armonizadas en materia de inteligencia artificial.</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_3_REGLAMENTO DEL PARLAMENTO EUROPEO Y DEL CONSEJO.pdf' target='_blank'> Reglamento (UE) 2024/1689 del parlamento europeo y del consejo</a></p> 
+            </div>         
+            <div class='tool-item'> 
+             <p>Hacia un enfoque centrado en el ser humano en el uso de la IA generativa.</p>
+             <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_4_Guía para el uso de IA UNESCO.pdf' target='_blank'> Guía para el uso de IA generativa en educación e investigación</a></p> 
+            </div> 
+            <div class='tool-item'> 
+             <p>Hacia el apoyo de un plan de acción de aducación digital (2021-2027)</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_5_comisión europea-directrices éticas sobre el uso de IA-NC0722649ESN.pdf' target='_blank'> Directrices éticas sobre el uso de IA y los datos en la educación y formación para los educadores</a></p> 
+            </div>         
+            <div class='tool-item'> 
+             <p>Un estudio sobre el conocimiento profesional de profesores para integrar éticamente herramientas basadas en IA.</p>
+             <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_6_TPACK.pdf' target='_blank'> Hacia el TPACK Inteligente</a></p> 
+            </div>         
+            <div class='tool-item'> 
+              <p>Lo que los estudiantes, educadores y líderes necesitan saber sobre IA.</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_7_aiEDU_AI Readiness Framework_V2.0.pdf' target='_blank'> Marco de Preparación para la IA v2.0</a></p> 
+            </div> 
+            <div class='tool-item'> 
+              <p>Lo que los estudiantes, educadores y líderes necesitan saber sobre IA.</p>
+              <p> <a href='../PDF/A1_plus_C1_component_pdf_viewer_7_aiEDU_AI Readiness Framework_V2.0.pdf' target='_blank'> Marco de Preparación para la IA v2.0</a></p> 
+            </div> 
+          </div>
+
+            <!-- ----------------------------------Fin Fuentes------------------------------------------ -->
+            
+          </aside>
+        </article>
+
+        <aside class="right">
+          <div class="media">
+            <img src="../images/A1_plus_C2_04_component_text_grafico.webp" alt="">
+          </div>
+        </aside>
+
+        
+
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        document.body.classList.add('embedded-mode');
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (window.self !== window.top) setEmbedded();
+        } catch (e) { setEmbedded(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

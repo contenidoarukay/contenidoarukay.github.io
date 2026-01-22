@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Componente – Narrativo</title>
+<link rel="stylesheet" href="../CSS/component-styles.css
+">
+<style>
+
+.divider{
+  height:1px;
+  width:100%;
+  background:#d1d5db;
+  margin-bottom:8px;
+  flex-shrink:0;
+}
+
+/* ===== Contenido interno del componente ===== */
+.app-content{
+  flex:1;
+  padding:12px 20px 16px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Header interno: sólo textos, sin título principal (éste está arriba en .app-title) */
+header{
+  grid-area:head;
+  padding:8px 16px 0;
+}
+
+p.intro{margin:0 0 10px;color:var(--muted);}
+p.callout{margin:4px 0 12px;font-weight:700;color:var(--brand);}
+
+/* Contenido principal (carrusel + panel) */
+
+.content{
+  grid-area:content;
+  padding:0 16px 12px;
+  height:100%;
+}
+
+.stage{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:22px;
+  height:100%;
+  align-items:stretch;
+}
+
+/* Carrusel */
+
+.carousel{
+  position:relative;
+  background:#fff;
+  width:100%;
+  height:360px;
+  max-width:100%;
+  border-radius:20px;
+  border:1px solid #e1e1e1;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+  z-index:1;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  z-index:2;
+}
+
+.slide img,
+.slide video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#000;
+  border:0;
+}
+
+.slide iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+.nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:56px;
+  background:var(--brand);
+  border-radius:4px;
+  border:none;
+  color:#ffffff;
+  font:700 20px Arial;
+  cursor:pointer;
+  opacity:.95;
+  z-index:3;
+}
+.nav-btn.prev{left:10px;}
+.nav-btn.next{right:10px;}
+
+.dots{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  right:0;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  z-index:3;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#cfd3d8;
+  border:0;
+  cursor:pointer;
+}
+.dot.active{background:var(--accent);}
+
+/* Panel narrativo */
+
+.panel{
+  background:#eeeeee;
+  border-radius:6px;
+  padding:18px;
+  overflow-y:auto;
+}
+.panel h2{
+  margin:0 0 8px;
+  font-size:18px;
+}
+.panel p{
+  margin:0 0 10px;
+}
+/* Cajas resaltadas y grid de elementos (estilo original) */
+.highlight-box--accent{
+  border-left:3px solid var(--accent);
+}
+.highlight-box p{margin:4px 0;}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.tool-item{
+  background:color-mix(in srgb, var(--accent) 25%, white);
+  padding:8px;
+  border-radius:6px;
+  text-align:center;
+  font-weight:600;
+  font-size:12px;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:700px){
+  .app-content{
+    padding:10px 14px 12px;
+    overflow-y: scroll;
+  }
+  .stage{
+    grid-template-columns:2fr 3fr;
+  }
+  .panel{
+    height:400px;
+  }
+
+  .app-title{
+    font-size:16px;
+  }
+
+  .carousel{
+    height:260px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<div class="app-root">
+  <div class="frame">
+    <div class="inner-card">
+      <!-- Título principal centrado + línea divisoria -->
+      <header class="top-bar">
+        <h1 class="template">Crea un glosario</h1>
+      </header>
+      <div class="divider"></div>
+
+      <div class="app-content overflow-auto">
+        <section class="comp-wrap" data-component-id="narr-001">
+
+          <header>
+            <p class="callout">Crea un glosario con términos asociados a la IA.</p>
+            <p class="intro">Navega con las flechas y sigue las instrucciones para realizar tu siguiente tarea en <strong> Notebook LM</strong>.</p>                     
+          </header>
+
+          <div class="content">
+            <div class="stage">
+
+              <div class="carousel" id="carousel" aria-live="polite">
+                
+
+                <!-- Slide 1: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_1.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 2: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_2.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 3: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_3.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 4: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_4.webp" alt="Texto descriptivo de la imagen">
+                </div>
+                
+                <!-- Slide 5: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_5.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 6: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_08_component_narrativo_6.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <button class="nav-btn prev" aria-label="Anterior">&#10094;</button>
+                <button class="nav-btn next" aria-label="Siguiente">&#10095;</button>
+
+                <div class="dots" id="dots">
+                  <button class="dot active" data-i="0"></button>
+                  <button class="dot" data-i="1"></button>
+                  <button class="dot" data-i="2"></button>
+                  <button class="dot" data-i="3"></button>
+                  <button class="dot" data-i="4"></button>
+                  <button class="dot" data-i="5"></button>
+                </div>
+              </div>
+
+              <aside class="panel" id="panel"></aside>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ajuste de altura del stage (se mantiene la lógica original)
+  function adjustStageHeight() {
+    const activeImg = document.querySelector('.slide.active img');
+    const stage = document.querySelector('.stage');
+    if (stage) {
+      if (activeImg && activeImg.complete) {
+        stage.style.height = activeImg.offsetHeight + 'px';
+      } else if (activeImg) {
+        activeImg.onload = () => {
+          stage.style.height = activeImg.offsetHeight + 'px';
+        };
+      } else {
+        // si no hay imagen activa (video/iframe), usamos la altura del carrusel
+        const carousel = document.getElementById('carousel');
+        if (carousel) {
+          stage.style.height = carousel.offsetHeight + 'px';
+        }
+      }
+    }
+  }
+  window.addEventListener('load', adjustStageHeight);
+  window.addEventListener('resize', adjustStageHeight);
+  setInterval(adjustStageHeight, 400);
+
+  (function(){
+    const wrap=document.querySelector('.comp-wrap');
+    const id=wrap.getAttribute('data-component-id')||'narrative-component';
+    const carousel=document.getElementById('carousel');
+    const slides=Array.from(carousel.querySelectorAll('.slide'));
+    const dots=Array.from(document.querySelectorAll('.dot'));
+    const prev=carousel.querySelector('.prev');
+    const next=carousel.querySelector('.next');
+    const panel=document.getElementById('panel');
+
+    const captions=[
+      {title:'Abre en notebook “Capítulo 1 – Conceptos”',body:[
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          'Abre el cuaderno trabajado anteriormente, allí encontrarás las mismas fuentes usadas.',
+        "</div>",
+      ]},
+
+      {title:'Realiza un glosario',body:[
+        "<p>Con las fuentes presentes en el cuaderno, solicita a Notebook LM un grupo de términos o conceptos relacionados directamente con la IA en educación, pide que tenga un número máximo de caracteres o palabras, acompañados de una aplicación o ejemplo en el ámbtio de la enseñanza.</p>" +
+        "<p>Haz que el resultado esté organizado en una tabla con las respectivas citas de cada fuente.</p>",
+          '<br>',
+        "Prompt sugerido:",
+        "<div class='highlight-box highlight-box--accent bg-template' >"+
+          'Crea un GLOSARIO con MIS FUENTES con 12 términos sobre IA en educación y TPACK. Para cada término hacer:'+
+          '<br>'+
+          'Definición en ≤30 palabras (clara para docentes de primaria/secundaria)'+
+          '<br>'+
+          '1 ejemplo de aula breve y realista'+
+          '<br>'+
+          '1 cita exacta de MIS FUENTES (título/sección y página si existe'+
+          '<br>'+
+          'Recuerda utilizar unicamente MIS FUENTES.'+
+          '<br>'+
+          'Devuelve la información de forma clasidicada y en forma de tabla:'+
+          '<br>'+
+          'Término | Definición | Ejemplo en aula | Cita'+
+        "</div>",
+      ]},
+
+      {title:'Curaduría o Depuración',body:[
+        
+      '<p>De los 12 conceptos, elegir los 10 más pertinentes, dando la instrucción de que al menos uno sea “No IA” (por ejemplo, LMS, macro de Excel).</p>',
+      '<p>Reescritura (prompt de ajuste):</p>',
+      "<div class='highlight-box highlight-box--accent bg-template' >" +
+      'Reescribe las definiciones que superen 20 palabras. Mantén claridad, añade ejemplo entre paréntesis y conserva citas de mis fuentes. Solo deja las 10 más pertinentes y mantén al menos una definición que sea no IA, si todas son IA crea al menos una que sea no IA.',
+       "</div>",
+      ]},
+
+      {title:'Verificación',body:[
+        
+      '<p>Realiza un prompt de trazabilidad en el que <strong>Notebook LM</strong> muestre el fragmento al que se refiere la cita.</p>',
+          '<br>',
+      'Prompt sugerido:',
+      "<div class='highlight-box highlight-box--accent bg-template' >" +
+      'Para cada término, enlaza la definición con un fragmento o referencia de mis fuentes en una nueva columna de la tabla. Si falta respaldo, marca “requiere verificación” y sugiere la fuente interna más cercana.',
+      "</div>",
+      ]},
+      
+      {title:'Extrae la respuesta',body:[
+        '<p>Crea un documento con la tabla generada por Notebook LM.</p>',
+        
+        "<div class='highlight-box highlight-box--accent bg-template' >" +          
+          "Exporta a PDF, docx o xlsx y nómbralo:",
+          '<br>'+
+            '<em>Glosario_10_terminos_[Apellido].pdf/docx/xlsx </em>'+
+            '<p><strong>Nota: Recuerda guardar el archivo y tenerlo presente para la elaboración del dossier final.</strong></p>',
+        "</div>",
+      ]},
+
+      {title:'Enriquece el glosario',body:[
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          'De manera autónoma, busca o crea dos fuentes más en el formato que prefieras y ordena que se generen dos términos más para el glosario con las mismas caracterísitcas que las anteriores.' +
+        "</div>",
+      ]},
+          
+    ];
+
+    let i=0;
+    function render(){
+      slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+      dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+      const data=captions[i]||{title:'',body:[]};
+      panel.innerHTML='<h2>'+data.title+'</h2>'+data.body.map(p=>'<p>'+p+'</p>').join('');
+      const pct=Math.round(((i+1)/slides.length)*100);
+      adjustStageHeight();
+    }
+
+    prev.addEventListener('click',()=>{i=(i-1+slides.length)%slides.length;render();});
+    next.addEventListener('click',()=>{i=(i+1)%slides.length;render();});
+    dots.forEach(d=>d.addEventListener('click',()=>{i=parseInt(d.dataset.i,10)||0;render();}));
+
+    render();
+  })();
+</script>
+</body>
+</html>

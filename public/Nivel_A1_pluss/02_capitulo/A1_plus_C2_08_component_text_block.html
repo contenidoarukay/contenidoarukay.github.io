@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente – Texto Izquierda</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .highlight-box-accent {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Pequeñas “tarjetas” en grid (como herramientas, recursos, etc.) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-item {
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root overflow-auto">
+    <div class="frame ">
+      <!-- Cambia el id para identificar este HTML en tu orquestador -->
+      <section class="comp-wrap" data-component-id="txt-001">
+
+        <!-- NUEVO: títulos fuera del recuadro gris -->
+        <header class="comp-header">
+          <h1 class="template">Resolución de problemas</h1>
+          <h2>Guía rápida y abreviada para casos frecuentes</h2>
+        </header>
+
+        <!-- ====== EDITA SOLO EL CONTENIDO DE .text-card ====== -->
+        <article class="text-card" id="card">
+          <p>¿Se han presentado inconvenientes durante este capítulo?, revisa estos consejos sobre obstáculos habituales al utilizar <strong>Notebook LM</strong>.</p>
+
+          <br>
+          <p><strong>1. </strong>La URL no carga o trae contenido vacío</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Página dinámica, login requerido o bloqueo.</p>
+            <p>🔧<strong>Solución: </strong> Abre la página en el navegador → Imprime como PDF → Súbelo a Notebook LM. </p>
+            <p>☂️<strong>Prevención: </strong> Prefiere fuentes oficiales en PDF o páginas estáticas; guarda una copia en Drive.</p>
+          </div>
+
+          <br>
+          <p><strong>2. </strong>Archivos de Drive (Docs/Slides) no aparecen en tus fuentes</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Permisos o propiedad del archivo.</p>
+            <p>🔧<strong>Solución: </strong> Cambia a “Cualquiera con el enlace: lector” o haz una copia en tu Drive y vuelve a Notebook LM</p>
+            <p>☂️<strong>Prevención: </strong> Usa una carpeta compartida “Curso-IA/NivelA1+/Fuentes” con permisos de lectura.</p>
+          </div>
+
+          <br>
+          <p><strong>3. </strong>La respuesta dada por Notebook LM no trae citas o fragmentos</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Prompt genérico; cita a nivel de documento.</p>
+            <p>🔧<strong>Solución: </strong> Redacta el prompt solicitando usar tus fuentes y citando fragmento o página exacta como cita. También escribe que en caso de no encontrar información en fuentes, marcar como 'requiere verificación'.</p>
+            <p>☂️<strong>Prevención: </strong> Pide cita + fragmento en todos los prompts; sube PDFs con numeración visible.</p>
+          </div>
+
+          <br>
+          <p><strong>4. </strong>Salida en idioma incorrecto</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Hay una configuración predeterminada.</p>
+            <p>🔧<strong>Solución: </strong> En configuraciones, establece Output language: Español; o antepone: “Responde en español”.</p>
+            <p>☂️<strong>Prevención: </strong> Deja un prompt fijo al inicio del cuaderno.</p>
+          </div>
+
+          <br>
+          <p><strong>5. </strong> “Saved response” no editable</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Las respuestas guardadas no se editan.</p>
+            <p>🔧<strong>Solución: </strong> Copia el texto a tu Google Doc (plantilla del curso) y edita allí.</p>
+            <p>☂️<strong>Prevención: </strong> Utiliza “Guardar como nota” solo para versión final; trabaja el borrador en Docs.</p>
+          </div>
+
+          <br>
+          <p><strong>6. </strong>“Solo mis fuentes” parece ignorado</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Mezcla de fuentes o prompt ambiguo.</p>
+            <p>🔧<strong>Solución: </strong> Indica: “Usa EXCLUSIVAMENTE mis fuentes; lista al final cada archivo citado”. Si persiste, no agregues URLs y trabaja solo con fuentes subidas.</p>
+            <p>☂️<strong>Prevención: </strong> Maneja un cuaderno por capítulo; nómbralos claro: “Capítulo 2-Ética (solo fuentes del curso)”.</p>
+          </div>
+
+          <br>
+          <p><strong>7. </strong>YouTube no se importa y no hay transcripción</p>
+          
+          <div class="bg-template highlight-box highlight-box-accent">
+            <p>‼️<strong>Causa: </strong> Privacidad del video o no cuenta con subtítulos.</p>
+            <p>🔧<strong>Solución: </strong> Usa enlace público o no listado; si no hay transcripción, resume manualmente o consigue PDF del contenido.</p>
+            <p>☂️<strong>Prevención: </strong> Prefiere videos con CC y páginas espejo (PDF).</p>
+          </div>
+
+          
+        </article>
+
+
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Embedded mode detection
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        if (document.body) document.body.classList.add('embedded-mode');
+      }
+
+      try {
+        if (window.self !== window.top || window.parent !== window) {
+          setEmbedded();
+        }
+      } catch (e) {
+        setEmbedded();
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        try {
+          if (window.self !== window.top || window.parent !== window) {
+            setEmbedded();
+          }
+        } catch (e) {
+          setEmbedded();
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

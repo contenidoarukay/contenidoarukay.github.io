@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Componente – Narrativo</title>
+<link rel="stylesheet" href="../CSS/component-styles.css
+">
+<style>
+
+.divider{
+  height:1px;
+  width:100%;
+  background:#d1d5db;
+  margin-bottom:8px;
+  flex-shrink:0;
+}
+
+/* ===== Contenido interno del componente ===== */
+.app-content{
+  flex:1;
+  padding:12px 20px 16px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Header interno: sólo textos, sin título principal (éste está arriba en .app-title) */
+header{
+  grid-area:head;
+  padding:8px 16px 0;
+}
+
+p.intro{margin:0 0 10px;color:var(--muted);}
+p.callout{margin:4px 0 12px;font-weight:700;color:var(--brand);}
+
+/* Contenido principal (carrusel + panel) */
+
+.content{
+  grid-area:content;
+  padding:0 16px 12px;
+  height:100%;
+}
+
+.stage{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:22px;
+  height:100%;
+  align-items:stretch;
+}
+
+/* Carrusel */
+
+.carousel{
+  position:relative;
+  background:#fff;
+  width:100%;
+  height:360px;
+  max-width:100%;
+  border-radius:20px;
+  border:1px solid #e1e1e1;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+  z-index:1;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  z-index:2;
+}
+
+.slide img,
+.slide video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#000;
+  border:0;
+}
+
+.slide iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+.nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:56px;
+  background:var(--brand);
+  border-radius:4px;
+  border:none;
+  color:#ffffff;
+  font:700 20px Arial;
+  cursor:pointer;
+  opacity:.95;
+  z-index:3;
+}
+.nav-btn.prev{left:10px;}
+.nav-btn.next{right:10px;}
+
+.dots{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  right:0;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  z-index:3;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#cfd3d8;
+  border:0;
+  cursor:pointer;
+}
+.dot.active{background:var(--accent);}
+
+/* Panel narrativo */
+
+.panel{
+  background:#eeeeee;
+  border-radius:6px;
+  padding:18px;
+  overflow-y:auto;
+}
+.panel h2{
+  margin:0 0 8px;
+  font-size:18px;
+}
+.panel p{
+  margin:0 0 10px;
+}
+/* Cajas resaltadas y grid de elementos (estilo original) */
+.highlight-box--accent{
+  border-left:3px solid var(--accent);
+}
+.highlight-box p{margin:4px 0;}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.tool-item{
+  background:color-mix(in srgb, var(--accent) 25%, white);
+  padding:8px;
+  border-radius:6px;
+  text-align:center;
+  font-weight:600;
+  font-size:12px;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:700px){
+  .app-content{
+    padding:10px 14px 12px;
+    overflow-y: scroll;
+  }
+  .stage{
+    grid-template-columns:2fr 3fr;
+  }
+  .panel{
+    height:400px;
+  }
+
+  .app-title{
+    font-size:16px;
+  }
+
+  .carousel{
+    height:260px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<div class="app-root">
+  <div class="frame">
+    <div class="inner-card">
+      <!-- Título principal centrado + línea divisoria -->
+      <header class="top-bar">
+        <h1 class="template">Hola Notebook LM</h1>
+      </header>
+      <div class="divider"></div>
+
+      <div class="app-content overflow-auto">
+        <section class="comp-wrap" data-component-id="narr-001">
+
+          <header>
+            <p class="callout">Crea un "Mapa de mal entenidos"</p>
+            <p class="intro">Navega con las flechas y sigue las instrucciones para realizar tu primera tarea en <strong> Notebook LM</strong>.</p>                     
+          </header>
+
+          <div class="content">
+            <div class="stage">
+
+              <div class="carousel" id="carousel" aria-live="polite">
+                
+
+                <!-- Slide 1: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_07_component_narrativo_1.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 2: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_07_component_narrativo_2.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 3: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_07_component_narrativo_3.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 4: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C1_07_component_narrativo_4.webp" alt="Texto descriptivo de la imagen">
+                </div>
+                
+                <button class="nav-btn prev" aria-label="Anterior">&#10094;</button>
+                <button class="nav-btn next" aria-label="Siguiente">&#10095;</button>
+
+                <div class="dots" id="dots">
+                  <button class="dot active" data-i="0"></button>
+                  <button class="dot" data-i="1"></button>
+                  <button class="dot" data-i="2"></button>
+                  <button class="dot" data-i="3"></button>                  
+                </div>
+              </div>
+
+              <aside class="panel" id="panel"></aside>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ajuste de altura del stage (se mantiene la lógica original)
+  function adjustStageHeight() {
+    const activeImg = document.querySelector('.slide.active img');
+    const stage = document.querySelector('.stage');
+    if (stage) {
+      if (activeImg && activeImg.complete) {
+        stage.style.height = activeImg.offsetHeight + 'px';
+      } else if (activeImg) {
+        activeImg.onload = () => {
+          stage.style.height = activeImg.offsetHeight + 'px';
+        };
+      } else {
+        // si no hay imagen activa (video/iframe), usamos la altura del carrusel
+        const carousel = document.getElementById('carousel');
+        if (carousel) {
+          stage.style.height = carousel.offsetHeight + 'px';
+        }
+      }
+    }
+  }
+  window.addEventListener('load', adjustStageHeight);
+  window.addEventListener('resize', adjustStageHeight);
+  setInterval(adjustStageHeight, 400);
+
+  (function(){
+    const wrap=document.querySelector('.comp-wrap');
+    const id=wrap.getAttribute('data-component-id')||'narrative-component';
+    const carousel=document.getElementById('carousel');
+    const slides=Array.from(carousel.querySelectorAll('.slide'));
+    const dots=Array.from(document.querySelectorAll('.dot'));
+    const prev=carousel.querySelector('.prev');
+    const next=carousel.querySelector('.next');
+    const panel=document.getElementById('panel');
+
+    const captions=[
+      {title:'Crea notebook “Capítulo 1 – Conceptos”',body:[
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+        "<ul>" +
+          "<li>Si aún no tienes una cuenta en Notebook LM, crea una con tu cuenta de correo de Google.</li>" +
+          "<li>Luego haz clic en <em>Crear cuaderno</em>.</li>" +
+          "<li>Nómbralo como “Capítulo 1 – Conceptos”.</li>" +          
+        "</ul>",
+        "</div>",
+      ]},
+
+      {title:'Añade las diferentes fuentes y recursos en <strong>Notebook LM</strong>.',body:[
+        
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+        'Toma los documentos proporcionados a continuación y súbelos como las fuentes de este cuaderno.',
+        'Si quieres agregar una o más fuentes diferentes, puedes hacerlo según el formato que tengan.',  
+        "</div>",
+      
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Orientación para docentes sobre el uso y el mal uso de la IA en la educación.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_1_UNESCO_marco_competencias_para_docentes_en_IA.pdf' target='_blank'> UNESCO - Marco de competencias para docentes en IA</a></p>" +
+          "</div>" +
+        "</div>"+
+          
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Esbozando las aptitudes y competencias de educadores en IA para la educación.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_2_WP3_Suplemento_al_DigCompEDU_Spanish.pdf' target='_blank'> Ampliación en IA al marco europeo para la competencia digital de los educadores</a></p>" +
+          "</div>" +
+        "</div>"+
+
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Establecimiento de normas armonizadas en materia de inteligencia artificial.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_3_REGLAMENTO DEL PARLAMENTO EUROPEO Y DEL CONSEJO.pdf' target='_blank'> Reglamento (UE) 2024/1689 del parlamento europeo y del consejo</a></p>" +
+          "</div>" +
+        "</div>"+
+
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Hacia un enfoque centrado en el ser humano en el uso de la IA generativa.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_4_Guía para el uso de IA UNESCO.pdf' target='_blank'> Guía para el uso de IA generativa en educación e investigación</a></p>" +
+          "</div>" +
+        "</div>"+
+        
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Hacia el apoyo de un plan de acción de aducación digital (2021-2027)</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_5_comisión europea-directrices éticas sobre el uso de IA-NC0722649ESN.pdf' target='_blank'> Directrices éticas sobre el uso de IA y los datos en la educación y formación para los educadores</a></p>" +
+          "</div>" +
+        "</div>"+
+
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Un estudio sobre el conocimiento profesional de profesores para integrar éticamente herramientas basadas en IA.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_6_TPACK.pdf' target='_blank'> Hacia el TPACK Inteligente</a></p>" +
+          "</div>" +
+        "</div>" +
+
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Lo que los estudiantes, educadores y líderes necesitan saber sobre IA.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_7_aiEDU_AI Readiness Framework_V2.0.pdf' target='_blank'> Marco de Preparación para la IA v2.0</a></p>" +
+          "</div>" +
+        "</div>"+
+
+        "<div class='tools-grid'>" +
+          "<div class='tool-item'>" +
+            "<p>Lo que los estudiantes, educadores y líderes necesitan saber sobre IA.</p>"+
+            "<p><strong>Fuente: </strong> <a href='../PDF/A1_plus_C1_component_pdf_viewer_7_aiEDU_AI Readiness Framework_V2.0.pdf' target='_blank'> Marco de Preparación para la IA v2.0</a></p>" +
+          "</div>" +
+        "</div>"+
+
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+        "<p>Este conjunto de recursos son de fuentes y organismos confiables y profesionales que tratan la IA desde diferentes ángulos, esto sin duda es un marco que te facilitará saber más acerca de la IA.</p>"+
+        "</div>"
+
+      ]},
+
+      {title:'Mapa de mal entendidos',body:[
+        
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>Pide una lista de malentendidos frecuentes detectados en tus fuentes (y en tus errores del <em>Juego de afirmaciones sobre IA</em>).</p>" +
+        "</div>",
+          '<br>',
+        'Prompt sugerido:',
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          '<p><strong>Solo con mis fuentes</strong>, extrae 5 malentendidos frecuentes sobre IA/No IA y dame para cada uno: por qué es problemático, corrección en 1–2 líneas y 1 cita con fragmento. Muéstralo en forma de tabla.</p>',
+        "</div>",
+
+      ]},
+      {title:'Extrae la respuesta',body:[
+        '<p>Crea un documento con la tabla generada por Notebook LM y agrega la reflexión hecha por tu parte según los resultados del quiz Afirmación: Realidad - Mito - Depende.</p>',
+        
+        "<div class='highlight-box highlight-box--accent bg-template' >" +          
+          "<p>Exporta a PDF, docx o xlsx y nómbralo: </p>",
+          '<em>Mapa_de_mal_entendidos_[Apellido].pdf/docx/xlsx </em>',
+          '<p><strong>Nota: Recuerda guardar el archivo y tenerlo presente para la elaboración del dossier final.</strong></p>',
+        "</div>",
+        
+      ]},
+          
+    ];
+
+    let i=0;
+    function render(){
+      slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+      dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+      const data=captions[i]||{title:'',body:[]};
+      panel.innerHTML='<h2>'+data.title+'</h2>'+data.body.map(p=>'<p>'+p+'</p>').join('');
+      const pct=Math.round(((i+1)/slides.length)*100);
+      adjustStageHeight();
+    }
+
+    prev.addEventListener('click',()=>{i=(i-1+slides.length)%slides.length;render();});
+    next.addEventListener('click',()=>{i=(i+1)%slides.length;render();});
+    dots.forEach(d=>d.addEventListener('click',()=>{i=parseInt(d.dataset.i,10)||0;render();}));
+
+    render();
+  })();
+</script>
+</body>
+</html>

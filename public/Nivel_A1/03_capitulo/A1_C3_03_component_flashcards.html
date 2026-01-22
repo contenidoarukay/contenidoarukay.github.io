@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Componente – Tarjetas de vocabulario</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css" />
+  <style>
+    /* Header estilo juego de categorización */
+    header {
+      grid-area: head;
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    p.intro {
+      display: none;
+    }
+
+    /* Content Grid */
+    .content {
+      grid-area: content;
+      padding: 0 18px 16px;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+    }
+
+    /* Card Styles */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8px 0 0;
+    }
+
+    .card {
+      width: 400px;
+      height: 320px;
+      perspective: 1000px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card .face {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backface-visibility: hidden;
+      transition: transform .5s ease, box-shadow .2s ease;
+      text-align: center;
+    }
+
+    .face img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+
+    /* Front matches h2 style */
+    .card .front {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    /* Back matches body style */
+    .card .back {
+      transform: rotateY(180deg);
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .card.flip .front {
+      transform: rotateY(180deg);
+    }
+
+    .card.flip .back {
+      transform: rotateY(360deg);
+    }
+
+    /* Buttons */
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff !important;
+      background: var(--accent);
+      border: 0px;
+      border-radius: 18px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Sidebar / Panel */
+    .side {
+      background: #eeeeee;
+      border-radius: 6px;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e1e1e1;
+    }
+
+    .stat h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .stat p {
+      margin: 0;
+    }
+
+    .list {
+      flex: 1 1 auto;
+      overflow: auto;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-block;
+      margin: 4px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(91, 0, 255, 0.08);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Barra de progreso oculta */
+    .progress {
+      display: none;
+    }
+
+    .progress .bar {
+      width: 0;
+    }
+
+    /* Animations */
+    .anim-correct {
+      animation: pop .35s ease;
+    }
+
+    .anim-again {
+      animation: shake .35s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(1);
+      }
+
+      60% {
+        transform: scale(1.06);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shake {
+
+      10%,
+      90% {
+        transform: translateX(-1px);
+      }
+
+      20%,
+      80% {
+        transform: translateX(2px);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translateX(-4px);
+      }
+
+      40%,
+      60% {
+        transform: translateX(4px);
+      }
+    }
+
+    /* Responsive similar al classification + ajuste flashcards */
+
+    /* Breakpoint extra móvil */
+    @media screen and (max-width: 700px) {
+
+      .frame {
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      .inner-card {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+
+      .comp-wrap {
+        grid-template-rows: auto 1fr;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0 10px 10px;
+      }
+
+      .card {
+        width: 100%;
+        height: 260px;
+      }
+
+      .actions {
+        margin-top: 8px;
+      }
+
+      .side {
+        background: none;
+        padding: 0;
+        align-items: center;
+        text-align: center;
+      }
+
+      .stat {
+        display: none;
+        overflow: hidden;
+      }
+    }
+        
+    /* ==============================
+       SCROLL GENERAL (sin romper estilos)
+       - Header fijo
+       - Scroll en el contenido
+       ============================== */
+
+    /* Permite que un hijo con overflow funcione dentro de un grid */
+    .content {
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Header fijo dentro del componente */
+    header.comp-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+    }
+  </style>
+
+  <script>
+    /* Script de modo embebido tomado de component_clasification */
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        if (document.body) document.body.classList.add('embedded-mode');
+      }
+
+      try {
+        if (window.self !== window.top || window.parent !== window) {
+          setEmbedded();
+        }
+      } catch (e) {
+        setEmbedded();
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        try {
+          if (window.self !== window.top || window.parent !== window) {
+            setEmbedded();
+          }
+        } catch (e) {
+          setEmbedded();
+        }
+      });
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+      <div class="inner-card">
+        <!-- Mantengo el wrapper original con data-component-id -->
+        <section class="comp-wrap" data-component-id="flash-001">
+          <header class="comp-header">
+            <h1 class="template">Inicios de sesión en herramientas IA</h1>
+            <h2>Toca para voltear. Marca “Lo sé” para ir al siguiente o “Reiniciar” para mostrar todos los conceptos de nuevo.</h2>
+            <p class="intro">Guías paso a paso para acceder a las principales herramientas de inteligencia artificial.</p>
+          </header>
+
+          <div class="content">
+            <div class="stage">
+              <div class="card" id="card" aria-live="polite" tabindex="0">
+                <div class="face front" id="front">
+                  <img id="frontImg" src="" alt="" style="display:none;">
+                  <span id="frontText"></span>
+                </div>
+                <div class="face back" id="back">
+                  <img id="backImg" src="" alt="" style="display:none;">
+                  <span id="backText"></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn flip" id="flip">Voltear</button>
+                <button class="btn again" id="again">Reiniciar</button>
+                <button class="btn good" id="good">Lo sé</button>
+              </div>
+            </div>
+
+            <aside class="side">
+              <div class="stat">
+                <h3>Progreso</h3>
+                <p><strong id="mastered">0</strong> dominadas de <strong id="total">0</strong> (<span
+                    id="pct">0</span>%)</p>
+              </div>
+              <div class="stat">
+                <h3>Siguientes en cola</h3>
+                <div class="list" id="queue"></div>
+              </div>
+            </aside>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const wrap = document.querySelector('.comp-wrap');
+      const id = wrap.getAttribute('data-component-id') || 'flashcards-component';
+
+      // ======= DECK por defecto (igual que el original) =======
+      let deck = [
+        { 
+          name: "ChatGPT",
+          imgFront: '../images/A1_C3_03_Chat-GPT-logo.webp', 
+          def:`
+          <h3 style="margin-top: 0; text-align: center;">Paso a paso para crear sesión en ChatGPT</h3>
+          <ol style="text-align:left; font-size:14px; line-height:1.6;">
+            <li>Abre tu navegador y entra a <a href="https://chat.openai.com" target="_blank">https://chat.openai.com</a>.</li>
+            <li>Haz clic en <strong>Sign up</strong> (registrarse) si no tienes cuenta, o <strong>Log in</strong> si ya tienes una.</li>
+            <li>Selecciona el método de registro (correo electrónico, Google o Microsoft).</li>
+            <li>Si usas correo, crea una contraseña segura y verifica el correo que te envía OpenAI.</li>
+            <li>Completa tu perfil básico (nombre y país) si es la primera vez que ingresas.</li>
+            <li>Listo ya puedes empezar a usar ChatGPT desde tu navegador o app móvil.</li>
+          </ol>
+          ` 
+        },
+        { 
+          name: "Gemini",
+          imgFront: '../images/A1_C3_03_gemini.webp', 
+          def: `
+          <h3 style="margin-top: 0; text-align: center;">Paso a paso para empezar a usar Gemini</h3>
+          <ol style="text-align:left; font-size:14px; line-height:1.6;">
+            <li>Abre tu navegador y entra a <a href="https://gemini.google.com" target="_blank">https://gemini.google.com</a>.</li>
+            <li>Haz clic en <strong>Iniciar sesión</strong> (Sign in) en la esquina superior derecha.</li>
+            <li>Ingresa con tu cuenta personal de Google (Gmail). Si no estás logueado, te pedirá tus datos.</li>
+            <li>Lee y acepta los términos y condiciones si es la primera vez que ingresas.</li>
+            <li>Una vez dentro, verás la interfaz de chat. Ubica el cuadro de texto para escribir tu petición.</li>
+            <li>Listo, ya puedes empezar a chatear, pedir resúmenes o generar ideas con Gemini.</li>
+          </ol>
+          ` 
+        },
+        { 
+          name: "Kimi",
+          imgFront: '../images/A1_C3_03_kimi.webp', 
+          def: `
+          <h3 style="margin-top: 0; text-align: center;">Paso a paso para empezar a usar Kimi</h3>
+      <ol style="text-align:left; font-size:14px; line-height:1.6;">
+        <li>Abre tu navegador y entra a <a href="https://kimi.moonshot.cn" target="_blank">https://kimi.moonshot.cn</a>.</li>
+        <li>Haz clic en <strong>Iniciar sesión</strong> (Sign in) en la esquina superior derecha.</li>
+        <li>Ingresa con tu cuenta de Moonshot AI (puedes usar tu número de móvil o correo electrónico). Si no tienes cuenta, regístrate en segundos.</li>
+        <li>Lee y acepta los términos y condiciones si es la primera vez que ingresas.</li>
+        <li>Una vez dentro, verás la interfaz de chat. Ubica el cuadro de texto para escribir tu petición.</li>
+        <li>Listo, ya puedes empezar a chatear, pedir resúmenes o generar ideas con Kimi.</li>
+      </ol>
+          ` 
+        },
+        { 
+          name: "DeepSeek",
+          imgFront: '../images/A1_C3_03_deepseek.webp', 
+          def: `
+          <h3 style="margin-top: 0; text-align: center;">Paso a paso para empezar a usar DeepSeek</h3>
+      <ol style="text-align:left; font-size:14px; line-height:1.6;">
+        <li>Abre tu navegador y entra a <a href="https://www.deepseek.com" target="_blank">https://www.deepseek.com</a>.</li>
+        <li>Haz clic en <strong>Chat</strong> o <strong>Probar ahora</strong> en la página principal.</li>
+        <li>Si es necesario, crea una cuenta o inicia sesión (puede requerir registro según la plataforma).</li>
+        <li>Acepta los términos de uso si es la primera vez que accedes.</li>
+        <li>Una vez en la interfaz de chat, localiza el área de texto para escribir tus consultas.</li>
+        <li>¡Listo! Ya puedes comenzar a hacer preguntas, solicitar ayuda con código o explorar las capacidades de DeepSeek.</li>
+      </ol>
+          ` 
+        }
+      ];
+
+      // Estado
+      let index = 0;                   // índice en la cola actual
+      let mastered = new Set();        // ids dominados
+      let queue = deck.map((d, i) => i); // cola de índices
+      let flipped = false;
+
+      // UI refs
+      const card = document.getElementById('card');
+      const front = document.getElementById('front');
+      const back = document.getElementById('back');
+      const flipBtn = document.getElementById('flip');
+      const goodBtn = document.getElementById('good');
+      const againBtn = document.getElementById('again');
+      const qDiv = document.getElementById('queue');
+      const masteredEl = document.getElementById('mastered');
+      const totalEl = document.getElementById('total');
+      const pctEl = document.getElementById('pct');
+      const bar = document.getElementById('bar');
+      const frontImg = document.getElementById('frontImg');
+      const frontText = document.getElementById('frontText');
+      const backImg = document.getElementById('backImg');
+      const backText = document.getElementById('backText');
+
+      function post(pct) {
+        try {
+          window.parent && window.parent.postMessage({
+            type: 'componentProgress',
+            componentId: id,
+            progress: pct,
+            completed: pct >= 95,
+            stats: { mastered: mastered.size, total: deck.length }
+          }, '*');
+        } catch (e) { }
+      }
+
+      function render() {
+        if (queue.length === 0) {
+          frontText.textContent = '¡Completado!';
+          frontImg.style.display = "none";
+          backText.textContent = 'Has dominado todas las tarjetas.';
+          backImg.style.display = "none";
+          card.classList.add('flip'); // mostrar mensaje final en el reverso
+          flipBtn.disabled = true; againBtn.disabled = false; goodBtn.disabled = true;
+          updateStats();
+          return;
+        }
+        const cur = deck[queue[index]];
+        // FRONT side
+        if (cur.imgFront) {
+          frontImg.src = cur.imgFront;
+          frontImg.style.display = "block";
+          frontText.style.display = "none";
+        } else {
+          frontText.textContent = cur.term || cur.name;
+          frontImg.style.display = "none";
+          frontText.style.display = "block";
+        }
+
+        // BACK side
+        if (cur.imgBack) {
+          backImg.src = cur.imgBack;
+          backImg.style.display = "block";
+          backText.style.display = "none";
+        } else {
+          backText.innerHTML = cur.def;
+          backImg.style.display = "none";
+          backText.style.display = "block";
+        }
+
+        card.classList.toggle('flip', flipped);
+        // queue preview
+        qDiv.innerHTML = queue.slice(index, index + 6).map(i => {
+          let d = deck[i];
+          let displayName = d.term || d.name || ('Tarjeta ' + (i + 1));
+          return '<span class="chip">' + displayName + '</span>';
+        }).join('');
+        updateStats();
+      }
+
+      function updateStats() {
+        const pct = Math.round((mastered.size / deck.length) * 100);
+        masteredEl.textContent = mastered.size;
+        totalEl.textContent = deck.length;
+        pctEl.textContent = pct;
+        if (bar) {
+          bar.style.width = pct + '%';
+        }
+        post(pct);
+      }
+
+      function flip() { flipped = !flipped; card.classList.toggle('flip', flipped); }
+
+      function nextCard(animClass) {
+        card.classList.add(animClass);
+        setTimeout(() => card.classList.remove(animClass), 380);
+
+        flipped = false;
+        index = (index + 1) % queue.length;
+        render();
+      }
+
+      goodBtn.addEventListener('click', () => {
+        const curId = queue[index];
+        mastered.add(curId);
+        queue.splice(index, 1);
+        if (queue.length === 0) { render(); return; }
+        if (index >= queue.length) index = 0;
+        nextCard('anim-correct');
+      });
+
+      againBtn.addEventListener('click', () => {
+        index = 0;
+        mastered = new Set();
+        queue = deck.map((_, i) => i);
+        flipped = false;
+        flipBtn.disabled = false;
+        goodBtn.disabled = false;
+        render();
+      });
+
+      flipBtn.addEventListener('click', flip);
+      card.addEventListener('click', flip);
+      card.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+
+      // API pública para el orquestador
+      window.Flashcards = {
+        setDeck(arr) {
+          if (!Array.isArray(arr) || !arr.length) return;
+          deck = arr;
+          index = 0;
+          mastered = new Set();
+          queue = deck.map((_, i) => i);
+          flipped = false;
+          render();
+        },
+        shuffle() {
+          for (let i = queue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));[queue[i], queue[j]] = [queue[j], queue[i]];
+          }
+          index = 0; render();
+        }
+      };
+      // Inicial
+      render();
+    })();
+  </script>
+</body>
+</html>

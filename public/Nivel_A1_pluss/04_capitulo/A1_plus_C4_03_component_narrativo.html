@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Componente – Narrativo</title>
+<link rel="stylesheet" href="../CSS/component-styles.css
+">
+<style>
+
+.divider{
+  height:1px;
+  width:100%;
+  background:#d1d5db;
+  margin-bottom:8px;
+  flex-shrink:0;
+}
+
+/* ===== Contenido interno del componente ===== */
+.app-content{
+  flex:1;
+  padding:12px 20px 16px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Header interno: sólo textos, sin título principal (éste está arriba en .app-title) */
+header{
+  grid-area:head;
+  padding:8px 16px 0;
+}
+
+p.intro{margin:0 0 10px;color:var(--muted);}
+p.callout{margin:4px 0 12px;font-weight:700;color:var(--brand);}
+
+/* Contenido principal (carrusel + panel) */
+
+.content{
+  grid-area:content;
+  padding:0 16px 12px;
+  height:100%;
+}
+
+.stage{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:22px;
+  height:100%;
+  align-items:stretch;
+}
+
+/* Carrusel */
+
+.carousel{
+  position:relative;
+  background:#fff;
+  width:100%;
+  height:360px;
+  max-width:100%;
+  border-radius:20px;
+  border:1px solid #e1e1e1;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+  z-index:1;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  z-index:2;
+}
+
+.slide img,
+.slide video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#000;
+  border:0;
+}
+
+.slide iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+.nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:56px;
+  background:var(--brand);
+  border-radius:4px;
+  border:none;
+  color:#ffffff;
+  font:700 20px Arial;
+  cursor:pointer;
+  opacity:.95;
+  z-index:3;
+}
+.nav-btn.prev{left:10px;}
+.nav-btn.next{right:10px;}
+
+.dots{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  right:0;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  z-index:3;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#cfd3d8;
+  border:0;
+  cursor:pointer;
+}
+.dot.active{background:var(--accent);}
+
+/* Panel narrativo */
+
+.panel{
+  background:#eeeeee;
+  border-radius:6px;
+  padding:18px;
+  overflow-y:auto;
+}
+.panel h2{
+  margin:0 0 8px;
+  font-size:18px;
+}
+.panel p{
+  margin:0 0 10px;
+}
+/* Cajas resaltadas y grid de elementos (estilo original) */
+.highlight-box--accent{
+  border-left:3px solid var(--accent);
+}
+.highlight-box p{margin:4px 0;}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.tool-item{
+  background:color-mix(in srgb, var(--accent) 25%, white);
+  padding:8px;
+  border-radius:6px;
+  text-align:center;
+  font-weight:600;
+  font-size:12px;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:700px){
+  .app-content{
+    padding:10px 14px 12px;
+    overflow-y: scroll;
+  }
+  .stage{
+    grid-template-columns:2fr 3fr;
+  }
+  .panel{
+    height:400px;
+  }
+
+  .app-title{
+    font-size:16px;
+  }
+
+  .carousel{
+    height:260px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<div class="app-root">
+  <div class="frame">
+    <div class="inner-card">
+      <!-- Título principal centrado + línea divisoria -->
+      <header class="top-bar">
+        <h1 class="template">Sesgos presentes en IA que se aplican a la educación</h1>
+      </header>
+      <div class="divider"></div>
+
+      <div class="app-content overflow-auto">
+        <section class="comp-wrap" data-component-id="narr-001">
+
+          <header>
+            <p class="callout">Ahora que ya escuchaste el podcast, pongamos orden, lenguaje común y criterios prácticos.</p>
+            <p class="intro"></p>
+          </header>
+
+          <div class="content">
+            <div class="stage">
+
+              <div class="carousel" id="carousel" aria-live="polite">
+                
+
+                <!-- Slide 1: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_1.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 2: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_2.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 3: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_3.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 4: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_4.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 5: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_5.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 6: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_6.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 7: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_7.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 8: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_8.webp" alt="Texto descriptivo de la imagen">
+                </div>
+
+                <!-- Slide 9: -->
+                <div class="slide">
+                  <img src="../images/A1_plus_C4_03_component_narrativo_9.webp" alt="Texto descriptivo de la imagen">
+                </div>
+                
+                
+                <button class="nav-btn prev" aria-label="Anterior">&#10094;</button>
+                <button class="nav-btn next" aria-label="Siguiente">&#10095;</button>
+
+
+                <div class="dots" id="dots">
+                  <button class="dot active" data-i="0"></button>
+                  <button class="dot" data-i="1"></button>
+                  <button class="dot" data-i="2"></button>
+                  <button class="dot" data-i="3"></button>
+                  <button class="dot" data-i="4"></button>
+                  <button class="dot" data-i="5"></button>
+                  <button class="dot" data-i="6"></button>
+                  <button class="dot" data-i="7"></button>
+                  <button class="dot" data-i="8"></button>                  
+                </div>
+
+              </div>
+
+              <aside class="panel" id="panel"></aside>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ajuste de altura del stage (se mantiene la lógica original)
+  function adjustStageHeight() {
+    const activeImg = document.querySelector('.slide.active img');
+    const stage = document.querySelector('.stage');
+    if (stage) {
+      if (activeImg && activeImg.complete) {
+        stage.style.height = activeImg.offsetHeight + 'px';
+      } else if (activeImg) {
+        activeImg.onload = () => {
+          stage.style.height = activeImg.offsetHeight + 'px';
+        };
+      } else {
+        // si no hay imagen activa (video/iframe), usamos la altura del carrusel
+        const carousel = document.getElementById('carousel');
+        if (carousel) {
+          stage.style.height = carousel.offsetHeight + 'px';
+        }
+      }
+    }
+  }
+  window.addEventListener('load', adjustStageHeight);
+  window.addEventListener('resize', adjustStageHeight);
+  setInterval(adjustStageHeight, 400);
+
+  (function(){
+    const wrap=document.querySelector('.comp-wrap');
+    const id=wrap.getAttribute('data-component-id')||'narrative-component';
+    const carousel=document.getElementById('carousel');
+    const slides=Array.from(carousel.querySelectorAll('.slide'));
+    const dots=Array.from(document.querySelectorAll('.dot'));
+    const prev=carousel.querySelector('.prev');
+    const next=carousel.querySelector('.next');
+    const panel=document.getElementById('panel');
+
+    const captions=[
+      {title:'Del sesgo como idea al sesgo como decisión pedagógica',body:[
+
+      "<p>Sobre el sesgo en IA es clave tener presente:</p>" +
+      "<ul>"+
+        "<p><li>No es solo técnico</li></p>"+
+        "<p><li>No es solo de datos</li></p>"+
+        "<p><li>No desaparece por usar tecnología</li></p>"+
+      "</ul>"+
+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>Ahora, ordena estas ideas y conviértelas en criterios claros para analizar el uso de IA en contextos educativos reales.</p>" +
+          "<p><strong>El objetivo no es señalar errores, sino tomar mejores decisiones como docente.</strong></p>" +
+        "</div>",
+      ]},
+
+      {title:'Idea central para no olvidar',body:[
+
+      "<p>La IA puede amplificar:</p>" +
+
+      "<ul>"+
+        "<p><li>Desigualdades históricas</li></p>"+
+        "<p><li>Supuestos culturales</li></p>"+
+        "<p><li>Decisiones humanas no revisadas</li></p>"+
+      "</ul>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>Por eso, el sesgo no se “arregla” con más IA, se gestiona con criterio pedagógico, revisión y responsabilidad humana.</p>"+
+        "</div>",
+      ]},
+
+      {title:'Una traducción pedagógica del marco ético',body:[
+
+      "<p>Organismos como UNESCO y NIST explican el sesgo en distintos niveles. Pero puede ser entendido en 4 orígenes que puedes observar en el aula:</p>" +
+
+      "<ol>"+
+        "<p><li>Datos</li></p>"+
+        "<p><li>Instrucciones</li></p>"+
+        "<p><li>Contexto (en este caso, educativo)</li></p>"+
+        "<p><li>Uso e interpretación (por parte del docente)</li></p>"+
+      "</ol>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>No son categorías técnicas. Son puntos de observación pedagógica.</p>" +          
+        "</div>",
+      ]},
+
+      {title:'Cuando los ejemplos no representan a todos (<em>Origen 1: Sesgo de datos</em>)',body:[
+
+      "<p>El sesgo aparece cuando la IA:</p>"+
+
+      "<ul>"+
+        "<p><li>Se apoya en datos poco diversos</li></p>"+
+        "<p><li>Repite patrones históricos</li></p>"+
+        "<p><li>Muestra siempre los mismos perfiles como “modelo”</li></p>"+
+      "</ul>"+
+
+      "<p>En educación, esto puede afectar:</p>" +
+
+      "<ul>"+
+        "<p><li>Expectativas</li></p>"+
+        "<p><li>Referentes</li></p>"+
+        "<p><li>Sentido de pertenencia</li></p>"+
+      "</ul>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p><strong>Pregunta clave:</strong></p>" +
+          "<p>En esta respuesta que estoy recibiendo de la IA, ¿quiénes aparecen y quiénes no?</p>" +
+        "</div>",
+      ]},
+
+      {title:'Lo que preguntas importa (<em>Origen 2: Sesgo de instrucciones</em>)',body:[
+
+      "<p>La IA responde según cómo se le pide. Pequeños cambios en el prompt pueden:</p>" +
+
+      "<ul>"+
+        "<p><li>Bajar el nivel cognitivo</li></p>"+
+        "<p><li>Infantilizar el lenguaje</li></p>"+
+        "<p><li>Reforzar supuestos sobre capacidades</li></p>"+
+      "</ul>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p><strong>Ejemplo educativo:</strong></p>" +
+          "<p>Prompt:<em> “Explica como si fuera para un estudiante con dificultades”</em></p>" +
+          "<p>Consecuencia: puede generar respuestas menos exigentes de lo necesario.</p>"+
+          "<br>"+
+          "<p>🛑<strong>Cuidado:</strong> Esto no quiere decir que dejes de usar condiciones para estudiantes con dificultades cuando realizas un prompt, apunta más bien a que no lo hagas de forma generalizada.</p>"+
+        "</div>",
+
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p><strong>Pregunta clave:</strong></p>" +
+          "<p>¿Estoy introduciendo supocisiones sin notarlo?</p>" +
+        "</div>",
+
+      ]},
+
+      {title:'Correcto no siempre significa pertinente (<em>Origen 3: Sesgo de contexto educativo</em>)',body:[
+
+      "<p>Una respuesta puede ser correcta, bien redactada, y aun así no adecuada para tu aula.</p>" +
+      "<p>El sesgo de contexto aparece cuando la IA:</p>" +
+
+      "<ul>"+
+        "<p><li>Ignora currículo, edad o realidad local</li></p>"+
+        "<p><li>Usa referencias culturales ajenas</li></p>"+
+        "<p><li>Propone ejemplos poco significativos</li></p>"+
+      "</ul>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p><strong>Pregunta clave:</strong></p>" +
+          "<p>¿Esto dialoga y es coherente con mi contexto educativo real?</p>" +
+        "</div>",
+      ]},
+
+      {title:'Cuando el problema no está en la IA (<em>Origen 4: Sesgo de uso e interpretación</em>)',body:[
+
+      "<p>El sesgo también surge cuando:</p>" +
+
+      "<ul>"+
+        "<p><li>Se acepta la salida sin revisión</li></p>"+
+        "<p><li>Se delega la decisión pedagógica</li></p>"+
+        "<p><li>Se aplica igual para todos sin ajuste</li></p>"+
+      "</ul>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>Aquí el riesgo no es tecnológico, es pedagógico.</p>" +
+          "<p><strong> La IA sugiere. El docente decide.</strong></p>" +          
+        "</div>",
+      ]},
+
+      {title:'Qué puedes detectar como señales de alerta en el aula',body:[
+
+      "<p>Puedes sospechar sesgo si observas:</p>" +
+
+      "<ol>"+
+        "<p><li>Cambios de tono según nombres o perfiles</li></p>"+
+        "<p><li>Diferencias de exigencia en tareas similares</li></p>"+
+        "<p><li>Estereotipos en ejemplos o roles</li></p>"+
+        "<p><li>Invisibilización de ciertas realidades</li></p>"+
+      "</ol>"+
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p>Estas señales no requieren saber cómo funciona el modelo, requieren <strong>mirada pedagógica crítica</strong>.</p>" +
+        "</div>",
+      ]},
+
+      {title:'De la comprensión a la acción',body:[
+
+      "<p>Ahora que entiendes de dónde surge el sesgo, sabes cómo se manifiesta en educación, ya puedes probar variaciones, comparar resultados y documentar decisiones docentes responsables.</p>" +
+      
+        "<div class='highlight-box highlight-box--accent bg-template' >" +
+          "<p><strong>Detectar sesgos no es el final.  Es el inicio de una decisión pedagógica informada</strong>.</p>" +
+        "</div>",
+      ]},
+          
+    ];
+
+    let i=0;
+    function render(){
+      slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+      dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+      const data=captions[i]||{title:'',body:[]};
+      panel.innerHTML='<h2>'+data.title+'</h2>'+data.body.map(p=>'<p>'+p+'</p>').join('');
+      const pct=Math.round(((i+1)/slides.length)*100);
+      adjustStageHeight();
+    }
+
+    prev.addEventListener('click',()=>{i=(i-1+slides.length)%slides.length;render();});
+    next.addEventListener('click',()=>{i=(i+1)%slides.length;render();});
+    dots.forEach(d=>d.addEventListener('click',()=>{i=parseInt(d.dataset.i,10)||0;render();}));
+
+    render();
+  })();
+</script>
+</body>
+</html>

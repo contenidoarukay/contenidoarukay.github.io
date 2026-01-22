@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componente TEXTO GRAFICO</title>
+  <link rel="stylesheet" href="../CSS/component-styles.css">
+  <style>
+    .comp-wrap {
+      height: 100%;
+      background: #fff;
+      border-radius: var(--radius-card);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "head head" "left right";
+      overflow: hidden;
+    }
+
+    header {
+      grid-area: head;
+      padding: 14px 18px;
+      text-align: center !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ===========================
+   COLUMNAS
+=========================== */
+    .left {
+      grid-area: left;
+      padding: 18px 22px;
+      color: var(--muted);
+      line-height: 1.6;
+      overflow: auto;
+    }
+
+    .left p {
+      margin: 0 0 12px;
+    }
+
+    .right {
+      grid-area: right;
+      padding: 18px;
+      background: #f6f7f9;
+      border-left: 1px solid #ececec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===========================
+   MEDIA
+=========================== */
+    .media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c5c7cc;
+      color: #fff;
+      font: 600 14px Arial, Helvetica, sans-serif;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .media>* {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+      border: 0;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===========================
+   PANEL NARRATIVO
+=========================== */
+    .panel {
+      background: var(--fondo);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .panel p {
+      margin: 0 0 10px;
+    }
+
+    /* ===========================
+   HIGHLIGHT BOXES
+=========================== */
+    .highlight-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+
+    .highlight-box p {
+      margin: 4px 0;
+    }
+
+    /* ===========================
+   GRID DE ELEMENTOS
+=========================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-item {
+      background: color-mix(in srgb, var(--accent) 15%, white);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ===========================
+   RESPONSIVE
+=========================== */
+    @media(max-width:700px) {
+      .app-root {
+        padding: 6px;
+        max-width: 100%;
+        max-height: 540px;
+      }
+
+      .frame {
+        padding: 8px;
+      }
+
+      .comp-wrap {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "head" "right" "left";
+      }
+
+      header {
+        padding: 10px 12px;
+      }
+
+      .left {
+        padding: 14px;
+      }
+
+      .right {
+        padding: 14px;
+        min-height: 200px;
+       }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-root">
+    <div class="frame">
+
+      <section class="comp-wrap" data-component-id="comp-001">
+
+        <header>
+          <h1 class="centered-text template">Análisis 2 x 2</h1>
+          <h2 class="centered-text">Valor Humano vs Sesibilidad ética</h2>
+        </header>
+
+        <article class="left">
+          <aside class="panel overflow-auto">
+
+            <p>Prepárate para mapear tus tareas docentes en una matriz 2×2 que cruza el <strong>valor humano</strong> (dónde tu juicio pedagógico es insustituible) con la <strong>sensibilidad ética</strong> (posibles sesgos, estigmas o daño). Así podrás decidir con claridad qué automatizar con IA, qué acompañar con IA bajo límites y qué evitar o rediseñar, formulando tres reglas personales de uso. Es una guía práctica, sin datos reales, para proteger la dignidad y la equidad de tu estudiantes mientras priorizas aquello donde tu presencia humana agrega más valor.</p>
+
+            <p>Ve al enlace y haz una copia del formato para realizar esta actividad, luego sigue las instrucciones descritas aquí.</p>
+
+            <div class="tools-grid">
+              <div class="tool-item">                
+                <a href="https://docs.google.com/document/d/1jyiRkUi0-dw8t0p3sYWuBGf5tmu8AaY1/edit?usp=drive_link&ouid=108318851703079886214&rtpof=true&sd=true" target="_blank">Formato Análisis 2x2</a>
+              </div>
+            </div>
+
+
+            <p><strong>¿Por qué el cruce entre estos conceptos?</strong></p>
+
+            <ul>
+              <li><strong>Valor humano (horizontal):</strong> indica cuánto depende la tarea del juicio pedagógico, la interacción socioemocional, la creatividad contextual y la autoría docente.</li>
+              <li><strong>Sensibilidad ética (vertical):</strong> estima el potencial de daño (sesgos/estigmas, inequidades, exposición de datos, impacto en poblaciones vulnerables), aun cuando NO se compartan datos personales.</li>
+            </ul>
+
+            <p>El cruce ayuda a decidir: dónde conservar lo humano y dónde permitir apoyo de IA con límites.</p>
+
+            <p><strong>¿Cómo hacerlo?</strong></p>
+
+            <ol>
+              <li>Piensa en al menos 5 de tus tareas típicas como docente (preparar ejemplos, redactar circulares, diseñar rúbricas, comentarios a estudiantes, etc.).</li>
+              <li>Asigna a cada tarea pensada un <strong>puntaje de 0 a 3</strong> que estime su valor humano y su sensibilidad ética usando las rúbricas y preguntas guía colocadas más abajo.</li>
+              <li>Ubica sobre la matriz 2x2 el punto que representa cada tarea pensada, hazlo con la valoración dada en el punto anterior y diferéncialas con colores, formas o letras.</li>
+              <li>Plantea una acción sobre la tarea según el cuadrante donde haya quedado dentro de la matriz (cuadrante 1, 2, 3 o 4).</li>
+            </ol>
+
+            <p><strong>Rúbrica para valor humano (Horizontal)</strong></p>
+            
+            <div class="highlight-box bg-template">
+              <p>Fundamento pedagógico basado en PCK/TPACK, evaluación formativa y cuidado</p>
+              <ul>
+                <li><strong>0 (bajo): </strong>Tarea mecánica/estandarizable (p. ej., ordenar enlaces).</li>
+                <li><strong>1: </strong>Requiere criterio básico (elegir entre recursos claros).</li>
+                <li><strong>2: </strong>Exige adaptación al grupo/propósitos, ejemplos locales.</li>
+                <li><strong>3 (alto): </strong>Implica diagnóstico fino, retroalimentación sensible, decisiones con impacto en personas.</li>
+            </ul>
+            </div>
+
+            <p><strong>Rúbrica para sensibilidad ética (Vertical)</strong></p>
+            
+            <div class="highlight-box bg-template">
+              <p>Fundamento ético basado en riesgos (equidad, no daño, inclusión, privacidad por diseño)</p>
+              <ul>
+                <li><strong>0 (bajo): </strong>Tema neutro, sin estigma, efectos reversibles, sin exposición.</li>
+                <li><strong>1: </strong>Riesgo leve/mitigable (lenguaje, representaciones), controles claros.</li>
+                <li><strong>2: </strong>Riesgo moderado: posibles sesgos/estigmas, consecuencias no triviales, prudencia necesaria.</li>
+                <li><strong>3 (alto): </strong>Alto impacto humano (poblaciones vulnerables, identidad, salud/seguridad), decisiones sensibles, gran probabilidad de daño si se maneja mal.</li>
+            </ul>
+            </div>
+
+            <p><strong>Preguntas-guía</strong></p>
+
+            <div class="highlight-box bg-template">
+              <p>Si tienes dificultades para puntuar cada tarea, cuestiónate con ayuda de las siguientes preguntas para cada tarea:</p>
+              <ul>
+                <li>¿La tarea demanda diagnóstico/feedback humano? (sí → +X)</li>
+                <li>¿Requiere contextualización al grupo/familias/comunidad? (sí → +X)</li>
+                <li>¿Puede reforzar estereotipos o generar inequidad si sale mal? (sí → +Y)</li>
+                <li>¿Trata temas sensibles (identidad, salud, sanciones, convivencia)? (sí → +Y)</li>
+                <li>¿Existen mitigaciones claras (lenguaje neutro, revisión, alternativas)? (sí → −Y)</li>
+            </ul>
+            </div>
+
+            <p>Una vez ubicados los puntos en la matriz, es momento de ponderar los resultados.</p>
+            <p>Para eso, lee las reglas asociadas a cada cuadrante y describe por cada tarea que pensaste una acción que pueda ser medible o verificable.</p>
+
+            <p><strong>Reglas por cuadrante</strong></p>
+
+            <div class="highlight-box bg-template">
+              <p>Cada cuadrante requiere un análisis y acciones pertinentes y diferentes que el resto, a continuación tendrás una descripción que da una brújula sobre cada tarea que pensaste.</p>
+              <ul>
+                <li><strong>Cuadrante 1 (Alto X / Alto Y): </strong>Evitar IA o rediseñar con máximas salvaguardas; priorizar relación y juicio docente.</li>
+                <li><strong>Cuadrante 2 (Bajo X / Alto Y): </strong>No IA o rediseño; si se usa, con guías estrictas y revisión crítica.</li>
+                <li><strong>Cuadrante 3 (Bajo X / Bajo Y): </strong>IA viable (ahorro de tiempo) con transparencia básica.</li>
+                <li><strong>Cuadrante 4 (Alto X / Bajo Y): </strong>Liderazgo humano; IA solo como apoyo no intrusivo (ideas/borradores).</li>
+            </ul>
+            </div>
+
+            <div class="highlight-box bg-template">
+              <p>Al finalizar, guarda el formato como:</p>
+              <p><em>Formato_Matriz_2x2_[Apellido].pdf/docx</em></p>
+              <p><strong>Nota: Recuerda guardar el archivo y tenerlo presente para la elaboración del dossier final.</strong></p>
+            </div>
+
+          </aside>
+        </article>
+
+        <aside class="right">
+          <div class="media">
+            <img src="../images/A1_plus_C1_09_component_text_grafico.webp" alt="">
+          </div>
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function setEmbedded() {
+        document.documentElement.classList.add('embedded-mode');
+        document.body.classList.add('embedded-mode');
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (window.self !== window.top) setEmbedded();
+        } catch (e) { setEmbedded(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>
